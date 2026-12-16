@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // GLOBAL THEME MANAGER (DARK / LIGHT LUXURY ARCHITECTURAL SWITCH)
   function initThemeManager() {
-    let savedTheme = localStorage.getItem('kt_theme');
+    let savedTheme = null; try { savedTheme = localStorage.getItem('kt_theme'); } catch (_) {}
     if (!savedTheme) {
       const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
       savedTheme = prefersLight ? 'light' : 'dark';
@@ -46,10 +46,10 @@ document.addEventListener('DOMContentLoaded', () => {
       document.documentElement.setAttribute('data-theme', theme);
       if (isDark) {
         document.documentElement.classList.add('dark');
-        localStorage.setItem('kt_theme', 'dark');
+        try { localStorage.setItem('kt_theme', 'dark'); } catch (_) {}
       } else {
         document.documentElement.classList.remove('dark');
-        localStorage.setItem('kt_theme', 'light');
+        try { localStorage.setItem('kt_theme', 'light'); } catch (_) {}
       }
       updateDynamicLogos(isDark);
 
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Auto-inject Theme Toggle Button into Navbar if not already present
-    const navActionContainers = document.querySelectorAll('header .flex.items-center.gap-3, header .flex.items-center.gap-2, #navbar .flex.items-center.gap-3, #navbar .flex.items-center.gap-2');
+    const navActionContainers = document.querySelectorAll('#navbar > div > div:last-child');
     navActionContainers.forEach(container => {
       if (!container.querySelector('.theme-toggle-btn')) {
         const toggleBtn = document.createElement('button');
@@ -117,7 +117,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Listen to system OS preference changes if no manual preference stored
     if (window.matchMedia) {
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-        if (!localStorage.getItem('kt_theme')) {
+        let stored = null; try { stored = localStorage.getItem('kt_theme'); } catch (_) {}
+        if (!stored) {
           applyTheme(e.matches ? 'dark' : 'light');
         }
       });
@@ -273,6 +274,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // 6. NAVBAR SCROLL STATE & SIDE RAIL PROGRESS TRACKER
   const navbar = document.getElementById('navbar');
   const railThumb = document.querySelector('.rail-thumb');
+  const studioProgress = navbar ? document.createElement('div') : null;
+  if (studioProgress) { studioProgress.className = 'studio-progress'; studioProgress.setAttribute('aria-hidden','true'); navbar.appendChild(studioProgress); }
 
   window.addEventListener('scroll', () => {
     const scrollY = window.scrollY;
@@ -284,6 +287,11 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         navbar.classList.remove('scrolled');
       }
+    }
+
+    if (studioProgress) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      studioProgress.style.transform = 'scaleX(' + (maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0) + ')';
     }
 
     // Side Rail Scroll Progress
@@ -769,10 +777,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let width = 280;
     let height = 280;
     let currentRadius = 100;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
 
     // Generate normalized 3D nodes on Fibonacci sphere (Violet-Cyan Palette)
-    const NUM_NODES = window.innerWidth <= 768 ? 48 : 60;
+    const NUM_NODES = window.innerWidth <= 768 ? 42 : 72;
     const nodes = [];
     const phi = Math.PI * (3 - Math.sqrt(5)); // Golden angle
     for (let i = 0; i < NUM_NODES; i++) {
@@ -798,7 +806,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const rect = canvas.getBoundingClientRect();
       width = rect.width || 220;
       height = rect.height || 220;
-      currentRadius = Math.min(width, height) * 0.36;
+      currentRadius = Math.min(width, height) * 0.345;
       nodes.forEach(n => {
         n.origX = n.nx * currentRadius;
         n.origY = n.ny * currentRadius;
@@ -882,19 +890,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let isVisible = true;
     let animId = null;
+    let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionButton = document.getElementById('neuralMotionToggle');
+    const orbCard = canvas.closest('.studio-orb-card');
+    function syncMotionButton() {
+      if (motionButton) { motionButton.setAttribute('aria-pressed', String(paused)); motionButton.setAttribute('aria-label', paused ? 'Play neural animation' : 'Pause neural animation'); motionButton.querySelector('span').textContent = paused ? 'Play' : 'Pause'; }
+      orbCard?.classList.toggle('is-paused', paused);
+    }
+    function stopNeural() { if (animId !== null) cancelAnimationFrame(animId); animId = null; }
+    function startNeural() { if (!paused && isVisible && !document.hidden && animId === null) animId = requestAnimationFrame(render); }
+    motionButton?.addEventListener('click', () => { paused = !paused; syncMotionButton(); if (paused) stopNeural(); else startNeural(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopNeural(); else startNeural(); });
+    window.addEventListener('resize', () => { if (paused) render(); });
+    syncMotionButton();
 
-    const observer = new IntersectionObserver((entries) => {
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
       const entry = entries[0];
       const wasVisible = isVisible;
       isVisible = entry.isIntersecting;
-      if (isVisible && !wasVisible && !animId) {
-        animId = requestAnimationFrame(render);
-      } else if (!isVisible && animId) {
-        cancelAnimationFrame(animId);
-        animId = null;
-      }
-    }, { threshold: 0.05 });
-    observer.observe(canvas);
+      if (isVisible && !wasVisible) { if (paused) render(); else startNeural(); }
+      else if (!isVisible) stopNeural();
+    }, { threshold: 0.05 }) : null;
+    observer?.observe(canvas);
 
     function render() {
       if (!isVisible) {
@@ -903,7 +920,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Smooth auto-rotation with inertia
-      targetRotY += 0.0035;
+      if (!paused) targetRotY += 0.0035;
       rotX += (targetRotX - rotX) * 0.08;
       rotY += (targetRotY - rotY) * 0.08;
 
@@ -956,7 +973,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
-      const isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark';
+      // The V5 neural visual is a dark canvas in both color themes.
+      const isDark = true;
 
       // Connect proximal nodes with violet and cyan filaments
       const maxDist = currentRadius * 0.68;
@@ -1021,10 +1039,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduceMotion) {
-        animId = requestAnimationFrame(render);
-      }
+      if (!paused && isVisible && !document.hidden) animId = requestAnimationFrame(render);
+      else animId = null;
     }
     render();
   }
@@ -1677,6 +1693,29 @@ Input Features: 24 financial covariates, automated SMOTE balancing`
     } else {
       gpuRevealElements.forEach(el => el.classList.add('revealed'));
     }
+  }
+
+  // Studio V5 — local demo preview, no backend or fabricated measurements.
+  const labOutput = document.getElementById('studioLabOutput');
+  const labModes = [...document.querySelectorAll('[data-lab-mode]')];
+  const previews = {
+    architecture: 'krish@ai-lab:~$ architecture\nLocal template · multi-agent RAG\n01  Ingest documents\n02  Retrieve relevant context\n03  Reason & validate results\n04  Human review\n→ Explore the full demo in AI Lab.',
+    risk: 'krish@ai-lab:~$ risk-demo\nEducational calculator\nInputs: loan, income, score, debt ratio\nOutput: illustrative heuristic score\nNot a calibrated default probability.\n→ Change the inputs in AI Lab.',
+    projects: 'krish@ai-lab:~$ projects\nKisanMitra — Agricultural AI\nSmartFin AI — Finance automation\nHPAD — Travel management\nWhite Swan — Travel portal\n→ Explore commands in the full AI Lab.'
+  };
+  labModes.forEach(button => button.addEventListener('click', () => {
+    const key = button.dataset.labMode;
+    if (!labOutput || !previews[key]) return;
+    labModes.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    labOutput.textContent = previews[key];
+  }));
+  // Enhance visible content with a short entrance; never hide it before JS.
+  const studioReveals = document.querySelectorAll('[data-studio-reveal]');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const studioObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('studio-in-view'); obs.unobserve(entry.target); } });
+    }, { threshold: .12 });
+    studioReveals.forEach(el => studioObserver.observe(el));
   }
 
 });

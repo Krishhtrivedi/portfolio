@@ -184,9 +184,9 @@
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
   <!-- Custom Design System & Animation Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=4.1.0">
+  <link rel="stylesheet" href="css/styles.css?v=5.0.0">
 </head>
-<body class="bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
+<body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
 
   <!-- Side Progress Rail (HPAD / Meet Gajjar Aesthetic) -->
   <aside class="side-progress-rail" aria-hidden="true">
@@ -317,105 +317,45 @@
   <!-- ========================================================================
        1. HERO SECTION (MINIMAL, EDITORIAL & FOCUSED)
        ======================================================================== -->
-  <section class="portfolio-hero border-editorial-b relative overflow-hidden architectural-grid" id="hero">
-    <!-- Ambient Depth Aurora Orbs & SVG Noise Texture -->
-    <div class="ambient-aurora-bg" aria-hidden="true">
-      <div class="aurora-orb-violet"></div>
-      <div class="aurora-orb-cyan"></div>
-      <div class="ambient-noise-layer"></div>
-    </div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
-        <!-- Left Hero Column (7 cols): Identity, Headline, Intro & CTAs -->
-        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
-          
-          <!-- Eyebrow Tag -->
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border-glass)] bg-[var(--glass-surface)] text-[10.5px] sm:text-xs font-mono text-[var(--text-secondary)] max-w-full hero-fade-reveal">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></span>
-            <span class="font-bold text-[var(--text-primary)] truncate">OPEN TO AI & SOFTWARE ENGINEERING · AHMEDABAD</span>
-          </div>
-
-          <!-- Professional Subtitle -->
-          <div class="font-mono text-xs sm:text-sm tracking-wider uppercase text-[#6D28D9] dark:text-[#C084FC] font-semibold hero-fade-reveal delay-100">
-            AI DEVELOPMENT · FULL-STACK · AUTOMATION
-          </div>
-
-          <!-- Main Headline (Editorial Typography) -->
-          <h1 class="font-display font-extrabold portfolio-headline tracking-tight text-[var(--text-primary)]">
-            <span class="hero-line-mask"><span class="hero-line-reveal">Krish Trivedi.</span></span>
-            <span class="hero-line-mask"><span class="hero-line-reveal delay-200 font-serif italic font-normal text-gradient-primary">Building intelligence.</span></span>
-          </h1>
-
-          <!-- High-Impact, Results-Driven Introduction -->
-          <p class="text-base sm:text-lg text-[var(--text-secondary)] font-sans max-w-xl leading-relaxed hero-fade-reveal delay-300">
-            I build AI-powered applications, automation tools and full-stack platforms that solve real business problems.
-          </p>
-
-          <!-- Primary Action CTAs with Stacked Mobile Full-Width Layout -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 hero-fade-reveal delay-400">
-            <a href="#projects" class="btn-luxury btn-primary-gradient w-full sm:w-auto justify-center min-h-[48px] text-sm">
-              <span>Explore Projects</span>
-              <i data-lucide="arrow-down" class="w-4 h-4"></i>
-            </a>
-            <a href="resume.html" class="btn-luxury btn-outline-editorial w-full sm:w-auto justify-center min-h-[48px] text-sm">
-              <i data-lucide="file-text" class="w-4 h-4"></i>
-              <span>View Resume</span>
-            </a>
-          </div>
-
+  <section class="studio-hero" id="hero" aria-labelledby="heroTitle">
+    <div class="studio-hero-grid" aria-hidden="true"></div>
+    <div class="studio-container studio-hero-layout">
+      <div class="studio-hero-copy">
+        <div class="studio-availability studio-entrance" style="--enter-delay:0ms"><span class="studio-status-dot"></span> Available for AI &amp; software engineering opportunities</div>
+        <p class="studio-name studio-entrance" style="--enter-delay:60ms">Krish Trivedi <span></span> AI Developer &amp; Full-Stack Engineer</p>
+        <h1 id="heroTitle" class="studio-title studio-entrance" style="--enter-delay:120ms">Engineering<br>intelligence.<br><span>Building the future.</span></h1>
+        <p class="studio-description studio-entrance" style="--enter-delay:180ms">I turn complex business challenges into intelligent applications, automated workflows and reliable web platforms.</p>
+        <div class="studio-actions studio-entrance" style="--enter-delay:240ms">
+          <a href="#projects" class="studio-primary"><span>Explore my work</span><i data-lucide="arrow-down-right" aria-hidden="true"></i></a>
+          <a href="resume.html" class="studio-secondary"><i data-lucide="file-text" aria-hidden="true"></i><span>View resume</span></a>
         </div>
-
-        <!-- Right Hero Column (5 cols): Compact 3D Neural Lattice -->
-        <div class="lg:col-span-5 flex items-center justify-center lg:justify-end hero-fade-reveal delay-300">
-          <div class="neural-panel relative mx-auto lg:mx-0 rounded-2xl bg-[#0A0612] border border-[var(--border-glass)] shadow-2xl overflow-hidden flex items-center justify-center group cursor-grab active:cursor-grabbing" style="touch-action: pan-y;">
-            
-            <!-- 3D Particle Neural Lattice Canvas -->
-            <canvas id="heroNeuralCanvas" class="w-full h-full block" width="420" height="420" style="touch-action: pan-y;"></canvas>
-            
-            <!-- Subtle Center Monogram Badge -->
-            <div class="absolute inset-0 pointer-events-none flex flex-col items-center justify-between p-3.5 bg-gradient-to-t from-[#0A0612]/70 via-transparent to-[#0A0612]/30">
-              <div class="w-full flex items-center justify-between text-[9px] font-mono text-[#C7A77A] dark:text-[#C084FC]/70 tracking-widest uppercase">
-                <span>NEURAL NETWORK</span>
-                <span>INTERACTIVE</span>
-              </div>
-
-              <!-- Center Floating Monogram Pill -->
-              <div class="px-2.5 py-1 rounded-full bg-[#130C22]/85 backdrop-blur-md border border-white/10 flex items-center gap-1.5 shadow-md transform group-hover:scale-105 transition-transform duration-300">
-                <img src="img/logo-kt-light.svg" alt="Krish Trivedi KT Logo" class="w-4 h-auto">
-                <span class="font-display font-semibold text-[10px] text-white tracking-wider">KRISH TRIVEDI</span>
-              </div>
-
-              <div class="w-full text-center text-[9px] font-mono text-[#8E95A5]/70 tracking-wider">
-                Drag to explore
-              </div>
-            </div>
-          </div>
+        <div class="studio-social studio-entrance" style="--enter-delay:300ms">
+          <a href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener noreferrer"><i data-lucide="github" aria-hidden="true"></i>GitHub <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/krishhtrivedi" target="_blank" rel="noopener noreferrer"><i data-lucide="linkedin" aria-hidden="true"></i>LinkedIn <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          <span class="studio-location"><i data-lucide="map-pin" aria-hidden="true"></i>Ahmedabad, India</span>
         </div>
-
       </div>
-
-      <!-- Subtle Scroll Down Interaction Indicator -->
-      <div class="mt-12 pt-6 border-t border-[var(--border-glass)] flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[var(--text-secondary)] hero-fade-reveal delay-500">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>BASED IN AHMEDABAD · AVAILABLE FOR COLLABORATION</span>
+      <div class="studio-hero-visual studio-entrance" style="--enter-delay:160ms">
+        <div class="studio-orb-card">
+          <div class="studio-orb-top"><span><span class="studio-orb-dot"></span> Neural lattice</span><span class="studio-orb-label">Interactive 3D</span></div>
+          <div class="studio-orb-field">
+            <div class="studio-orb-ring ring-a" aria-hidden="true"></div><div class="studio-orb-ring ring-b" aria-hidden="true"></div>
+            <div class="studio-orb-ring ring-c" aria-hidden="true"></div>
+            <canvas id="heroNeuralCanvas" width="460" height="460" aria-label="Interactive rotating neural network visualization"></canvas>
+            <div class="studio-orb-mark" aria-hidden="true"><img src="img/logo-kt-light.svg" alt="" width="52" height="34"></div>
+          </div>
+          <div class="studio-orb-bottom"><span>Drag to rotate</span><button id="neuralMotionToggle" type="button" aria-pressed="false" aria-label="Pause neural animation"><i data-lucide="pause" aria-hidden="true"></i><span>Pause</span></button></div>
         </div>
-        <a href="#projects" class="inline-flex items-center gap-2 min-h-[44px] hover:text-[#6D28D9] dark:hover:text-[#A78BFA] transition-colors group">
-          <span>SCROLL TO EXPLORE</span>
-          <i data-lucide="arrow-down" class="w-3.5 h-3.5 transition-transform group-hover:translate-y-1"></i>
-        </a>
+        <div class="studio-visual-caption"><span>Artificial intelligence</span><span>Systems engineering</span><span>Automation</span></div>
       </div>
-
     </div>
+    <div class="studio-container studio-hero-foot"><a href="#projects"><span>Scroll to explore</span><i data-lucide="arrow-down" aria-hidden="true"></i></a><span>Designed &amp; built by Krish Trivedi</span></div>
   </section>
 
   <!-- ========================================================================
        2. FEATURED PROJECTS (MAIN VISUAL FEATURE – 3D CINEMATIC SLIDER)
        ======================================================================== -->
-  <section class="py-24 sm:py-32 relative overflow-hidden bg-[var(--bg-secondary)] text-[var(--text-primary)] border-t border-b border-[var(--border-glass)]" id="projects">
+  <section class="studio-projects py-20 sm:py-24 relative overflow-hidden text-[var(--text-primary)] border-t border-b border-[var(--border-glass)]" id="projects">
     <!-- Ambient Diffuse Glow & Grid -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
       <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] bg-[radial-gradient(ellipse_at_center,rgba(109,40,217,0.08),transparent_70%)] blur-3xl"></div>
@@ -434,8 +374,7 @@
             <span>Featured Projects</span>
           </div>
           <h2 class="headline-section mt-3">
-            Crafted for Impact.<br>
-            <span class="font-serif italic font-normal text-gradient-primary">Engineered</span> for Scale.
+            Selected work.<br><span class="studio-accent-text">Built for impact.</span>
           </h2>
           <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-2 max-w-xl font-sans leading-relaxed">
             Explore selected projects, my engineering contributions and live deployments.
@@ -465,7 +404,7 @@
         <div id="projectSliderTrack" class="project-slider-track">
           
           <!-- Slide 1: KisanMitra -->
-          <article class="slider-project-card" data-index="0" data-href="projects/kisanmitra.html">
+          <article class="slider-project-card is-active" data-index="0" data-href="projects/kisanmitra.html">
             <div class="slider-card-media">
               <img src="img/projects/kisanmitra-preview.svg" alt="KisanMitra AI Agricultural Platform built by Krish Trivedi" width="1280" height="800" loading="lazy" decoding="async" >
               <div class="slider-card-media-gradient"></div>
@@ -781,50 +720,61 @@
         </div>
       </div>
 
-      <!-- Typographic Three Disciplines List -->
-      <div class="divide-y divide-[var(--border-glass)] border-t border-b border-[var(--border-glass)] scroll-reveal">
-        
-        <!-- Area 1: Artificial Intelligence -->
-        <div class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 items-center group hover:bg-[var(--glass-surface)] transition-colors p-4 sm:p-5 rounded-lg">
-          <div class="md:col-span-1 font-mono text-xs text-[var(--text-secondary)]">01</div>
-          <div class="md:col-span-5 font-display font-bold text-xl sm:text-2xl text-[var(--text-primary)] group-hover:text-[#6D28D9] dark:group-hover:text-[#C084FC] transition-colors">
-            Artificial Intelligence
-          </div>
-          <div class="md:col-span-6 text-sm text-[var(--text-secondary)] font-sans leading-relaxed">
-            Generative AI orchestration, multimodal computer vision, retrieval-augmented generation (RAG), and domain-specific LLM agents.
-          </div>
-        </div>
-
-        <!-- Area 2: Intelligent Application Development -->
-        <div class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 items-center group hover:bg-[var(--glass-surface)] transition-colors p-4 sm:p-5 rounded-lg">
-          <div class="md:col-span-1 font-mono text-xs text-[var(--text-secondary)]">02</div>
-          <div class="md:col-span-5 font-display font-bold text-xl sm:text-2xl text-[var(--text-primary)] group-hover:text-[#6D28D9] dark:group-hover:text-[#C084FC] transition-colors">
-            Intelligent Application Development
-          </div>
-          <div class="md:col-span-6 text-sm text-[var(--text-secondary)] font-sans leading-relaxed">
-            Production full-stack software built with Next.js 15, FastAPI, React 19, Supabase, and high-concurrency microservices.
-          </div>
-        </div>
-
-        <!-- Area 3: Automation & Technology -->
-        <div class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 items-center group hover:bg-[var(--glass-surface)] transition-colors p-4 sm:p-5 rounded-lg">
-          <div class="md:col-span-1 font-mono text-xs text-[var(--text-secondary)]">03</div>
-          <div class="md:col-span-5 font-display font-bold text-xl sm:text-2xl text-[var(--text-primary)] group-hover:text-[#6D28D9] dark:group-hover:text-[#C084FC] transition-colors">
-            Automation &amp; Technology
-          </div>
-          <div class="md:col-span-6 text-sm text-[var(--text-secondary)] font-sans leading-relaxed">
-            Enterprise financial reconciliations (GST &amp; TDS), distributed ETL web scrapers, Docker containerization, and secure cloud infrastructure.
-          </div>
-        </div>
-
+      <div class="studio-bento">
+        <a class="studio-bento-card studio-bento-ai" href="ai-lab.html" data-studio-reveal>
+          <div class="studio-bento-top"><span class="studio-bento-icon"><i data-lucide="brain-circuit" aria-hidden="true"></i></span><i data-lucide="arrow-up-right" class="studio-bento-arrow" aria-hidden="true"></i></div>
+          <div><h3>Artificial intelligence</h3><p>Multimodal applications, computer vision, retrieval-augmented generation and domain-specific agents.</p></div>
+          <div class="studio-bento-tags"><span>Python</span><span>RAG</span><span>Gemini</span><span>LLM orchestration</span></div>
+          <div class="studio-bento-orbit" aria-hidden="true"></div>
+        </a>
+        <a class="studio-bento-card" href="projects.html" data-studio-reveal>
+          <div class="studio-bento-top"><span class="studio-bento-icon"><i data-lucide="code-2" aria-hidden="true"></i></span><i data-lucide="arrow-up-right" class="studio-bento-arrow" aria-hidden="true"></i></div>
+          <div><h3>Full-stack development</h3><p>Responsive, production-ready frontend and backend systems.</p></div>
+          <div class="studio-bento-tags"><span>React</span><span>Next.js</span><span>FastAPI</span></div>
+        </a>
+        <a class="studio-bento-card" href="skills.html" data-studio-reveal>
+          <div class="studio-bento-top"><span class="studio-bento-icon"><i data-lucide="cloud" aria-hidden="true"></i></span><i data-lucide="arrow-up-right" class="studio-bento-arrow" aria-hidden="true"></i></div>
+          <div><h3>Cloud &amp; infrastructure</h3><p>Deployment, secure infrastructure and scalable software systems.</p></div>
+          <div class="studio-bento-tags"><span>AWS</span><span>Render</span><span>Docker</span></div>
+        </a>
+        <a class="studio-bento-card studio-bento-automation" href="projects/smartfin-ai.html" data-studio-reveal>
+          <div class="studio-bento-top"><span class="studio-bento-icon"><i data-lucide="workflow" aria-hidden="true"></i></span><i data-lucide="arrow-up-right" class="studio-bento-arrow" aria-hidden="true"></i></div>
+          <div><h3>Business automation</h3><p>Finance reconciliation, enterprise workflows, data pipelines and intelligent tools designed around real client needs.</p></div>
+          <div class="studio-bento-tags"><span>SmartFin AI</span><span>ETL</span><span>PostgreSQL</span></div>
+          <div class="studio-flow-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+        </a>
       </div>
-
     </div>
   </section>
 
   <!-- ========================================================================
        5. EXPERIENCE PREVIEW (BRIEF VERIFIED SUMMARY - 3 ROLES)
        ======================================================================== -->
+  <section class="studio-lab-preview studio-container" aria-labelledby="studioLabTitle">
+    <div class="studio-lab-layout" data-studio-reveal>
+      <div class="studio-lab-copy">
+        <p class="studio-kicker">EXPERIMENTAL AI LAB</p>
+        <h2 id="studioLabTitle">Ideas, made <span>interactive.</span></h2>
+        <p>Explore local architecture templates, an educational credit risk calculator and a command-driven portfolio terminal. No paid API or live LLM connection required.</p>
+        <a href="ai-lab.html" class="studio-primary">Enter the AI Lab <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="studio-terminal" aria-label="Interactive AI Lab preview">
+        <div class="studio-terminal-bar"><div aria-hidden="true"><span></span><span></span><span></span></div><span>krish@ai-lab:~</span></div>
+        <div class="studio-terminal-tabs" role="group" aria-label="Preview a demonstration">
+          <button type="button" data-lab-mode="architecture" aria-pressed="true">Architecture</button>
+          <button type="button" data-lab-mode="risk" aria-pressed="false">Risk demo</button>
+          <button type="button" data-lab-mode="projects" aria-pressed="false">CLI</button>
+        </div>
+        <pre id="studioLabOutput" aria-live="polite"><span>krish@ai-lab:~$ architecture</span>
+Local template · multi-agent RAG
+01  Ingest documents
+02  Retrieve relevant context
+03  Reason &amp; validate results
+04  Human review
+<span>→ Explore the full demo in AI Lab.</span></pre>
+      </div>
+    </div>
+  </section>
   <section class="py-16 sm:py-24 lg:py-28 border-editorial-b" id="experience">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       
@@ -848,7 +798,7 @@
       </div>
 
       <!-- Brief Verified Experience Table (Strict Reverse-Chronological Order) -->
-      <div class="luxury-card divide-y divide-[var(--border-glass)] border border-[var(--border-glass)] rounded-xl overflow-hidden shadow-sm scroll-reveal">
+      <div class="studio-timeline luxury-card divide-y divide-[var(--border-glass)] border border-[var(--border-glass)] rounded-xl overflow-hidden shadow-sm scroll-reveal">
         
         <!-- Role 1: White Swan Holidays (Aug 2025 – Present) -->
         <div class="p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--glass-surface)] transition-colors">
@@ -903,7 +853,7 @@
   <!-- ========================================================================
        6. FINAL CONTACT CLOSING SECTION (BEAUTIFUL CLOSING STATEMENT)
        ======================================================================== -->
-  <section class="py-24 sm:py-32 bg-[#10131D] text-[#F5F3EE] relative overflow-hidden text-center" id="contact">
+  <section class="studio-contact py-24 sm:py-32 text-[#F5F3EE] relative overflow-hidden text-center" id="contact">
     <!-- Subtle Ambient Glow -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
       <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(82,107,255,0.08),transparent_70%)] blur-3xl"></div>
@@ -911,7 +861,7 @@
     </div>
 
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6 scroll-reveal">
-      <span class="text-xs font-mono text-[#526BFF] uppercase tracking-widest block font-semibold">05 // INITIATE COLLABORATION</span>
+      <span class="text-xs font-mono text-[#526BFF] uppercase tracking-widest block font-semibold">LET’S COLLABORATE</span>
       
       <h2 class="font-display font-bold text-4xl sm:text-6xl text-white tracking-tight leading-tight">
         Have an idea?<br>
@@ -1016,6 +966,6 @@
   </div>
 
   <!-- Main JavaScript Engine -->
-  <script src="js/main.js?v=4.1.0"></script>
+  <script src="js/main.js?v=5.0.0"></script>
 </body>
 </html>
