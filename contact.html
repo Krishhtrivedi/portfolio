@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   
   <!-- Canonical Hostname Enforcer (Redirect www -> apex) -->
   <script>
@@ -109,7 +109,7 @@
   </script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <!-- Custom Design System & Animation Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=4.0.0">
+  <link rel="stylesheet" href="css/styles.css?v=4.1.0">
 </head>
 <body class="bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
 
@@ -333,17 +333,17 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label for="contactName" class="block font-mono text-xs text-[#171717] uppercase mb-1.5">Your Name *</label>
-              <input type="text" id="contactName" required placeholder="Alexander Vance" class="w-full px-4 py-3 bg-[#F5F3EE] border border-[#E6E4DE] text-sm text-[#171717] outline-none focus:border-[#171717] rounded-sm transition-colors">
+              <input type="text" id="contactName" autocomplete="name" enterkeyhint="next" required placeholder="Alexander Vance" class="w-full px-4 py-3 bg-[#F5F3EE] border border-[#E6E4DE] text-sm text-[#171717] outline-none focus:border-[#171717] rounded-sm transition-colors">
             </div>
             <div>
               <label for="contactEmail" class="block font-mono text-xs text-[#171717] uppercase mb-1.5">Your Email *</label>
-              <input type="email" id="contactEmail" required placeholder="alex@company.com" class="w-full px-4 py-3 bg-[#F5F3EE] border border-[#E6E4DE] text-sm text-[#171717] outline-none focus:border-[#171717] rounded-sm transition-colors">
+              <input type="email" id="contactEmail" autocomplete="email" inputmode="email" enterkeyhint="next" required placeholder="alex@company.com" class="w-full px-4 py-3 bg-[#F5F3EE] border border-[#E6E4DE] text-sm text-[#171717] outline-none focus:border-[#171717] rounded-sm transition-colors">
             </div>
           </div>
 
           <div>
             <label for="contactSubject" class="block font-mono text-xs text-[#171717] uppercase mb-1.5">Project Scope / Subject</label>
-            <input type="text" id="contactSubject" placeholder="AI Application / Next.js Web Portal / Automation" class="w-full px-4 py-3 bg-[#F5F3EE] border border-[#E6E4DE] text-sm text-[#171717] outline-none focus:border-[#171717] rounded-sm transition-colors">
+            <input type="text" id="contactSubject" autocomplete="off" enterkeyhint="next" placeholder="AI Application / Next.js Web Portal / Automation" class="w-full px-4 py-3 bg-[#F5F3EE] border border-[#E6E4DE] text-sm text-[#171717] outline-none focus:border-[#171717] rounded-sm transition-colors">
           </div>
 
           <div>
@@ -382,7 +382,7 @@
 
   <!-- EmailJS CDN & Application Engine -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="js/main.js?v=4.0.0"></script>
+  <script src="js/main.js?v=4.1.0"></script>
   <!-- Premium Branded Page Preloader (HPAD Luxury Cinematic Style) -->
   <div id="pagePreloader" aria-hidden="true">
     <div class="preloader-logo-wrap" style="position: relative; width: 84px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">

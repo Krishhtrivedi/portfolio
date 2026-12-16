@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- Canonical Hostname Enforcer (Redirect www -> apex) -->
   <script>
@@ -112,7 +112,7 @@
   </script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <!-- Custom Design System & Animation Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=4.0.0">
+  <link rel="stylesheet" href="css/styles.css?v=4.1.0">
 </head>
 <body class="bg-[#10131D] text-[#F5F3EE] font-sans antialiased relative architectural-grid-dark">
 
@@ -391,7 +391,7 @@
           <span class="text-[10px] text-emerald-400 font-mono">LOCAL</span>
         </div>
 
-        <div class="p-3 bg-[#0E121D] border-b border-white/[0.06] flex flex-nowrap sm:flex-wrap overflow-x-auto scrollbar-none items-center gap-2 text-xs font-mono">
+        <div class="mobile-terminal-chips p-3 bg-[#0E121D] border-b border-white/[0.06] flex flex-wrap items-center gap-2 text-xs font-mono">
           <span class="text-[#8E95A5] self-center flex-shrink-0">Commands:</span>
           <button class="terminal-quick-chip flex-shrink-0 whitespace-nowrap min-h-[44px] px-3 py-1.5 rounded bg-white/[0.05] hover:bg-[#526BFF]/20 text-[#526BFF] border border-white/[0.08]" data-cmd="skills">skills</button>
           <button class="terminal-quick-chip flex-shrink-0 whitespace-nowrap min-h-[44px] px-3 py-1.5 rounded bg-white/[0.05] hover:bg-[#526BFF]/20 text-[#526BFF] border border-white/[0.08]" data-cmd="projects">projects</button>
@@ -406,7 +406,7 @@
 
         <div class="p-3 bg-[#121622] border-t border-white/[0.08] flex items-center gap-2">
           <span class="text-[#526BFF] font-mono text-xs hidden sm:inline">krish@ai-lab:~$</span>
-          <input type="text" id="terminalInput" placeholder="Type command here..." class="flex-1 bg-transparent border-0 outline-none text-base font-mono text-white placeholder-white/30">
+          <input type="text" id="terminalInput" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Terminal command" placeholder="Type command here..." class="flex-1 bg-transparent border-0 outline-none text-base font-mono text-white placeholder-white/30">
           <button id="terminalRunBtn" class="px-4 min-h-[44px] bg-[#526BFF] text-white text-xs font-mono rounded hover:bg-[#3E54E6]">Run</button>
         </div>
       </div>
@@ -488,7 +488,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=4.0.0"></script>
+  <script src="js/main.js?v=4.1.0"></script>
   <!-- Premium Branded Page Preloader (HPAD Luxury Cinematic Style) -->
   <div id="pagePreloader" aria-hidden="true">
     <div class="preloader-logo-wrap" style="position: relative; width: 84px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">

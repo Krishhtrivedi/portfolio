@@ -425,8 +425,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateSlider(offsetDelta = 0) {
-      const isMobile = window.innerWidth <= 768;
-      const isTablet = window.innerWidth > 768 && window.innerWidth <= 1024;
+      const isMobile = window.innerWidth <= 1023;
+      const isTablet = window.innerWidth > 1023 && window.innerWidth <= 1200;
 
       cards.forEach((card, i) => {
         let diff = (i - currentIndex) % N;
@@ -434,6 +434,8 @@ document.addEventListener('DOMContentLoaded', () => {
         let d = diff;
         if (d > N / 2) d -= N;
 
+        card.setAttribute('aria-hidden', String(isMobile && d !== 0));
+        card.inert = isMobile && d !== 0;
         const prevD = card._lastD !== undefined ? card._lastD : d;
         card._lastD = d;
 
@@ -505,16 +507,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Dynamically size mobile stage height to active card to prevent clipping or dead space
-      if (isMobile) {
-        const activeCard = cards[currentIndex];
-        if (activeCard) {
-          const cardHeight = activeCard.offsetHeight;
-          stage.style.height = `${Math.max(495, cardHeight + 28)}px`;
-        }
-      } else {
-        stage.style.height = '';
-      }
+      // Mobile slides are in normal document flow; desktop sizing remains in CSS.
+      stage.style.height = '';
 
       // Update Active Slide Index Text
       if (currentEl) currentEl.textContent = String(currentIndex + 1).padStart(2, '0');
@@ -530,6 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const dots = dotsContainer.querySelectorAll('.slider-dot');
         dots.forEach((dot, idx) => {
           dot.classList.toggle('active', idx === currentIndex);
+          dot.setAttribute('aria-current', idx === currentIndex ? 'true' : 'false');
         });
       }
     }
@@ -549,10 +544,11 @@ document.addEventListener('DOMContentLoaded', () => {
       updateSlider(0);
     }
 
+    let lastSwipeAt = 0;
     // Direct click on side cards to advance, or on center card to open project details
     cards.forEach((card, idx) => {
       card.addEventListener('click', (e) => {
-        if (Math.abs(currentDeltaX) > 8) return; // Prevent navigation during drag
+        if (Math.abs(currentDeltaX) > 8 || Date.now() - lastSwipeAt < 450) { e.preventDefault(); return; }
         let diff = (idx - currentIndex) % N;
         if (diff < 0) diff += N;
         let d = diff;
@@ -587,6 +583,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('keydown', (e) => {
       const rect = stage.getBoundingClientRect();
       if (rect.top < window.innerHeight && rect.bottom > 0) {
+        if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
         if (e.key === 'ArrowRight') {
           nextSlide();
           restartAutoPlay();
@@ -631,6 +628,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Touch Swipe Interaction (Mobile Pan-Y Safe)
     let touchStartY = 0;
     let isSwiping = false;
+    let swipeAxis = null;
 
     stage.addEventListener('touchstart', (e) => {
       if (e.touches.length === 1) {
@@ -638,6 +636,7 @@ document.addEventListener('DOMContentLoaded', () => {
         touchStartY = e.touches[0].clientY;
         currentDeltaX = 0;
         isSwiping = true;
+        swipeAxis = null;
         stopAutoPlay();
       }
     }, { passive: true });
@@ -647,19 +646,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const deltaX = e.touches[0].clientX - startX;
       const deltaY = e.touches[0].clientY - touchStartY;
 
-      if (Math.abs(deltaX) > Math.abs(deltaY) + 5) {
-        currentDeltaX = deltaX;
-        updateSlider(currentDeltaX);
+      if (swipeAxis === null && Math.max(Math.abs(deltaX), Math.abs(deltaY)) > 12) {
+        swipeAxis = Math.abs(deltaX) > Math.abs(deltaY) + 5 ? 'x' : 'y';
       }
+      if (swipeAxis === 'x') { currentDeltaX = deltaX; updateSlider(currentDeltaX); }
     }, { passive: true });
 
     stage.addEventListener('touchend', () => {
       if (!isSwiping) return;
       isSwiping = false;
-      if (currentDeltaX < -40) {
-        nextSlide();
-      } else if (currentDeltaX > 40) {
-        prevSlide();
+      if (swipeAxis === 'x' && currentDeltaX < -40) {
+        lastSwipeAt = Date.now(); nextSlide();
+      } else if (swipeAxis === 'x' && currentDeltaX > 40) {
+        lastSwipeAt = Date.now(); prevSlide();
       } else {
         updateSlider(0);
       }
@@ -667,10 +666,14 @@ document.addEventListener('DOMContentLoaded', () => {
       restartAutoPlay();
     }, { passive: true });
 
+    stage.addEventListener('touchcancel', () => {
+      isSwiping = false; swipeAxis = null; currentDeltaX = 0; updateSlider(0); restartAutoPlay();
+    }, { passive: true });
+
     // Robust Autoplay Timer Management
     function startAutoPlay() {
       stopAutoPlay();
-      if (isHovered || !isVisible) return;
+      if (isHovered || !isVisible || window.innerWidth <= 1023 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       autoPlayTimer = setInterval(() => {
         nextSlide();
       }, AUTOPLAY_INTERVAL);
@@ -726,7 +729,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Responsive Window Resize Handler
     window.addEventListener('resize', () => {
-      updateSlider(0);
+      updateSlider(0); restartAutoPlay();
     });
 
     // Initial Execution
@@ -875,6 +878,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     canvas.addEventListener('touchend', () => { isDragging = false; });
+    canvas.addEventListener('touchcancel', () => { isDragging = false; });
 
     let isVisible = true;
     let animId = null;
