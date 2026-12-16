@@ -3185,3 +3185,9 @@ html.dark .studio-hero::before { background:radial-gradient(ellipse,rgba(101,78,
 .skip-link:focus { transform:translateY(0); }
 #main-content { scroll-margin-top:calc(var(--header-height,72px) + 12px); }
 @media print { .skip-link { display:none!important; } }
+
+/* V5.1.1 Lighthouse contrast corrections, tested light and dark palettes */
+html:not(.dark) footer .text-emerald-400, html:not(.dark) #fullscreenMenu .text-emerald-400 { color:#065f46!important; }
+html:not(.dark) footer .studio-footer-meta { color:#555!important; }
+html.dark footer .studio-footer-meta { color:#aeb7c8!important; }
+html:not(.dark) footer a:hover { color:#4c1d95!important; }
