@@ -156,7 +156,7 @@
   <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
   <!-- Custom Design System & Animation Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=5.2.0">
+  <link rel="stylesheet" href="css/styles.css?v=5.3.0">
 </head>
 <body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -827,6 +827,19 @@ Local template · multi-agent RAG
   <!-- ========================================================================
        6. FINAL CONTACT CLOSING SECTION (BEAUTIFUL CLOSING STATEMENT)
        ======================================================================== -->
+  <section class="studio-container v53-recruiter-section" id="github-activity" aria-labelledby="v53-github-title">
+    <div class="v53-panel">
+      <div class="v53-section-head">
+        <div><h2 id="v53-github-title">Explore the work behind the portfolio.</h2><p class="v53-info">Search my portfolio, find answers about my background, or load recent public repositories directly from GitHub.</p></div>
+        <div class="v53-action-row"><button type="button" class="v53-button" data-v53-open="search">Search portfolio</button><button type="button" class="v53-button" data-v53-open="ask">Ask Krish</button></div>
+      </div>
+      <div class="v53-github-head"><h3>Public GitHub repositories</h3><a href="https://github.com/Krishhtrivedi?tab=repositories" target="_blank" rel="noopener noreferrer" class="v53-link">View GitHub profile</a></div>
+      <p class="v53-info" data-github-status aria-live="polite">Load public repository data on request. Private repositories are not shown.</p>
+      <div class="v53-repo-grid" data-github-list></div>
+      <button class="v53-button" type="button" data-github-load>Load GitHub activity</button>
+    </div>
+  </section>
+
   <section class="studio-contact py-24 sm:py-32 text-[#F5F3EE] relative overflow-hidden text-center" id="contact">
     <!-- Subtle Ambient Glow -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -942,6 +955,7 @@ Local template · multi-agent RAG
   </div>
 
   <!-- Main JavaScript Engine -->
-  <script defer src="js/main.js?v=5.2.0"></script>
+  <script defer src="js/main.js?v=5.3.0"></script>
+  <script defer src="js/recruiter.js?v=5.3.0"></script>
 </body>
 </html>

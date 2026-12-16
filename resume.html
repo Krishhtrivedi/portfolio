@@ -84,7 +84,7 @@
   <link rel="stylesheet" href="css/tailwind.min.css?v=5.2.0">
   <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <!-- Custom Design System & Animation Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=5.2.0">
+  <link rel="stylesheet" href="css/styles.css?v=5.3.0">
   <style>
     @media print {
       header, footer, .no-print, #fullscreenMenu, #pagePreloader { display: none !important; }
@@ -226,6 +226,11 @@
       </button>
     </div>
     
+    <nav class="v53-panel v53-resume-nav no-print" aria-label="Resume quick navigation">
+    <h2>Recruiter quick view</h2><p class="v53-info">Jump to a section, explore a case study or share the current resume.</p>
+    <div class="v53-action-row"><a class="v53-button" href="#cv-summary">Summary</a><a class="v53-button" href="#cv-experience">Experience</a><a class="v53-button" href="#cv-projects">Projects</a><a class="v53-button" href="#cv-education">Education</a><a class="v53-button" href="#cv-skills">Skills</a><button class="v53-button" type="button" data-copy-profile>Copy resume link</button></div>
+    <p id="v53-resume-status" class="v53-info" role="status"></p>
+  </nav>
     <!-- Editorial CV Container -->
     <div class="luxury-card p-5 sm:p-10 lg:p-14 bg-white shadow-xl shadow-black/[0.04]">
       
@@ -249,7 +254,7 @@
       </div>
 
       <!-- Professional Summary -->
-      <section class="py-8 border-editorial-b">
+      <section id="cv-summary" class="py-8 border-editorial-b">
         <h2 class="font-mono text-xs text-[#171717] font-bold uppercase tracking-wider mb-3">01 // PROFESSIONAL SUMMARY</h2>
         <p class="text-sm text-[#777777] leading-relaxed">
           Ambitious AI Developer and Information Technology engineer with cross-functional expertise across modern Artificial Intelligence, Machine Learning pipelines, full-stack cloud applications (Next.js, FastAPI, Supabase), and hardened IT infrastructure (firewalls, Microsoft 365, network governance). Finalist at Smart India Hackathon (SIH 2025) for KisanMitra AI Krishi Officer. Proven record designing and maintaining commercial web platforms on Render.
@@ -257,7 +262,7 @@
       </section>
 
       <!-- Work Experience -->
-      <section class="py-8 border-editorial-b space-y-6">
+      <section id="cv-experience" class="py-8 border-editorial-b space-y-6">
         <h2 class="font-mono text-xs text-[#171717] font-bold uppercase tracking-wider mb-4">02 // WORK EXPERIENCE</h2>
         
         <!-- Experience 1 -->
@@ -290,12 +295,12 @@
       </section>
 
       <!-- Key Projects -->
-      <section class="py-8 border-editorial-b space-y-6">
+      <section id="cv-projects" class="py-8 border-editorial-b space-y-6">
         <h2 class="font-mono text-xs text-[#171717] font-bold uppercase tracking-wider mb-4">03 // SELECTED PROJECTS</h2>
 
         <div>
           <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs font-mono mb-1">
-            <span class="font-bold text-[#171717]">KisanMitra – AI Krishi Officer (SIH 2025 Finalist)</span>
+            <span class="font-bold text-[#171717]"><a href="projects/kisanmitra.html" class="v53-inline-link">KisanMitra – AI Krishi Officer (SIH 2025 Finalist)</a></span>
             <span class="text-[#526BFF]">Python, FastAPI, Gemini Vision, Whisper</span>
           </div>
           <p class="text-xs text-[#777777] leading-relaxed">
@@ -305,7 +310,7 @@
 
         <div>
           <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs font-mono mb-1">
-            <span class="font-bold text-[#171717]">HPAD Travel Management System</span>
+            <span class="font-bold text-[#171717]"><a href="projects/hpad-travel.html" class="v53-inline-link">HPAD Travel Management System</a></span>
             <span class="text-[#526BFF]">Next.js 15, React 19, Supabase, Render</span>
           </div>
           <p class="text-xs text-[#777777] leading-relaxed">
@@ -325,7 +330,7 @@
       </section>
 
       <!-- Education & Certification -->
-      <section class="py-8 border-editorial-b space-y-4">
+      <section id="cv-education" class="py-8 border-editorial-b space-y-4">
         <h2 class="font-mono text-xs text-[#171717] font-bold uppercase tracking-wider mb-4">04 // EDUCATION & CERTIFICATIONS</h2>
 
         <div class="flex flex-col sm:flex-row sm:items-baseline justify-between text-xs font-mono">
@@ -354,7 +359,7 @@
       </section>
 
       <!-- Skills Matrix -->
-      <section class="pt-8">
+      <section id="cv-skills" class="pt-8">
         <h2 class="font-mono text-xs text-[#171717] font-bold uppercase tracking-wider mb-4">05 // TECHNICAL ARSENAL</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
           <div>
@@ -398,7 +403,8 @@
     </div>
   </footer>
 
-  <script defer src="js/main.js?v=5.2.0"></script>
+  <script defer src="js/main.js?v=5.3.0"></script>
+  <script defer src="js/recruiter.js?v=5.3.0"></script>
   <!-- Premium Branded Page Preloader (HPAD Luxury Cinematic Style) -->
   <div id="pagePreloader" aria-hidden="true">
     <div class="preloader-logo-wrap" style="position: relative; width: 84px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">

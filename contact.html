@@ -81,7 +81,7 @@
   <link rel="stylesheet" href="css/tailwind.min.css?v=5.2.0">
   <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <!-- Custom Design System & Animation Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=5.2.0">
+  <link rel="stylesheet" href="css/styles.css?v=5.3.0">
 </head>
 <body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -292,11 +292,12 @@
       <!-- Right Column: Functional Inquiry Form (7 cols) -->
       <div class="lg:col-span-7 luxury-card p-5 sm:p-8 lg:p-10 bg-white border-editorial">
         <h2 class="font-display font-bold text-2xl text-[#171717] mb-2">Project Inquiry Form</h2>
-        <p class="text-xs text-[#777777] font-mono mb-6">Fill out the details to prepare an email inquiry. If direct delivery is unavailable, your email app will open for you to send it.</p>
+        <p class="text-xs text-[#777777] font-mono mb-6">Prepare an email draft, then open your email app to send it or copy the message. This form does not send messages automatically. Your details stay in your browser until you choose to send.</p>
 
+        <noscript><p>JavaScript is disabled. <a href="mailto:krish.trivedi28@gmail.com">Email Krish directly</a>.</p></noscript>
         <form id="contactForm" class="space-y-5">
           <!-- Submission Status & Alert Feedback -->
-          <div id="contactStatusAlert" class="hidden mb-6 rounded-sm p-4 text-xs font-mono border transition-all"></div>
+          <div id="contactStatusAlert" role="status" aria-live="polite" class="hidden mb-6 rounded-sm p-4 text-xs font-mono border transition-all"></div>
 
           <!-- Anti-Spam Hidden Honeypot Field -->
           <div class="hidden" style="display:none !important;" aria-hidden="true">
@@ -306,26 +307,26 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label for="contactName" class="block font-mono text-xs text-[#171717] uppercase mb-1.5">Your Name *</label>
-              <input type="text" id="contactName" autocomplete="name" enterkeyhint="next" required placeholder="Alexander Vance" class="w-full px-4 py-3 bg-[#F5F3EE] border border-[#E6E4DE] text-sm text-[#171717] outline-none focus:border-[#171717] rounded-sm transition-colors">
+              <input type="text" id="contactName" maxlength="120" autocomplete="name" enterkeyhint="next" required placeholder="Alexander Vance" class="w-full px-4 py-3 bg-[#F5F3EE] border border-[#E6E4DE] text-sm text-[#171717] outline-none focus:border-[#171717] rounded-sm transition-colors">
             </div>
             <div>
               <label for="contactEmail" class="block font-mono text-xs text-[#171717] uppercase mb-1.5">Your Email *</label>
-              <input type="email" id="contactEmail" autocomplete="email" inputmode="email" enterkeyhint="next" required placeholder="alex@company.com" class="w-full px-4 py-3 bg-[#F5F3EE] border border-[#E6E4DE] text-sm text-[#171717] outline-none focus:border-[#171717] rounded-sm transition-colors">
+              <input type="email" id="contactEmail" maxlength="254" autocomplete="email" inputmode="email" enterkeyhint="next" required placeholder="alex@company.com" class="w-full px-4 py-3 bg-[#F5F3EE] border border-[#E6E4DE] text-sm text-[#171717] outline-none focus:border-[#171717] rounded-sm transition-colors">
             </div>
           </div>
 
           <div>
             <label for="contactSubject" class="block font-mono text-xs text-[#171717] uppercase mb-1.5">Project Scope / Subject</label>
-            <input type="text" id="contactSubject" autocomplete="off" enterkeyhint="next" placeholder="AI Application / Next.js Web Portal / Automation" class="w-full px-4 py-3 bg-[#F5F3EE] border border-[#E6E4DE] text-sm text-[#171717] outline-none focus:border-[#171717] rounded-sm transition-colors">
+            <input type="text" id="contactSubject" maxlength="180" autocomplete="off" enterkeyhint="next" placeholder="AI Application / Next.js Web Portal / Automation" class="w-full px-4 py-3 bg-[#F5F3EE] border border-[#E6E4DE] text-sm text-[#171717] outline-none focus:border-[#171717] rounded-sm transition-colors">
           </div>
 
           <div>
             <label for="contactMessage" class="block font-mono text-xs text-[#171717] uppercase mb-1.5">Message / Requirements *</label>
-            <textarea id="contactMessage" rows="5" required placeholder="Describe your product vision, timeline, architecture expectations, or collaboration goals..." class="w-full px-4 py-3 bg-[#F5F3EE] border border-[#E6E4DE] text-sm text-[#171717] outline-none focus:border-[#171717] rounded-sm transition-colors resize-none"></textarea>
+            <textarea id="contactMessage" maxlength="4000" rows="5" required placeholder="Describe your product vision, timeline, architecture expectations, or collaboration goals..." class="w-full px-4 py-3 bg-[#F5F3EE] border border-[#E6E4DE] text-sm text-[#171717] outline-none focus:border-[#171717] rounded-sm transition-colors resize-none"></textarea>
           </div>
 
           <button type="submit" class="btn-luxury btn-primary-dark w-full min-h-[48px] justify-center py-4 text-xs">
-            <span>PREPARE INQUIRY</span>
+            <span>PREPARE EMAIL DRAFT</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
         </form>
@@ -354,8 +355,9 @@
   </footer>
 
   <!-- EmailJS CDN & Application Engine -->
-  <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script defer src="js/main.js?v=5.2.0"></script>
+  
+  <script defer src="js/main.js?v=5.3.0"></script>
+  <script defer src="js/recruiter.js?v=5.3.0"></script>
   <!-- Premium Branded Page Preloader (HPAD Luxury Cinematic Style) -->
   <div id="pagePreloader" aria-hidden="true">
     <div class="preloader-logo-wrap" style="position: relative; width: 84px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">

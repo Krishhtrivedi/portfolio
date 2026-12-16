@@ -3305,3 +3305,57 @@ html.dark .fullscreen-menu { background-color:#0b0d12!important; }
 @media print {
   .studio-v5 #navbar { display:none!important; }
 }
+
+
+/* V5.3 - recruiter tools. Existing V5.2 layout and palette remain intact. */
+.v53-panel {padding:clamp(18px,3vw,32px);border:1px solid var(--studio-line);border-radius:18px;background:var(--studio-panel);color:var(--studio-ink);box-shadow:0 14px 36px -27px var(--refine-shadow)}
+.v53-recruiter-section {padding-block:clamp(28px,5vw,64px);scroll-margin-top:100px}
+.v53-section-head {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--studio-line)}
+.v53-section-head h2,.v53-resume-nav h2 {font-family:var(--font-display);font-size:clamp(1.35rem,2.25vw,2rem);font-weight:750;letter-spacing:-.04em;line-height:1.2;margin:0 0 8px}
+.v53-info {font-size:.82rem;line-height:1.6;color:var(--studio-muted);margin:6px 0}
+.v53-action-row,.v53-draft-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.v53-button,.v53-preview-button,.v53-close,.v53-question {display:inline-flex;justify-content:center;align-items:center;min-height:44px;border:1px solid var(--studio-line);border-radius:8px;padding:9px 14px;color:var(--studio-ink);background:var(--studio-panel);font:650 .82rem/1.3 var(--font-sans);text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s}
+.v53-button:hover,.v53-preview-button:hover,.v53-question:hover,.v53-close:hover {background:var(--accent-soft);border-color:var(--studio-accent)}
+.v53-button[aria-pressed="true"],.v53-preview-button[aria-pressed="true"] {background:var(--refine-button);color:#fff;border-color:var(--refine-button)}
+.v53-button:disabled {opacity:.65;cursor:wait}
+.v53-link,.v53-inline-link {color:var(--studio-accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.v53-github-head {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:22px}
+.v53-github-head h3 {font-weight:750;font-size:1.06rem;margin:0}
+.v53-repo-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-block:13px}
+.v53-repo-grid:empty {display:none}
+.v53-repo {display:flex;flex-direction:column;gap:7px;min-width:0;padding:14px;border:1px solid var(--studio-line);background:var(--bg-secondary);border-radius:10px;color:var(--studio-ink);overflow-wrap:anywhere;text-decoration:none}
+.v53-repo:hover {border-color:var(--studio-accent)}
+.v53-repo strong {font-size:.94rem}.v53-repo span,.v53-repo p {font-size:.76rem;color:var(--studio-muted);margin:0}
+.v53-nav-search {display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;color:var(--studio-ink);background:var(--studio-panel);border:1px solid var(--studio-line);border-radius:999px;cursor:pointer;padding:7px}
+.v53-nav-search svg {width:17px;height:17px}
+.v53-search-word {display:none;font-size:.72rem;font-weight:700}
+@media(min-width:1440px){.v53-search-word{display:inline}.v53-nav-search{padding-inline:11px}}
+.v53-menu-search {display:flex;align-items:center;min-height:48px;width:100%;margin-bottom:10px;padding:8px 12px;border:1px solid var(--studio-line);background:var(--studio-panel);color:var(--studio-ink);border-radius:9px;font-weight:700}
+.v53-dialog {width:min(95vw,620px);max-height:min(82dvh,710px);padding:0;border:1px solid var(--studio-line);border-radius:18px;background:var(--studio-panel);color:var(--studio-ink);margin:auto;box-shadow:0 25px 90px #0005;overflow:auto;overscroll-behavior:contain;z-index:9999}
+.v53-dialog::backdrop {background:#0a1019a8}
+.v53-dialog-shell {padding:clamp(15px,3vw,25px);display:flex;flex-direction:column;gap:12px;min-width:0}
+.v53-dialog-header {display:flex;justify-content:space-between;align-items:center;gap:10px}
+.v53-dialog-header h2 {font-size:1.35rem;line-height:1.25;font-weight:800;letter-spacing:-.04em;margin:0}
+.v53-modes {display:flex;gap:7px}.v53-modes button{flex:1 1 0}
+.v53-query-form {display:flex;align-items:center;gap:8px}
+.v53-query {flex:1;min-width:0;width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--studio-line);background:var(--bg-secondary);color:var(--studio-ink);font:500 16px var(--font-sans)}
+.v53-query::placeholder {color:var(--studio-muted)}
+.v53-results {display:grid;gap:6px;max-height:390px;overflow:auto;overscroll-behavior:contain}
+.v53-result {display:grid;gap:2px;border:1px solid transparent;border-radius:7px;background:var(--bg-secondary);padding:10px 12px;color:var(--studio-ink);text-decoration:none;min-height:48px;overflow-wrap:anywhere}
+.v53-result:hover,.v53-result:focus-visible {border-color:var(--studio-accent);background:var(--accent-soft)}
+.v53-result strong {font-size:.88rem}.v53-result span {font-size:.76rem;color:var(--studio-muted)}
+.v53-answer-heading {font-size:.78rem;color:var(--studio-muted)}.v53-answer{line-height:1.65;overflow-wrap:anywhere;margin:4px 0}
+.v53-question {width:100%;justify-content:flex-start;text-align:left}
+.v53-resume-nav {margin-bottom:16px}.v53-resume-nav .v53-action-row{margin-top:12px}
+.v53-preview-controls {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
+.v53-preview-controls .v53-info {flex:1 1 100%;font-size:.72rem}
+.v53-preview-button {font-size:.75rem;min-height:44px}
+.project-image-frame.v53-preview-compact {width:min(100%,250px);margin-inline:auto;border:5px solid var(--studio-line);border-radius:14px;aspect-ratio:9/16;background:var(--bg-secondary)}
+.project-image-frame.v53-preview-compact img {object-fit:contain!important}
+.v53-draft-actions {margin-block:10px}
+.v53-draft-copy {display:block;width:100%;min-height:130px;color:var(--studio-ink);background:var(--bg-secondary);border:1px solid var(--studio-line);padding:10px}
+.v53-dialog [hidden] {display:none!important}
+@media(max-width:767px){.v53-repo-grid {grid-template-columns:minmax(0,1fr)}.v53-dialog{max-height:85dvh;width:calc(100% - 24px)}.v53-section-head .v53-action-row{width:100%}.v53-section-head .v53-action-row button{flex:1 1 110px}.v53-query-form{gap:5px}.v53-dialog-shell{padding:15px}}
+@media(max-width:479px){.v53-nav-search{display:none}.v53-dialog-header h2{font-size:1.15rem}}
+@media(prefers-reduced-motion:reduce){.v53-button,.v53-question,.v53-preview-button{transition:none}}
+@media print{.v53-dialog,.v53-recruiter-section,.v53-resume-nav,.v53-nav-search,.v53-preview-controls{display:none!important}}
