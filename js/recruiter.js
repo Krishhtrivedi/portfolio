@@ -19,6 +19,7 @@
     ['Skills','Technical skills and stack','skills.html','python java react fastapi next.js aws cloud infrastructure'],
     ['Education','B.Tech IT and qualifications','education.html','college diploma jg university graduation 2028 certification'],
     ['Services','Engineering and automation solutions','services.html','freelance consulting business'],
+    ['Recruiter overview','A concise hiring overview, work evidence and resume','recruiter.html','recruiter hire jobs hiring portfolio skills evidence'],
     ['Resume','View the recruiter-friendly CV','resume.html','cv hire hiring resume qualifications'],
     ['Download resume PDF','Download the current PDF CV','Krish-Trivedi-Resume.pdf','pdf download cv'],
     ['Contact','Email, WhatsApp and inquiry form','contact.html','contact mail email hire collaboration'],
@@ -66,6 +67,7 @@
     if(typeof HTMLDialogElement!=='undefined' && typeof HTMLDialogElement.prototype.showModal==='function') initSearch();
     initGithub();
     initResume();
+    initRecruiter();
     initPreviews();
   }
   function initSearch() {
@@ -173,6 +175,11 @@
       finally{busy=false;trigger.disabled=false;}
     });
   }
+  function initRecruiter(){
+    const b=document.querySelector('[data-copy-recruiter]');if(!b)return;
+    const out=document.getElementById('v54-share-status');const url=origin+'recruiter.html';
+    b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url);out.textContent='Recruiter link copied.';}catch{out.textContent='Copy this link: '+url;}});
+  }
   function initResume(){
     const b=document.querySelector('[data-copy-profile]');if(!b)return;const out=document.getElementById('v53-resume-status');
     b.addEventListener('click',async()=>{const url=origin+'resume.html';try{await navigator.clipboard.writeText(url);out.textContent='Resume link copied.';}catch{out.textContent='Copy this link: '+url;}});
@@ -181,7 +188,8 @@
     document.querySelectorAll('.project-image-frame').forEach(frame=>{
       const img=frame.querySelector('img');if(!img||!frame.closest('article'))return;
       const wrap=element('div','v53-preview-controls');
-      const caption=element('span','v53-info','Portfolio preview — not a live device screenshot');
+      const screenshot=/hpad-preview\.webp|whiteswan-preview\.webp/.test(img.getAttribute('src')||'');
+      const caption=element('span','v53-info',screenshot?'Existing public-page screenshot — compact is a display preview':'Illustrative portfolio preview — not a live device screenshot');
       const wide=button('Wide','v53-preview-button'),narrow=button('Compact','v53-preview-button');
       wide.setAttribute('aria-pressed','true');narrow.setAttribute('aria-pressed','false');wrap.append(caption,wide,narrow);
       frame.after(wrap);

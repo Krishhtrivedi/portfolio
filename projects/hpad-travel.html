@@ -12,7 +12,7 @@
   </script>
 
   <title>HPAD Travel Management System — Case Study | Krish Trivedi</title>
-  <meta name="description" content="Enterprise travel and vehicle dispatch management platform engineered for Hiren Patel Architects with Next.js 15, React 19, Supabase RLS, and Render.">
+  <meta name="description" content="Enterprise travel request and approval platform engineered for Hiren Patel Architects with Next.js 15, React 19, Supabase RLS, and Render.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://krishtrivedi.in/projects/hpad-travel.html">
 
@@ -20,7 +20,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://krishtrivedi.in/projects/hpad-travel.html">
   <meta property="og:title" content="HPAD Travel Management System — Case Study | Krish Trivedi">
-  <meta property="og:description" content="Enterprise travel and vehicle dispatch management platform engineered for Hiren Patel Architects with Next.js 15, React 19, Supabase RLS, and Render.">
+  <meta property="og:description" content="Enterprise travel request and approval platform engineered for Hiren Patel Architects with Next.js 15, React 19, Supabase RLS, and Render.">
   <meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -30,7 +30,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://krishtrivedi.in/projects/hpad-travel.html">
   <meta name="twitter:title" content="HPAD Travel Management System — Case Study | Krish Trivedi">
-  <meta name="twitter:description" content="Enterprise travel and vehicle dispatch management platform engineered for Hiren Patel Architects with Next.js 15, React 19, Supabase RLS, and Render.">
+  <meta name="twitter:description" content="Enterprise travel request and approval platform engineered for Hiren Patel Architects with Next.js 15, React 19, Supabase RLS, and Render.">
   <meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png">
 
   <!-- Favicon -->
@@ -84,7 +84,7 @@
   <link rel="stylesheet" href="../css/tailwind.min.css?v=5.2.0">
   <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <!-- Custom Design System & Animation Stylesheet -->
-  <link rel="stylesheet" href="../css/styles.css?v=5.3.1">
+  <link rel="stylesheet" href="../css/styles.css?v=5.4.0">
 </head>
 <body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -145,7 +145,7 @@
           <span class="item-title text-lg sm:text-3xl font-bold">09 CONTACT</span>
           <span class="item-sub">LET'S CONNECT</span>
         </a>
-      </nav>
+      <a class="v54-text-link" href="../recruiter.html" style="color:inherit">Recruiter overview ↗</a></nav>
 
       <div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
         <span>AHMEDABAD, GUJARAT, INDIA · +91 8849213790</span>
@@ -214,13 +214,13 @@
         HPAD Travel Management System
       </h1>
       <p class="text-lg text-[#777777] mt-3 max-w-2xl leading-relaxed">
-        Enterprise corporate travel logistics and vehicle dispatching platform engineered for Hiren Patel Architects & Design (HPAD).
+        Enterprise travel request and approval platform engineered for Hiren Patel Architects & Design (HPAD).
       </p>
     </div>
 
     <!-- Hero Image Banner -->
     <div class="luxury-card overflow-hidden aspect-[16/9] mb-12 border border-[#E6E4DE]">
-      <img width="1280" height="800" loading="lazy" src="../img/projects/hpad-preview.webp" alt="HPAD Travel Management System Dashboard — Engineered by Krish Trivedi" class="w-full h-full object-cover" decoding="async" loading="lazy">
+      <img width="1280" height="800" loading="lazy" src="../img/projects/hpad-preview.webp" alt="HPAD Travel Management System public sign-in page" class="w-full h-full object-cover" decoding="async" loading="lazy">
     </div>
 
     <!-- Quick Spec Grid -->
@@ -238,7 +238,7 @@
         <div class="font-bold text-[#171717] mt-1">Supabase PostgreSQL RLS</div>
       </div>
       <div>
-        <div class="text-[#777777] uppercase">Production URL</div>
+        <div class="text-[#777777] uppercase">Application URL</div>
         <a href="https://hpad-travel-jyxx.onrender.com/" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-600 hover:underline mt-1 block">Live on Render ↗</a>
       </div>
     </div>
@@ -250,7 +250,7 @@
       <div>
         <h2 class="font-display font-bold text-2xl text-[#171717] mb-3">01 // Problem Statement</h2>
         <p class="text-[#777777] leading-relaxed">
-          Hiren Patel Architects & Design (HPAD), one of India's premier luxury architecture firms, manages dozens of active construction and interior sites across Gujarat. Managing daily travel requisitions, vehicle driver assignments, mileage verification, and fuel reimbursement logs via phone calls and WhatsApp groups caused scheduling collisions, delayed site inspections, and billing discrepancies.
+          Hiren Patel Architects &amp; Design (HPAD) needed a centralized system for flight and external site-visit requests, approval decisions and travel history.
         </p>
       </div>
 
@@ -258,7 +258,7 @@
       <div>
         <h2 class="font-display font-bold text-2xl text-[#171717] mb-3">02 // The Engineering Solution</h2>
         <p class="text-[#777777] leading-relaxed">
-          I designed and deployed an end-to-end corporate travel management system with multi-tiered role authorization (Architect, Project Manager, Operations Director, Driver). Employees can submit detailed travel requisitions with automated routing suggestions, managers approve or modify itineraries in real time, and drivers receive dispatch notifications with navigation directions.
+          I designed a travel management portal with three roles: Super Admin, Admin and Employee. Employees submit travel requests, assigned administrators approve or reject them, and super administrators oversee requests and reports.
         </p>
       </div>
 
@@ -268,8 +268,8 @@
         <ul class="text-[#777777] space-y-2 list-disc list-inside">
           <li>Architected the frontend using Next.js 15 App Router with React 19 server components and Tailwind CSS.</li>
           <li>Engineered the relational database schema in Supabase PostgreSQL, enforcing strict Row-Level Security (RLS) policies so employees only access their authorized division records.</li>
-          <li>Designed driver assignment algorithms and automated status progression (Pending → Approved → Dispatched → Completed → Audited).</li>
-          <li>Set up continuous deployment on Render Cloud web services with custom healthcheck pings to support service monitoring.</li>
+          <li>Implemented request and approval workflows, notification history, and report generation.</li>
+          <li>Configured the application for cloud deployment; the published URL opens the sign-in screen.</li>
         </ul>
       </div>
 
@@ -301,7 +301,7 @@
 
     </div>
 
-  </main>
+  <section class="v54-section" aria-labelledby="v54-evidence"><div class="v54-heading"><h2 id="v54-evidence">Project evidence</h2><a class="v54-text-link" href="../recruiter.html">Recruiter overview →</a></div><div class="v54-evidence"><div><h3>Problem</h3><p>Travel requests and approval tracking across an architecture firm.</p></div><div><h3>My contribution</h3><p>Built a role-based portal for employee requests, admin decisions, notifications and reports.</p></div><div><h3>Technology</h3><p>Next.js · React · TypeScript · Supabase</p></div><div><h3>Evidence &amp; scope</h3><p>Repository documents database-level access policies, approval history and reporting. Live employee data and private dashboards are not shared.</p></div></div><div class="v54-actions"><a class="v54-text-link" href="https://github.com/Krishhtrivedi/hpad-travel/blob/main/package.json" target="_blank" rel="noopener noreferrer">Repository dependency manifest ↗</a><a href="../img/projects/hpad-preview.webp" target="_blank" rel="noopener noreferrer" class="v54-text-link">Existing public sign-in screenshot ↗</a><a href="https://hpad-travel-jyxx.onrender.com/" class="v54-text-link" target="_blank" rel="noopener noreferrer">Open sign-in page ↗</a></div></section></main>
 
   
 
@@ -321,8 +321,8 @@
     </div>
   </footer>
 
-  <script defer src="../js/main.js?v=5.3.1"></script>
-  <script defer src="../js/recruiter.js?v=5.3.1"></script>
+  <script defer src="../js/main.js?v=5.4.0"></script>
+  <script defer src="../js/recruiter.js?v=5.4.0"></script>
   <!-- Premium Branded Page Preloader (HPAD Luxury Cinematic Style) -->
   <div id="pagePreloader" aria-hidden="true">
     <div class="preloader-logo-wrap" style="position: relative; width: 84px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">
