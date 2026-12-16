@@ -157,6 +157,8 @@
 
   <!-- Custom Design System & Animation Stylesheet -->
   <link rel="stylesheet" href="css/styles.css?v=5.4.0">
+<link rel="stylesheet" href="src/shaders/threeui.css">
+  <link rel="stylesheet" href="js/threeui-paper/portfolio-paper.css?v=5.5.0">
 </head>
 <body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -828,6 +830,16 @@ Local template · multi-agent RAG
   <!-- ========================================================================
        6. FINAL CONTACT CLOSING SECTION (BEAUTIFUL CLOSING STATEMENT)
        ======================================================================== -->
+  <div class="studio-container"><section id="threeui-paper" class="kt-paper" data-paper-demo aria-labelledby="kt-paper-title">
+  <div class="kt-paper-head">
+    <div><h2 id="kt-paper-title">Interactive 3D paper</h2><p>A WebGL material study with translucent glass, procedural texture, lighting and inertial paper motion. Explore the original ThreeUI renderer directly.</p></div>
+    <button type="button" class="kt-paper-toggle" data-paper-toggle aria-expanded="false" aria-controls="kt-paper-stage">Launch 3D paper</button>
+  </div>
+  <div id="kt-paper-stage" data-paper-stage hidden></div>
+  <p data-paper-status role="status">Loads on request to keep the portfolio fast.</p>
+  <p class="kt-paper-credit">Original Nocturne certificate demo by <a href="https://threeui.com/three-js/3d-paper/original" target="_blank" rel="noopener noreferrer">ThreeUI</a> · Design demonstration, not a personal credential.</p>
+  <noscript><p class="kt-paper-credit">Enable JavaScript to explore the interactive renderer.</p></noscript>
+</section></div>
   <section class="studio-container v53-recruiter-section" id="github-activity" aria-labelledby="v53-github-title">
     <div class="v53-panel">
       <div class="v53-section-head">
@@ -958,5 +970,7 @@ Local template · multi-agent RAG
   <!-- Main JavaScript Engine -->
   <script defer src="js/main.js?v=5.4.0"></script>
   <script defer src="js/recruiter.js?v=5.4.0"></script>
+<script defer src="js/threeui-paper/loader.js?v=5.5.0"></script>
 </body>
 </html>
+

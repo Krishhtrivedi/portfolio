@@ -1,0 +1,15 @@
+{
+  "name": "threeui-build",
+  "version": "1.0.0",
+  "description": "Static portfolio React island for the registered ThreeUI source",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "private": true
+}
