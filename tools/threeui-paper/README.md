@@ -22,3 +22,7 @@ Source revision:
 - src/shaders/threeui.css: efe4447139f1358dd8e9be68edf6fa46cbefbd1de423a4d6c439ca61d2c8eccf
 
 MIT notices: see LICENSE-THREEUI.txt, LICENSE-REACT.txt, LICENSE-REACT-DOM.txt, LICENSE-SCHEDULER.txt. The original HTML includes the Three.js MIT license header.
+
+## Portfolio customization
+The six registered upstream files remain byte-for-byte unchanged. The derived file `src/shaders/3d-paper/sources/3d-paper-krish.html` adapts only the content, monogram, wordmark and certificate wording to the portfolio owner. The same renderer, shaders, responsiveness and motion remain intact. The current site loads the personalized scene via `paper-profile.mjs`. Copyright and MIT license notices remain in this repository.
+
