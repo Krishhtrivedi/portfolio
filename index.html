@@ -157,6 +157,7 @@
 
   <!-- Custom Design System & Animation Stylesheet -->
   <link rel="stylesheet" href="css/styles.css?v=5.4.0">
+  <link rel="stylesheet" href="css/editorial.css?v=5.6.0">
 <link rel="stylesheet" href="src/shaders/threeui.css">
   <link rel="stylesheet" href="js/threeui-paper/portfolio-paper.css?v=5.5.0">
 </head>
@@ -293,14 +294,14 @@
   <!-- ========================================================================
        1. HERO SECTION (MINIMAL, EDITORIAL & FOCUSED)
        ======================================================================== -->
-  <section class="studio-hero" id="hero" aria-labelledby="heroTitle">
+  <section class="studio-hero kt-editorial-hero" id="hero" aria-labelledby="heroTitle">
     <div class="studio-hero-grid" aria-hidden="true"></div>
     <div class="studio-container studio-hero-layout">
       <div class="studio-hero-copy">
         <div class="studio-availability studio-entrance" style="--enter-delay:0ms"><span class="studio-status-dot"></span> Available for AI &amp; software engineering opportunities</div>
-        <p class="studio-name studio-entrance" style="--enter-delay:60ms">Krish Trivedi <span></span> AI Developer &amp; Full-Stack Engineer</p>
-        <h1 id="heroTitle" class="studio-title studio-entrance" style="--enter-delay:120ms">Engineering<br>intelligence.<br><span>Building the future.</span></h1>
-        <p class="studio-description studio-entrance" style="--enter-delay:180ms">I turn complex business challenges into intelligent applications, automated workflows and reliable web platforms.</p>
+        <h1 id="heroTitle" class="kt-name-title" aria-label="Krish Trivedi"><span class="kt-name-line"><span>Krish</span></span><span class="kt-name-line"><span>Trivedi<span class="kt-name-period">.</span></span></span></h1>
+        <p class="kt-hero-role studio-entrance" style="--enter-delay:260ms">AI Developer <span aria-hidden="true">/</span> Full-Stack Engineer</p>
+        <p class="studio-description studio-entrance" style="--enter-delay:180ms">I build intelligent applications, automate complex workflows and engineer reliable software for real businesses.</p>
         <div class="studio-actions studio-entrance" style="--enter-delay:240ms">
           <a href="#projects" class="studio-primary"><span>Explore my work</span><i data-lucide="arrow-down-right" aria-hidden="true"></i></a>
           <a href="resume.html" class="studio-secondary"><i data-lucide="file-text" aria-hidden="true"></i><span>View resume</span></a>
@@ -313,7 +314,7 @@
         </div>
       </div>
       <div class="studio-hero-visual studio-entrance" style="--enter-delay:160ms">
-        <div class="studio-orb-card">
+        <div class="studio-orb-card kt-editorial-art">
           <div class="studio-orb-top"><span><span class="studio-orb-dot"></span> Neural lattice</span><span class="studio-orb-label">Interactive 3D</span></div>
           <div class="studio-orb-field">
             <div class="studio-orb-ring ring-a" aria-hidden="true"></div><div class="studio-orb-ring ring-b" aria-hidden="true"></div>
@@ -329,225 +330,57 @@
     <div class="studio-container studio-hero-foot"><a href="#projects"><span>Scroll to explore</span><i data-lucide="arrow-down" aria-hidden="true"></i></a><span>Designed &amp; built by Krish Trivedi</span></div>
   </section>
 
-  <!-- ========================================================================
-       2. FEATURED PROJECTS (MAIN VISUAL FEATURE – 3D CINEMATIC SLIDER)
-       ======================================================================== -->
-  <section class="studio-projects py-20 sm:py-24 relative overflow-hidden text-[var(--text-primary)] border-t border-b border-[var(--border-glass)]" id="projects">
-    <!-- Ambient Diffuse Glow & Grid -->
-    <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] bg-[radial-gradient(ellipse_at_center,rgba(109,40,217,0.08),transparent_70%)] blur-3xl"></div>
-      <div class="absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(2,132,199,0.06),transparent_70%)] blur-3xl"></div>
-      <div class="absolute inset-0 opacity-[0.03]" style="background-size: 44px 44px; background-image: linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px);"></div>
-    </div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      
-      <!-- Section Header -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-14 gap-6 scroll-reveal">
-        <div>
-          <div class="section-tag">
-            <span class="tag-num">02</span>
-            <span class="tag-line"></span>
-            <span>Featured Projects</span>
-          </div>
-          <h2 class="headline-section mt-3">
-            Selected work.<br><span class="studio-accent-text">Built for impact.</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-2 max-w-xl font-sans leading-relaxed">
-            Explore selected projects, my engineering contributions and live deployments.
-          </p>
-        </div>
-
-        <!-- Slider Navigation Controls & Dynamic Counter -->
-        <div class="slider-mobile-controls flex items-center gap-4">
-          <div class="slider-counter font-mono text-xs sm:text-sm tracking-wider flex items-center gap-1.5 px-4 py-2 rounded-full">
-            <span class="slider-current text-[var(--accent-primary)] font-bold" aria-live="polite">01</span>
-            <span class="text-[var(--text-secondary)]/50">/</span>
-            <span class="slider-total text-[var(--text-secondary)]">04</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="sliderPrevBtn" aria-label="Previous Project Slide" class="slider-nav-btn">
-              <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            </button>
-            <button id="sliderNextBtn" aria-label="Next Project Slide" class="slider-nav-btn">
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
+  <!-- Selected work: accessible links with motion-enhanced desktop preview. -->
+  <section class="kt-work" id="projects" aria-labelledby="kt-work-heading">
+    <div class="studio-container">
+      <div class="kt-work-heading">
+        <div><p class="kt-work-kicker">Selected work</p><h2 id="kt-work-heading">From idea to<br><span>real impact.</span></h2></div>
+        <div><p>Four projects across AI, enterprise automation and cloud software.</p><a href="projects.html" class="kt-work-all">View all projects <span aria-hidden="true">↗</span></a></div>
       </div>
-
-      <!-- 3D Overlapping Project Slider Stage (4 Featured Projects) -->
-      <div id="projectSliderStage" class="project-slider-stage select-none" role="region" aria-roledescription="carousel" aria-label="Featured projects">
-        <div id="projectSliderTrack" class="project-slider-track">
-          
-          <!-- Slide 1: KisanMitra -->
-          <article class="slider-project-card is-active" data-index="0" data-href="projects/kisanmitra.html">
-            <div class="slider-card-media">
-              <img src="img/projects/kisanmitra-preview.svg" alt="KisanMitra AI Agricultural Platform built by Krish Trivedi" width="1280" height="800" loading="lazy" decoding="async" >
-              <div class="slider-card-media-gradient"></div>
-              <span class="slider-card-badge">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>SIH '25 FINALIST</span>
-              </span>
-              <span class="slider-card-num">01 / 04</span>
-            </div>
-            <div class="slider-card-body">
-              <div>
-                <span class="font-mono text-[10px] text-[#C7A77A] uppercase tracking-wider block mb-1">Multimodal AI &amp; Computer Vision</span>
-                <h3 class="slider-card-title">KisanMitra – AI Krishi Officer</h3>
-                <p class="slider-card-desc">
-                  Multilingual AI agronomy assistant (Hindi, Gujarati, English) diagnosing crop diseases via Gemini Vision — selected as a Smart India Hackathon '25 National Finalist.
-                </p>
-                <div class="slider-card-tags">
-                  <span class="slider-card-tag">Python</span>
-                  <span class="slider-card-tag">FastAPI</span>
-                  <span class="slider-card-tag">Gemini Vision</span>
-                  <span class="slider-card-tag">Whisper AI</span>
-                </div>
-              </div>
-              <div class="slider-card-footer">
-                <span class="font-mono text-[11px] text-[#A5ADB5]">National Finalist</span>
-                <a href="projects/kisanmitra.html" class="slider-card-btn group" aria-label="View case study: KisanMitra AI">
-                  <span>View Case Study</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Slide 2: HPAD Travel Management -->
-          <article class="slider-project-card" data-index="1" data-href="projects/hpad-travel.html">
-            <div class="slider-card-media">
-              <img src="img/projects/hpad-preview.webp" alt="HPAD Travel Management System built by Krish Trivedi" width="1280" height="800" loading="lazy" decoding="async" >
-              <div class="slider-card-media-gradient"></div>
-              <span class="slider-card-badge">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-                <span>ENTERPRISE WORKFLOWS</span>
-              </span>
-              <span class="slider-card-num">02 / 04</span>
-            </div>
-            <div class="slider-card-body">
-              <div>
-                <span class="font-mono text-[10px] text-[#C7A77A] uppercase tracking-wider block mb-1">Next.js 15 &amp; Supabase Enterprise</span>
-                <h3 class="slider-card-title">HPAD Travel Management System</h3>
-                <p class="slider-card-desc">
-                  Centralizes flight and site-visit requests for Hiren Patel Architects &amp; Design through role-based approvals, notifications and reporting.
-                </p>
-                <div class="slider-card-tags">
-                  <span class="slider-card-tag">Next.js 15</span>
-                  <span class="slider-card-tag">React 19</span>
-                  <span class="slider-card-tag">Supabase</span>
-                  <span class="slider-card-tag">Tailwind</span>
-                </div>
-              </div>
-              <div class="slider-card-footer">
-                <span class="font-mono text-[11px] text-[#A5ADB5]">Enterprise Logistics</span>
-                <a href="projects/hpad-travel.html" class="slider-card-btn group" aria-label="View case study: HPAD Travel Management System">
-                  <span>View Case Study</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Slide 3: White Swan Holidays -->
-          <article class="slider-project-card" data-index="2" data-href="projects/white-swan.html">
-            <div class="slider-card-media">
-              <img src="img/projects/whiteswan-preview.webp" alt="White Swan Holidays Cloud Portal engineered by Krish Trivedi" width="1280" height="800" loading="lazy" decoding="async" >
-              <div class="slider-card-media-gradient"></div>
-              <span class="slider-card-badge">
-                <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
-                <span>LIVE ON RENDER</span>
-              </span>
-              <span class="slider-card-num">03 / 04</span>
-            </div>
-            <div class="slider-card-body">
-              <div>
-                <span class="font-mono text-[10px] text-[#C7A77A] uppercase tracking-wider block mb-1">Full-Stack Cloud &amp; Travel Portal</span>
-                <h3 class="slider-card-title">White Swan Holidays</h3>
-                <p class="slider-card-desc">
-                  Full-stack international tour discovery and booking automation platform with responsive client workflows, deployed on Render cloud.
-                </p>
-                <div class="slider-card-tags">
-                  <span class="slider-card-tag">JavaScript</span>
-                  <span class="slider-card-tag">Node.js</span>
-                  <span class="slider-card-tag">Express</span>
-                  <span class="slider-card-tag">Render Cloud</span>
-                </div>
-              </div>
-              <div class="slider-card-footer">
-                <span class="font-mono text-[11px] text-[#A5ADB5]">Cloud Application</span>
-                <a href="projects/white-swan.html" class="slider-card-btn group" aria-label="View case study: White Swan Holidays">
-                  <span>View Case Study</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Slide 4: SmartFin AI -->
-          <article class="slider-project-card" data-index="3" data-href="projects/smartfin-ai.html">
-            <div class="slider-card-media">
-              <img src="img/projects/smartfin-preview.svg" alt="SmartFin AI Finance Automation System architected by Krish Trivedi" width="1280" height="800" loading="lazy" decoding="async" >
-              <div class="slider-card-media-gradient"></div>
-              <span class="slider-card-badge">
-                <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
-                <span>ENTERPRISE SAAS</span>
-              </span>
-              <span class="slider-card-num">04 / 04</span>
-            </div>
-            <div class="slider-card-body">
-              <div>
-                <span class="font-mono text-[10px] text-[#C7A77A] uppercase tracking-wider block mb-1">Financial ERP &amp; Autonomous Systems</span>
-                <h3 class="slider-card-title">SmartFin AI – Finance Automation</h3>
-                <p class="slider-card-desc">
-                  Designed to reduce manual accounting reconciliation work by automating 2-way GSTR-2B matching, Sec 16(2)(aa) ITC compliance checks, and Section 194C/J TDS audits.
-                </p>
-                <div class="slider-card-tags">
-                  <span class="slider-card-tag">FastAPI</span>
-                  <span class="slider-card-tag">React 18</span>
-                  <span class="slider-card-tag">PostgreSQL</span>
-                  <span class="slider-card-tag">Docker</span>
-                </div>
-              </div>
-              <div class="slider-card-footer">
-                <span class="font-mono text-[11px] text-[#A5ADB5]">Vichar Vimarsh ERP</span>
-                <a href="projects/smartfin-ai.html" class="slider-card-btn group" aria-label="View case study: SmartFin AI">
-                  <span>View Case Study</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        <!-- Floating Desktop Side Chevrons -->
-        <button id="sliderFloatPrev" aria-label="Previous Slide" class="slider-float-arrow slider-float-left">
-          <i data-lucide="chevron-left" class="w-5 h-5"></i>
-        </button>
-        <button id="sliderFloatNext" aria-label="Next Slide" class="slider-float-arrow slider-float-right">
-          <i data-lucide="chevron-right" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <!-- Unified Slider Progress, Dots & View All Projects Controls Dock -->
-      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[var(--border-glass)] pt-6">
-        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 w-full sm:w-auto">
-          <div class="w-32 sm:w-44 h-1.5 bg-black/10 dark:bg-white/10 rounded-full overflow-hidden relative">
-            <div id="sliderProgressBar" class="h-full bg-gradient-to-r from-[#6D28D9] to-[#0284C7] dark:from-[#8B5CF6] dark:to-[#06B6D4] rounded-full transition-all duration-500 ease-out" style="width: 25%;"></div>
+      <div class="kt-work-layout">
+        <ul class="kt-work-list" aria-label="Featured case studies">
+        <li class="kt-work-item is-current"><a class="kt-work-link" href="projects/kisanmitra.html" data-work-index="0">
+    <div class="kt-work-thumb"><img src="img/projects/kisanmitra-preview.svg" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+    <div class="kt-work-text"><span class="kt-work-category">Multimodal AI &amp; Computer Vision</span><h3>KisanMitra AI</h3><p>Multilingual agronomy assistant with crop disease diagnosis.</p><span class="kt-work-tech">Python · FastAPI · Gemini Vision</span></div>
+    <span class="kt-work-arrow" aria-hidden="true">↗</span>
+  </a></li>
+<li class="kt-work-item"><a class="kt-work-link" href="projects/hpad-travel.html" data-work-index="1">
+    <div class="kt-work-thumb"><img src="img/projects/hpad-preview.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+    <div class="kt-work-text"><span class="kt-work-category">Enterprise Travel Management</span><h3>HPAD Travel</h3><p>Centralizes flight and site-visit requests with approvals and reporting.</p><span class="kt-work-tech">Next.js · React · Supabase</span></div>
+    <span class="kt-work-arrow" aria-hidden="true">↗</span>
+  </a></li>
+<li class="kt-work-item"><a class="kt-work-link" href="projects/smartfin-ai.html" data-work-index="2">
+    <div class="kt-work-thumb"><img src="img/projects/smartfin-preview.svg" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+    <div class="kt-work-text"><span class="kt-work-category">Finance Automation</span><h3>SmartFin AI</h3><p>Automates reconciliation and compliance checks for finance teams.</p><span class="kt-work-tech">FastAPI · React · PostgreSQL</span></div>
+    <span class="kt-work-arrow" aria-hidden="true">↗</span>
+  </a></li>
+<li class="kt-work-item"><a class="kt-work-link" href="projects/white-swan.html" data-work-index="3">
+    <div class="kt-work-thumb"><img src="img/projects/whiteswan-preview.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+    <div class="kt-work-text"><span class="kt-work-category">Full-Stack Cloud Portal</span><h3>White Swan Holidays</h3><p>International travel discovery and client booking workflows.</p><span class="kt-work-tech">JavaScript · Node.js · Render</span></div>
+    <span class="kt-work-arrow" aria-hidden="true">↗</span>
+  </a></li>
+        </ul>
+        <aside class="kt-work-visual" aria-label="Selected project preview">
+          <div class="kt-work-visual-inner">
+          <div class="kt-work-preview is-current" data-work-preview="0">
+     <img src="img/projects/kisanmitra-preview.svg" alt="KisanMitra AI project visual" width="1280" height="800" loading="lazy" decoding="async">
+     <div class="kt-work-preview-info"><strong>KisanMitra AI</strong><span>National Finalist · Smart India Hackathon 2025</span></div>
+   </div>
+<div class="kt-work-preview" data-work-preview="1" aria-hidden="true">
+     <img src="img/projects/hpad-preview.webp" alt="HPAD Travel project visual" width="1280" height="800" loading="lazy" decoding="async">
+     <div class="kt-work-preview-info"><strong>HPAD Travel</strong><span>Role-based enterprise workflows</span></div>
+   </div>
+<div class="kt-work-preview" data-work-preview="2" aria-hidden="true">
+     <img src="img/projects/smartfin-preview.svg" alt="SmartFin AI project visual" width="1280" height="800" loading="lazy" decoding="async">
+     <div class="kt-work-preview-info"><strong>SmartFin AI</strong><span>Enterprise SaaS · Accounting workflows</span></div>
+   </div>
+<div class="kt-work-preview" data-work-preview="3" aria-hidden="true">
+     <img src="img/projects/whiteswan-preview.webp" alt="White Swan Holidays project visual" width="1280" height="800" loading="lazy" decoding="async">
+     <div class="kt-work-preview-info"><strong>White Swan Holidays</strong><span>Live on Render</span></div>
+   </div>
           </div>
-          <div id="sliderDots" class="flex items-center gap-1"></div>
-        </div>
-
-        <div class="w-full sm:w-auto">
-          <a href="projects.html" class="btn-luxury btn-primary-gradient text-xs w-full sm:w-auto min-h-[44px] justify-center">
-            <span>View All Projects</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </a>
-        </div>
+        </aside>
       </div>
-
     </div>
   </section>
 
@@ -969,9 +802,11 @@ Local template · multi-agent RAG
 
   <!-- Main JavaScript Engine -->
   <script defer src="js/main.js?v=5.4.0"></script>
+  <script defer src="js/editorial.js?v=5.6.0"></script>
   <script defer src="js/recruiter.js?v=5.4.0"></script>
 <script defer src="js/threeui-paper/loader.js?v=5.5.1"></script>
 </body>
 </html>
+
 
 
