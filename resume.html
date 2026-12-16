@@ -68,7 +68,7 @@
         } else {
           document.documentElement.classList.add('kt-animate-pending');
           if (!visited) {
-            document.documentElement.classList.add('kt-preloader-active');
+            /* Preloader disabled: content is visible immediately. */
           }
         }
         if (isBot || reducedMotion || visited) {
@@ -110,9 +110,9 @@
       }
     }
   </script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <!-- Custom Design System & Animation Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=3.9.2">
+  <link rel="stylesheet" href="css/styles.css?v=4.0.0">
   <style>
     @media print {
       header, footer, .no-print, #fullscreenMenu, #pagePreloader { display: none !important; }
@@ -206,15 +206,15 @@
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center desktop-nav-rail">
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center desktop-nav-rail">
         <a href="index.html" class="nav-link">Home</a>
         <a href="about.html" class="nav-link">About</a>
         <a href="projects.html" class="nav-link">Projects</a>
         <a href="ai-lab.html" class="nav-link">AI Lab</a>
         <a href="experience.html" class="nav-link">Experience</a>
-        <a href="skills.html" class="nav-link">Skills</a>
-        <a href="services.html" class="nav-link">Services</a>
-        <a href="resume.html" class="nav-link active">Resume</a>
+        
+        
+        <a href="resume.html" class="nav-link active" aria-current="page">Resume</a>
         <a href="contact.html" class="nav-link">Contact</a>
       </nav>
 
@@ -231,7 +231,7 @@
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>Download PDF</span>
         </a>
-        <button id="menuToggleBtn" aria-label="Open Navigation Index" class="menu-toggle-btn">
+        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open Navigation Index" class="menu-toggle-btn">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
@@ -279,7 +279,7 @@
       <section class="py-8 border-editorial-b">
         <h2 class="font-mono text-xs text-[#171717] font-bold uppercase tracking-wider mb-3">01 // PROFESSIONAL SUMMARY</h2>
         <p class="text-sm text-[#777777] leading-relaxed">
-          Ambitious AI Developer and Information Technology engineer with cross-functional expertise across modern Artificial Intelligence, Machine Learning pipelines, full-stack cloud applications (Next.js, FastAPI, Supabase), and hardened IT infrastructure (firewalls, Microsoft 365, network governance). Finalist at Smart India Hackathon (SIH 2025) for KisanMitra AI Krishi Officer. Proven record designing and maintaining high-availability commercial platforms on Render.
+          Ambitious AI Developer and Information Technology engineer with cross-functional expertise across modern Artificial Intelligence, Machine Learning pipelines, full-stack cloud applications (Next.js, FastAPI, Supabase), and hardened IT infrastructure (firewalls, Microsoft 365, network governance). Finalist at Smart India Hackathon (SIH 2025) for KisanMitra AI Krishi Officer. Proven record designing and maintaining commercial web platforms on Render.
         </p>
       </section>
 
@@ -296,7 +296,7 @@
           <div class="text-xs font-mono text-[#777777]">White Swan Holidays</div>
           <ul class="text-xs text-[#777777] leading-relaxed space-y-1.5 list-disc list-inside mt-2">
             <li>Architected and managed multi-page client booking engine deployed on Render Cloud web services.</li>
-            <li>Engineered automated WhatsApp lead routing workflows, reducing lead response times to seconds.</li>
+            <li>Engineered automated WhatsApp lead routing workflows, to streamline lead response.</li>
             <li>Directing digital operations, tour package databases, SEO keyword optimization, and client conversions.</li>
           </ul>
         </div>
@@ -346,7 +346,7 @@
             <span class="text-[#526BFF]">Python, Scikit-learn, XGBoost, Streamlit</span>
           </div>
           <p class="text-xs text-[#777777] leading-relaxed">
-            Credit risk evaluation pipeline achieving 0.894 ROC-AUC with automated SMOTE class balancing.
+            Credit risk evaluation pipeline using ROC-AUC and automated SMOTE class balancing.
           </p>
         </div>
       </section>
@@ -360,7 +360,7 @@
             <span class="font-bold text-sm text-[#171717]">B.Tech in Information Technology</span>
             <div class="text-[#777777]">JG University, Ahmedabad</div>
           </div>
-          <span class="text-[#526BFF] mt-1 sm:mt-0">Enrolled (Graduating 2026)</span>
+          <span class="text-[#526BFF] mt-1 sm:mt-0">Expected graduation: 2028</span>
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-baseline justify-between text-xs font-mono pt-2">
@@ -425,7 +425,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=3.9.2"></script>
+  <script src="js/main.js?v=4.0.0"></script>
   <!-- Premium Branded Page Preloader (HPAD Luxury Cinematic Style) -->
   <div id="pagePreloader" aria-hidden="true">
     <div class="preloader-logo-wrap" style="position: relative; width: 84px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">

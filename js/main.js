@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const getPreloader = () => document.getElementById('pagePreloader');
   const getProgressBar = () => document.querySelector('.preloader-progress-bar');
   const isSeoInstant = document.documentElement.classList.contains('seo-instant');
-  const hasVisited = sessionStorage.getItem('kt_visited') === 'true';
+  let hasVisited = false; try { hasVisited = sessionStorage.getItem('kt_visited') === 'true'; } catch (_) {}
 
   function hidePreloader() {
     document.documentElement.classList.remove('kt-preloader-active');
@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('loaded');
   } else {
     // First visit in interactive human session: brief branded reveal (300ms)
-    const preloaderDuration = 300;
+    const preloaderDuration = 0;
     const bar = getProgressBar();
     if (bar) {
       bar.style.transition = 'width 240ms cubic-bezier(0.16, 1, 0.3, 1)';
@@ -179,12 +179,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Safety fallback - guarantees preloader disappears quickly
-  setTimeout(hidePreloader, 500);
+  setTimeout(hidePreloader, 100);
 
   // 3. CUSTOM EDITORIAL CURSOR (DESKTOP ONLY)
   const isTouchDevice = () => !(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
 
-  if (!isTouchDevice()) {
+  if (false) { // Native pointer avoids a continuous animation loop and preserves accessibility.
     const cursorDot = document.createElement('div');
     const cursorRing = document.createElement('div');
     cursorDot.className = 'custom-cursor-dot';
@@ -302,15 +302,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openMenu() {
     if (fullscreenMenu) {
+      fullscreenMenu.removeAttribute('inert');
+      fullscreenMenu.setAttribute('aria-hidden', 'false');
       fullscreenMenu.classList.add('open');
+      menuToggleBtn?.setAttribute('aria-expanded','true');
       document.body.style.overflow = 'hidden';
+      closeMenuBtn?.focus();
     }
   }
 
   function closeMenu() {
     if (fullscreenMenu) {
       fullscreenMenu.classList.remove('open');
+      fullscreenMenu.setAttribute('aria-hidden','true');
+      fullscreenMenu.setAttribute('inert','');
+      menuToggleBtn?.setAttribute('aria-expanded','false');
       document.body.style.overflow = '';
+      menuToggleBtn?.focus();
     }
   }
 
@@ -318,6 +326,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
 
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && fullscreenMenu?.classList.contains('open')) {
+      const focusable = [...fullscreenMenu.querySelectorAll('a[href], button:not([disabled])')].filter(el => el.getClientRects().length);
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+    }
     if (e.key === 'Escape' && fullscreenMenu && fullscreenMenu.classList.contains('open')) {
       closeMenu();
     }
@@ -1064,16 +1078,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (riskVerdict) {
       if (defaultPercentage < 25) {
-        riskVerdict.innerHTML = `<span class="text-emerald-400 font-bold">APPROVED — LOW DEFAULT RISK</span>`;
+        riskVerdict.innerHTML = `<span class="text-emerald-400 font-bold">LOW HEURISTIC SCORE</span>`;
       } else if (defaultPercentage < 55) {
-        riskVerdict.innerHTML = `<span class="text-amber-400 font-bold">CONDITIONAL REVIEW — MODERATE RISK</span>`;
+        riskVerdict.innerHTML = `<span class="text-amber-400 font-bold">MODERATE HEURISTIC SCORE</span>`;
       } else {
-        riskVerdict.innerHTML = `<span class="text-red-400 font-bold">DECLINED — HIGH RISK THRESHOLD</span>`;
+        riskVerdict.innerHTML = `<span class="text-red-400 font-bold">HIGH HEURISTIC SCORE</span>`;
       }
     }
 
     if (riskConfidence) {
-      riskConfidence.textContent = `Predicted Default Probability: ${defaultPercentage}% · Model Confidence: ${(93.4 + (Math.random() * 2)).toFixed(1)}% (XGBoost Ensemble)`;
+      riskConfidence.textContent = `Illustrative risk score: ${defaultPercentage}/100 · Not a calibrated probability or lending decision`;
     }
   }
 
@@ -1113,21 +1127,21 @@ document.addEventListener('DOMContentLoaded', () => {
    - Idempotency key: SHA256(invoice_hash) to prevent duplicate ledger writes.`
     },
     'security-audit': {
-      prompt: 'Audit an enterprise Python FastAPI backend for AI token leakage and OWASP Top 10 vulnerabilities.',
-      response: `[SECURITY AUDIT REPORT: FASTAPI + LLM RUNTIME]
+      prompt: 'Suggest a security review checklist for an enterprise FastAPI AI backend.',
+      response: `[EXAMPLE SECURITY REVIEW CHECKLIST — NOT AN AUDIT]
 ------------------------------------------------------------
-✓ Token Guard: API keys stored in environment variables, rotated via AWS Secrets Manager.
-✓ Rate Limiting: Redis leaky-bucket throttler configured at 60 req/min per IP.
-✓ Prompt Injection Defense: Structured delimiter wrapping & secondary classifier evaluation.
-✓ Data Privacy: Session storage is ephemeral; zero training retention flags enforced.
-✓ CORS Origin: Strict whitelist targeting https://krishtrivedi.in only.`
+• Check: store API keys securely on the server and rotate them as necessary.
+• Check: enforce appropriate server-side request limits.
+• Check: evaluate prompt injection threats and restrict tool permissions.
+• Check: document data retention and privacy settings.
+• Check: restrict allowed origins to authorized frontends.`
     },
     'data-pipeline': {
-      prompt: 'How to scale a distributed web scraping cluster with Playwright and Celery without getting blocked?',
+      prompt: 'Design a rate-aware ingestion pipeline using authorized sources, Playwright and Celery.',
       response: `[DISTRIBUTED INGESTION ARCHITECTURE]
 ------------------------------------------------------------
-1. PROXY POOL: Residential rotating gateway with automated health-check pinging.
-2. HEADLESS FINGERPRINT: Randomized user-agents, WebGL vendor spoofing, viewport jitter.
+1. SOURCE POLICY: use authorized APIs and honor access restrictions.
+2. RENDERING: use browser rendering only where authorized; prefer structured APIs.
 3. CONCURRENCY: 16 worker tasks orchestrated via Celery on Redis broker.
 4. BACKOFF POLICY: Exponential backoff with jitter on HTTP 429/503 status codes.
 5. PERSISTENCE: Bulk batch upserts (chunk size 500) into Supabase PostgreSQL.`
@@ -1147,25 +1161,17 @@ document.addEventListener('DOMContentLoaded', () => {
   function executePromptRun(overrideText = null) {
     if (!promptInput || !promptOutput) return;
     const query = promptInput.value.trim();
-    if (!query) return;
-
-    promptOutput.innerHTML = `<div class="text-[#8E95A5] italic animate-pulse">Running inference through neural pipeline... Analyzing tokens...</div>`;
-    
-    setTimeout(() => {
-      let outputText = overrideText;
-      if (!outputText) {
-        outputText = `[ANALYSIS COMPLETED FOR: "${query.substring(0, 45)}..."]
-------------------------------------------------------------
-Status: 200 OK · Pipeline Verified
-Optimization: Structured context retrieval executed successfully.
-Tokens Processed: ${Math.round(query.length * 1.35)} input tokens.
-Output Structure: Enforced JSON / Markdown schema.
-Confidence: 98.2% across active validation checks.`;
-      }
-      promptOutput.textContent = outputText;
-      if (tokenCountEl) tokenCountEl.textContent = `${Math.round(query.length * 1.35 + 180)} tokens`;
-      if (latencyEl) latencyEl.textContent = `${Math.round(120 + Math.random() * 60)} ms`;
-    }, 450);
+    if (!query) { promptOutput.textContent = 'Enter a prompt or select a template.'; return; }
+    const started = performance.now();
+    const exactPreset = Object.values(presetResponses).find(item => item.prompt === query);
+    const lower = query.toLowerCase();
+    const related = /security|audit|owasp|token/.test(lower) ? presetResponses['security-audit'] :
+      /ingestion|scrap|pipeline|crawl/.test(lower) ? presetResponses['data-pipeline'] :
+      /rag|agent|architecture|retrieval/.test(lower) ? presetResponses['agent-architect'] : null;
+    const output = overrideText || exactPreset?.response || (related ? 'RELATED EXAMPLE — selected by keywords, not generated by AI\n\n' + related.response : 'No matching local template. Try an architecture, security or ingestion prompt. This demo does not call an AI model.');
+    promptOutput.textContent = 'LOCAL TEMPLATE DEMO — no live LLM call\n\n' + output;
+    if (tokenCountEl) tokenCountEl.textContent = query.split(/\s+/).length + ' words';
+    if (latencyEl) latencyEl.textContent = (performance.now() - started).toFixed(1) + ' ms (local)';
   }
 
   if (runPromptBtn) {
@@ -1231,7 +1237,7 @@ Confidence: 98.2% across active validation checks.`;
   const cliResponses = {
     'help': `KRISH TRIVEDI AI LABORATORY CLI v3.0
 Available commands:
-  • skills                  : Display verified technical competencies
+  • skills                  : Display listed technical competencies
   • projects                : List primary engineering case studies
   • hpad --status           : Inspect HPAD Travel Management System deployment
   • whiteswan --status      : Inspect White Swan Holidays Render deployment
@@ -1247,27 +1253,28 @@ Available commands:
   1. KisanMitra          - Multilingual Agricultural AI Advisory (SIH 2025 Finalist)
   2. HPAD Travel System  - Enterprise Logistics Engine (Next.js 15 + Supabase)
   3. White Swan Holidays - Luxury Tour Booking Platform (React + Express + Render)
-  4. Loan Default ML     - High-Accuracy Credit Risk Model (XGBoost + Streamlit)
+  4. Loan Default ML     - Credit Risk ML Project (XGBoost + Streamlit)
   5. AI Psychology Bot   - Empathic Mental Wellness Companion (FastAPI + LangChain)
-  6. Web Scraper Cluster - High-Throughput Distributed Scraping (Playwright/Scrapy)`,
+  6. Web Scraper Cluster - Data Ingestion (Playwright/Scrapy)
+  7. SmartFin AI        - Finance and Office Automation`,
     'hpad --status': `SYSTEM: HPAD Travel Management System
-Status: 200 OK · PRODUCTION ACTIVE
+Status: Deployment reference (not a live health check)
 Host: Render Cloud (Singapore Region)
 Database: Supabase PostgreSQL (Row-Level Security Enabled)
 Frontend: Next.js 15 / React 19
 URL: https://hpad-travel-jyxx.onrender.com/`,
     'whiteswan --status': `SYSTEM: White Swan Holidays Digital Portal
-Status: 200 OK · PRODUCTION ACTIVE
+Status: Deployment reference (not a live health check)
 Host: Render Cloud Web Service
 Stack: React + Node.js + Express + WhatsApp API
 URL: https://whiteswanholidays.onrender.com/`,
     'kisanmitra --status': `SYSTEM: KisanMitra AI Krishi Officer
 Award: Smart India Hackathon (SIH 2025) Finalist
 Capabilities: Voice conversational AI (Hindi/Gujarati/English), Crop Leaf CV Diagnostic
-Status: Model inference active via Gemini Flash Vision`,
+Status: Project reference (no live model test)`,
     'loan-model --info': `MODEL: Loan Default Risk Classifier
 Framework: XGBoost + Scikit-Learn Ensemble
-Metrics: ROC-AUC 0.894, Precision 0.88, F1-Score 0.87
+Metrics: See model evaluation documentation; not measured by this demo
 Input Features: 24 financial covariates, automated SMOTE balancing`
   };
 
@@ -1568,7 +1575,7 @@ Input Features: 24 financial covariates, automated SMOTE balancing`
               <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
               <div>
                 <strong>Inquiry Transmitted Successfully!</strong><br>
-                Thank you, ${escapeHTML(name)}. Your message has been received. Krish will review your requirements and respond to <strong>${escapeHTML(email)}</strong> within 24 hours.
+                Thank you, ${escapeHTML(name)}. Your message has been received. Krish will review your requirements and respond to <strong>${escapeHTML(email)}</strong> as soon as possible.
               </div>
             </div>
           `);
@@ -1578,9 +1585,9 @@ Input Features: 24 financial covariates, automated SMOTE balancing`
           // If no remote service keys are configured, provide transparent instructions + instant mailto fallback
           rateLimitData.timestamps.push(now);
           localStorage.setItem('kt_contact_limit', JSON.stringify(rateLimitData));
-          setStatus('success', `
+          setStatus('loading', `
             <div>
-              <strong>Inquiry Formatted!</strong><br>
+              <strong>Email draft prepared — not sent.</strong><br>
               Click below to deliver directly via your email client, or send to <a href="mailto:krish.trivedi28@gmail.com" class="underline font-bold">krish.trivedi28@gmail.com</a>:
             </div>
           `, true, mailtoUrl);

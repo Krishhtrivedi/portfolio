@@ -68,7 +68,7 @@
         } else {
           document.documentElement.classList.add('kt-animate-pending');
           if (!visited) {
-            document.documentElement.classList.add('kt-preloader-active');
+            /* Preloader disabled: content is visible immediately. */
           }
         }
         if (isBot || reducedMotion || visited) {
@@ -110,13 +110,13 @@
       }
     }
   </script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="../css/styles.css?v=3.9.2">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../css/styles.css?v=4.0.0">
 </head>
 <body class="bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
 
   <!-- Fullscreen Editorial Menu Overlay -->
-  <div id="fullscreenMenu" class="fullscreen-menu">
+  <div id="fullscreenMenu" class="fullscreen-menu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
     <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
       <div class="flex items-center justify-between pb-6 border-b border-white/[0.08]">
         <div class="flex items-center gap-3">
@@ -197,14 +197,14 @@
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center desktop-nav-rail">
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center desktop-nav-rail">
         <a href="../index.html" class="nav-link">Home</a>
         <a href="../about.html" class="nav-link">About</a>
-        <a href="../projects.html" class="nav-link active">Projects</a>
+        <a href="../projects.html" class="nav-link active" aria-current="page">Projects</a>
         <a href="../ai-lab.html" class="nav-link">AI Lab</a>
         <a href="../experience.html" class="nav-link">Experience</a>
-        <a href="../skills.html" class="nav-link">Skills</a>
-        <a href="../services.html" class="nav-link">Services</a>
+        
+        
         <a href="../resume.html" class="nav-link">Resume</a>
         <a href="../contact.html" class="nav-link">Contact</a>
       </nav>
@@ -219,7 +219,7 @@
           <span>Live Demo</span>
           <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
         </a>
-        <button id="menuToggleBtn" aria-label="Open Navigation Index" class="menu-toggle-btn">
+        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open Navigation Index" class="menu-toggle-btn">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
@@ -246,7 +246,7 @@
 
         <!-- Hero Image Banner -->
     <div class="luxury-card overflow-hidden aspect-[16/9] mb-12 border border-[#E6E4DE]">
-      <img src="../img/projects/smartfin-preview.svg" alt=\"SmartFin AI Finance Automation System Dashboard — Engineered by Krish Trivedi\" width="1280" height="800" class="w-full h-full object-cover">
+      <img src="../img/projects/smartfin-preview.svg" alt=\"SmartFin AI Finance Automation System Dashboard — Engineered by Krish Trivedi\" width="1280" height="800" class="w-full h-full object-cover" decoding="async" loading="lazy">
     </div>
 
     <!-- Metadata Grid -->
@@ -290,7 +290,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
             <h3 class="font-mono text-xs uppercase tracking-wider text-[#141024] dark:text-[#F6F4FF] font-bold">SYSTEM ARCHITECTURE BLUEPRINT // SMARTFIN AI</h3>
           </div>
-          <div class="text-[11px] font-mono text-[#57506E] dark:text-[#A69EC4]">EVENT-DRIVEN ETL &middot; ASYNC WORKFLOW &middot; 60FPS VECTOR PULSE</div>
+          <div class="text-[11px] font-mono text-[#57506E] dark:text-[#A69EC4]">EVENT-DRIVEN ETL &middot; ASYNC WORKFLOW &middot; ILLUSTRATIVE DATA FLOW</div>
         </div>
 
         <!-- Vertical Flow Diagram for Mobile (< 768px, Zero Horizontal Scroll) -->
@@ -481,7 +481,7 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=3.9.2"></script>
+  <script src="../js/main.js?v=4.0.0"></script>
   <!-- Premium Branded Page Preloader (HPAD Luxury Cinematic Style) -->
   <div id="pagePreloader" aria-hidden="true">
     <div class="preloader-logo-wrap" style="position: relative; width: 84px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">

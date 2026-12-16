@@ -68,7 +68,7 @@
         } else {
           document.documentElement.classList.add('kt-animate-pending');
           if (!visited) {
-            document.documentElement.classList.add('kt-preloader-active');
+            /* Preloader disabled: content is visible immediately. */
           }
         }
         if (isBot || reducedMotion || visited) {
@@ -110,14 +110,14 @@
       }
     }
   </script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <!-- Custom Design System & Animation Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=3.9.2">
+  <link rel="stylesheet" href="css/styles.css?v=4.0.0">
 </head>
 <body class="bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
 
   <!-- Fullscreen Editorial Menu Overlay -->
-  <div id="fullscreenMenu" class="fullscreen-menu">
+  <div id="fullscreenMenu" class="fullscreen-menu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
     <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
       <div class="flex items-center justify-between pb-6 border-b border-white/[0.08]">
         <div class="flex items-center gap-3">
@@ -198,14 +198,14 @@
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center desktop-nav-rail">
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center desktop-nav-rail">
         <a href="index.html" class="nav-link">Home</a>
         <a href="about.html" class="nav-link">About</a>
         <a href="projects.html" class="nav-link">Projects</a>
         <a href="ai-lab.html" class="nav-link">AI Lab</a>
         <a href="experience.html" class="nav-link">Experience</a>
-        <a href="skills.html" class="nav-link">Skills</a>
-        <a href="services.html" class="nav-link active">Services</a>
+        
+        <a href="services.html" class="nav-link active" aria-current="page">Services</a>
         <a href="resume.html" class="nav-link">Resume</a>
         <a href="contact.html" class="nav-link">Contact</a>
       </nav>
@@ -220,7 +220,7 @@
           <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
           <span>Resume</span>
         </a>
-        <button id="menuToggleBtn" aria-label="Open Navigation Index" class="menu-toggle-btn">
+        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open Navigation Index" class="menu-toggle-btn">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
@@ -412,7 +412,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=3.9.2"></script>
+  <script src="js/main.js?v=4.0.0"></script>
   <!-- Premium Branded Page Preloader (HPAD Luxury Cinematic Style) -->
   <div id="pagePreloader" aria-hidden="true">
     <div class="preloader-logo-wrap" style="position: relative; width: 84px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">

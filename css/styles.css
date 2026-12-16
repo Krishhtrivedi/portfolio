@@ -2715,3 +2715,97 @@ html.dark #contactStatusAlert.status-loading {
     background: #18112E !important;
   }
 }
+
+/* Portfolio v4 — compact editorial identity and accessible, responsive surfaces. */
+:root {
+  --text-secondary: #49445d;
+  --text-tertiary: #625d73;
+  --border-glass: rgba(74, 57, 127, .16);
+  --glow-shadow: 0 12px 40px -24px rgba(50, 36, 88, .28);
+}
+html.dark, [data-theme="dark"] {
+  --text-secondary: #c2bed0;
+  --text-tertiary: #a8a3bb;
+  --bg-secondary: #151122;
+  --glow-shadow: 0 16px 44px -26px rgba(139, 92, 246, .34);
+}
+.portfolio-hero {
+  padding-block: clamp(7rem, 10vw, 9rem) clamp(2.5rem, 4.5vw, 4rem);
+}
+.portfolio-headline {
+  font-size: clamp(2.3rem, 5.3vw, 5.25rem);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  margin-block: .75rem 0;
+}
+.portfolio-headline .hero-line-mask { overflow: visible; }
+.portfolio-headline .hero-line-mask + .hero-line-mask {
+  margin-top: .12em;
+  font-size: .83em;
+  letter-spacing: -.045em;
+}
+.neural-panel {
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 45% 48%, #201843, #0a0915 70%);
+  box-shadow: 0 24px 60px -22px rgba(72, 51, 166, .46);
+}
+.neural-panel canvas { width: 100%; height: 100%; }
+#hero .ambient-aurora-bg { opacity: .72; }
+#hero .aurora-orb-violet, #hero .aurora-orb-cyan { animation: none; }
+#pagePreloader { display: none !important; }
+html.kt-animate-pending:not(.seo-instant) body:not(.loaded) .hero-line-reveal,
+html.kt-animate-pending:not(.seo-instant) body:not(.loaded) .hero-fade-reveal,
+html.kt-animate-pending:not(.seo-instant) .scroll-reveal:not(.is-revealed),
+html.kt-animate-pending:not(.seo-instant) .scroll-reveal-left:not(.is-revealed),
+html.kt-animate-pending:not(.seo-instant) .scroll-reveal-right:not(.is-revealed),
+.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right,
+.hero-line-reveal, .hero-fade-reveal, .stagger-container > * {
+  opacity: 1 !important;
+  transform: none !important;
+  transition-delay: 0s !important;
+  will-change: auto;
+}
+html.dark .text-\[\#777777\], html.dark .text-\[\#999999\],
+html.dark .text-\[\#8E95A5\], html.dark .text-\[\#A5ADB5\] {
+  color: #c2bed0 !important;
+}
+html:not(.dark) .luxury-card .text-\[\#777777\],
+html:not(.dark) .luxury-card .text-\[\#999999\] {
+  color: #565166 !important;
+}
+html.dark .fullscreen-menu { background-color: #0d0a16 !important; }
+.fullscreen-menu:not(.open) { visibility: hidden; pointer-events: none; }
+.fullscreen-menu.open { visibility: visible; }
+.menu-item-editorial { min-height: 48px; }
+.menu-item-editorial .item-title { word-spacing: .12em; }
+.desktop-nav-rail { padding-inline: .35rem; }
+.nav-link { font-size: .73rem; }
+.luxury-card, .bento-card, .project-card { border-radius: 16px; }
+.btn-luxury { border-radius: 9px; }
+:focus-visible { outline: 3px solid #7454ec !important; outline-offset: 4px; }
+html.dark :focus-visible { outline-color: #b3a2ff !important; }
+#contactForm input, #contactForm textarea { border-radius: 8px; }
+#contactForm input::placeholder, #contactForm textarea::placeholder { color: var(--text-tertiary); opacity: 1; }
+#aiLabPromptOutput { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+#terminalBody { overflow-wrap: anywhere; }
+@media (max-width: 1023px) {
+  .portfolio-hero { padding-top: 6.5rem; }
+  .neural-panel { width: min(100%, 340px); }
+  .portfolio-headline { font-size: clamp(2.1rem, 7.6vw, 4.5rem); }
+}
+@media (max-width: 480px) {
+  .portfolio-hero { padding-block: 5.6rem 2rem; }
+  .portfolio-headline .hero-line-mask + .hero-line-mask { font-size: .78em; }
+  .neural-panel { width: min(100%, 290px); }
+  .portfolio-hero .hero-line-mask { overflow-wrap: anywhere; }
+  .fullscreen-menu .item-sub { display: none; }
+  .luxury-card, .bento-card, .project-card { border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+@media print {
+  .portfolio-hero { padding: 0; }
+}

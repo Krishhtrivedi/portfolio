@@ -135,7 +135,7 @@
         } else {
           document.documentElement.classList.add('kt-animate-pending');
           if (!visited) {
-            document.documentElement.classList.add('kt-preloader-active');
+            /* Preloader disabled: content is visible immediately. */
           }
         }
         if (isBot || reducedMotion || visited) {
@@ -181,10 +181,10 @@
   </script>
 
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
   <!-- Custom Design System & Animation Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=3.9.2">
+  <link rel="stylesheet" href="css/styles.css?v=4.0.0">
 </head>
 <body class="bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
 
@@ -197,7 +197,7 @@
   </aside>
 
   <!-- Fullscreen Editorial Menu Overlay -->
-  <div id="fullscreenMenu" class="fullscreen-menu">
+  <div id="fullscreenMenu" class="fullscreen-menu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
     <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
       <!-- Menu Header -->
       <div class="flex items-center justify-between pb-4 sm:pb-6 border-b border-white/[0.08]">
@@ -284,14 +284,14 @@
       </a>
 
       <!-- Desktop Navigation Links (Consistent: Home | About | Projects | AI Lab | Experience | Skills | Services | Resume | Contact) -->
-      <nav class="hidden lg:flex items-center desktop-nav-rail">
-        <a href="index.html" class="nav-link active">Home</a>
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center desktop-nav-rail">
+        <a href="index.html" class="nav-link active" aria-current="page">Home</a>
         <a href="about.html" class="nav-link">About</a>
         <a href="projects.html" class="nav-link">Projects</a>
         <a href="ai-lab.html" class="nav-link">AI Lab</a>
         <a href="experience.html" class="nav-link">Experience</a>
-        <a href="skills.html" class="nav-link">Skills</a>
-        <a href="services.html" class="nav-link">Services</a>
+        
+        
         <a href="resume.html" class="nav-link">Resume</a>
         <a href="contact.html" class="nav-link">Contact</a>
       </nav>
@@ -306,7 +306,7 @@
         <a href="contact.html" class="hidden lg:inline-flex btn-nav-cta">
           <span>Let's Talk</span>
         </a>
-        <button id="menuToggleBtn" aria-label="Open Navigation Index" class="menu-toggle-btn">
+        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open Navigation Index" class="menu-toggle-btn">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
@@ -317,7 +317,7 @@
   <!-- ========================================================================
        1. HERO SECTION (MINIMAL, EDITORIAL & FOCUSED)
        ======================================================================== -->
-  <section class="pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 border-editorial-b relative overflow-hidden architectural-grid" id="hero">
+  <section class="portfolio-hero border-editorial-b relative overflow-hidden architectural-grid" id="hero">
     <!-- Ambient Depth Aurora Orbs & SVG Noise Texture -->
     <div class="ambient-aurora-bg" aria-hidden="true">
       <div class="aurora-orb-violet"></div>
@@ -327,31 +327,31 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         
         <!-- Left Hero Column (7 cols): Identity, Headline, Intro & CTAs -->
-        <div class="lg:col-span-7 space-y-5 sm:space-y-7">
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
           
           <!-- Eyebrow Tag -->
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border-glass)] bg-[var(--glass-surface)] text-[10.5px] sm:text-xs font-mono text-[var(--text-secondary)] max-w-full hero-fade-reveal">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></span>
-            <span class="font-bold text-[var(--text-primary)] truncate">AVAILABLE FOR AI ARCHITECTURE · AHMEDABAD</span>
+            <span class="font-bold text-[var(--text-primary)] truncate">OPEN TO AI & SOFTWARE ENGINEERING · AHMEDABAD</span>
           </div>
 
           <!-- Professional Subtitle -->
           <div class="font-mono text-xs sm:text-sm tracking-wider uppercase text-[#6D28D9] dark:text-[#C084FC] font-semibold hero-fade-reveal delay-100">
-            AI Developer | Intelligent Applications | Automation
+            AI DEVELOPMENT · FULL-STACK · AUTOMATION
           </div>
 
           <!-- Main Headline (Editorial Typography) -->
-          <h1 class="font-display font-extrabold text-[clamp(2.1rem,8.5vw,4.75rem)] tracking-tight leading-[1.08] text-[var(--text-primary)]">
-            <span class="hero-line-mask"><span class="hero-line-reveal">Krish Trivedi.</span></span><br>
-            <span class="hero-line-mask"><span class="hero-line-reveal delay-200 font-serif italic font-normal text-gradient-primary">Building Intelligence.</span></span>
+          <h1 class="font-display font-extrabold portfolio-headline tracking-tight text-[var(--text-primary)]">
+            <span class="hero-line-mask"><span class="hero-line-reveal">Krish Trivedi.</span></span>
+            <span class="hero-line-mask"><span class="hero-line-reveal delay-200 font-serif italic font-normal text-gradient-primary">Building intelligence.</span></span>
           </h1>
 
           <!-- High-Impact, Results-Driven Introduction -->
           <p class="text-base sm:text-lg text-[var(--text-secondary)] font-sans max-w-xl leading-relaxed hero-fade-reveal delay-300">
-            I build intelligent applications, autonomous AI agents, and automation systems that transform complex ideas into what’s next.
+            I build AI-powered applications, automation tools and full-stack platforms that solve real business problems.
           </p>
 
           <!-- Primary Action CTAs with Stacked Mobile Full-Width Layout -->
@@ -370,16 +370,16 @@
 
         <!-- Right Hero Column (5 cols): Compact 3D Neural Lattice -->
         <div class="lg:col-span-5 flex items-center justify-center lg:justify-end hero-fade-reveal delay-300">
-          <div class="relative w-[220px] h-[220px] sm:w-[280px] sm:h-[280px] mx-auto lg:mx-0 mt-4 lg:mt-0 rounded-2xl bg-[#0A0612] border border-[var(--border-glass)] shadow-2xl overflow-hidden flex items-center justify-center group cursor-grab active:cursor-grabbing" style="touch-action: pan-y;">
+          <div class="neural-panel relative mx-auto lg:mx-0 rounded-2xl bg-[#0A0612] border border-[var(--border-glass)] shadow-2xl overflow-hidden flex items-center justify-center group cursor-grab active:cursor-grabbing" style="touch-action: pan-y;">
             
             <!-- 3D Particle Neural Lattice Canvas -->
-            <canvas id="heroNeuralCanvas" class="w-full h-full block" width="280" height="280" style="touch-action: pan-y;"></canvas>
+            <canvas id="heroNeuralCanvas" class="w-full h-full block" width="420" height="420" style="touch-action: pan-y;"></canvas>
             
             <!-- Subtle Center Monogram Badge -->
             <div class="absolute inset-0 pointer-events-none flex flex-col items-center justify-between p-3.5 bg-gradient-to-t from-[#0A0612]/70 via-transparent to-[#0A0612]/30">
               <div class="w-full flex items-center justify-between text-[9px] font-mono text-[#C7A77A] dark:text-[#C084FC]/70 tracking-widest uppercase">
-                <span>NEURAL</span>
-                <span>3D LATTICE</span>
+                <span>NEURAL NETWORK</span>
+                <span>INTERACTIVE</span>
               </div>
 
               <!-- Center Floating Monogram Pill -->
@@ -389,10 +389,9 @@
               </div>
 
               <div class="w-full text-center text-[9px] font-mono text-[#8E95A5]/70 tracking-wider">
-                INTERACTIVE
+                Drag to explore
               </div>
             </div>
-
           </div>
         </div>
 
@@ -402,7 +401,7 @@
       <div class="mt-12 pt-6 border-t border-[var(--border-glass)] flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[var(--text-secondary)] hero-fade-reveal delay-500">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>AVAILABLE FOR SELECTIVE AI ARCHITECTURE · 2026</span>
+          <span>BASED IN AHMEDABAD · AVAILABLE FOR COLLABORATION</span>
         </div>
         <a href="#projects" class="inline-flex items-center gap-2 min-h-[44px] hover:text-[#6D28D9] dark:hover:text-[#A78BFA] transition-colors group">
           <span>SCROLL TO EXPLORE</span>
@@ -439,7 +438,7 @@
             <span class="font-serif italic font-normal text-gradient-primary">Engineered</span> for Scale.
           </h2>
           <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-2 max-w-xl font-sans leading-relaxed">
-            Interactive 3D carousel showcasing key production deployments and autonomous AI systems.
+            Explore selected projects, my engineering contributions and live deployments.
           </p>
         </div>
 
@@ -468,7 +467,7 @@
           <!-- Slide 1: KisanMitra -->
           <article class="slider-project-card" data-index="0" data-href="projects/kisanmitra.html">
             <div class="slider-card-media">
-              <img src="img/projects/kisanmitra-preview.svg" alt="KisanMitra AI Agricultural Platform built by Krish Trivedi" width="1280" height="800" loading="lazy">
+              <img src="img/projects/kisanmitra-preview.svg" alt="KisanMitra AI Agricultural Platform built by Krish Trivedi" width="1280" height="800" loading="lazy" decoding="async" >
               <div class="slider-card-media-gradient"></div>
               <span class="slider-card-badge">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -503,7 +502,7 @@
           <!-- Slide 2: HPAD Travel Management -->
           <article class="slider-project-card" data-index="1" data-href="projects/hpad-travel.html">
             <div class="slider-card-media">
-              <img src="img/projects/hpad-preview.webp" alt="HPAD Travel Management System built by Krish Trivedi" width="1280" height="800" loading="lazy">
+              <img src="img/projects/hpad-preview.webp" alt="HPAD Travel Management System built by Krish Trivedi" width="1280" height="800" loading="lazy" decoding="async" >
               <div class="slider-card-media-gradient"></div>
               <span class="slider-card-badge">
                 <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
@@ -538,7 +537,7 @@
           <!-- Slide 3: White Swan Holidays -->
           <article class="slider-project-card" data-index="2" data-href="projects/white-swan.html">
             <div class="slider-card-media">
-              <img src="img/projects/whiteswan-preview.webp" alt="White Swan Holidays Cloud Portal engineered by Krish Trivedi" width="1280" height="800" loading="lazy">
+              <img src="img/projects/whiteswan-preview.webp" alt="White Swan Holidays Cloud Portal engineered by Krish Trivedi" width="1280" height="800" loading="lazy" decoding="async" >
               <div class="slider-card-media-gradient"></div>
               <span class="slider-card-badge">
                 <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
@@ -573,7 +572,7 @@
           <!-- Slide 4: SmartFin AI -->
           <article class="slider-project-card" data-index="3" data-href="projects/smartfin-ai.html">
             <div class="slider-card-media">
-              <img src="img/projects/smartfin-preview.svg" alt="SmartFin AI Finance Automation System architected by Krish Trivedi" width="1280" height="800" loading="lazy">
+              <img src="img/projects/smartfin-preview.svg" alt="SmartFin AI Finance Automation System architected by Krish Trivedi" width="1280" height="800" loading="lazy" decoding="async" >
               <div class="slider-card-media-gradient"></div>
               <span class="slider-card-badge">
                 <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
@@ -586,7 +585,7 @@
                 <span class="font-mono text-[10px] text-[#C7A77A] uppercase tracking-wider block mb-1">Financial ERP &amp; Autonomous Systems</span>
                 <h3 class="slider-card-title">SmartFin AI – Finance Automation</h3>
                 <p class="slider-card-desc">
-                  Cut manual accounting reconciliation hours by automating 2-way GSTR-2B matching, Sec 16(2)(aa) ITC compliance checks, and Section 194C/J TDS audits.
+                  Designed to reduce manual accounting reconciliation work by automating 2-way GSTR-2B matching, Sec 16(2)(aa) ITC compliance checks, and Section 194C/J TDS audits.
                 </p>
                 <div class="slider-card-tags">
                   <span class="slider-card-tag">FastAPI</span>
@@ -647,7 +646,7 @@
               <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
               <h3 class="font-mono text-xs uppercase tracking-wider text-[var(--text-primary)] font-bold">SYSTEM ARCHITECTURE BLUEPRINT // SMARTFIN AI</h3>
             </div>
-            <div class="text-[11px] font-mono text-[var(--text-secondary)]">EVENT-DRIVEN ETL &middot; ASYNC WORKFLOW &middot; 60FPS VECTOR PULSE</div>
+            <div class="text-[11px] font-mono text-[var(--text-secondary)]">EVENT-DRIVEN ETL &middot; ASYNC WORKFLOW &middot; ILLUSTRATIVE DATA FLOW</div>
           </div>
 
           <!-- Vertical Flow Diagram for Mobile (< 768px, Zero Horizontal Scroll) -->
@@ -920,7 +919,7 @@
       </h2>
       
       <p class="text-base sm:text-lg text-[#8E95A5] max-w-xl mx-auto leading-relaxed font-sans">
-        Currently available for selective AI engineering projects, intelligent application architecture, and technical consulting.
+        Open to AI/ML and software engineering opportunities, freelance projects and technical consulting.
       </p>
 
       <div class="pt-4 max-w-xs mx-auto sm:max-w-none">
@@ -1017,6 +1016,6 @@
   </div>
 
   <!-- Main JavaScript Engine -->
-  <script src="js/main.js?v=3.9.2"></script>
+  <script src="js/main.js?v=4.0.0"></script>
 </body>
 </html>
