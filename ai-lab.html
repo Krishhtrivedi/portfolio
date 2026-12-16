@@ -85,6 +85,13 @@
   <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <!-- Custom Design System & Animation Stylesheet -->
   <link rel="stylesheet" href="css/styles.css?v=5.1.1">
+  <style>
+    /* The Lab's dark canvas remains dark even when the shared navigation is light. */
+    body.architectural-grid-dark main .headline-hero { color:#f5f3ee!important; }
+    body.architectural-grid-dark main .headline-hero .font-serif { color:#a5b4fc!important; }
+    html:not(.dark) body.architectural-grid-dark #navbar .text-emerald-400 { color:#065f46!important; }
+    html:not(.dark) body.architectural-grid-dark #navbar .bg-emerald-400 { background-color:#047857!important; }
+  </style>
 </head>
 <body class="studio-v5 bg-[#10131D] text-[#F5F3EE] font-sans antialiased relative architectural-grid-dark">
   <a class="skip-link" href="#main-content">Skip to main content</a>
