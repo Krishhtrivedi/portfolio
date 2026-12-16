@@ -81,40 +81,13 @@
     })();
   </script>
   <noscript><style>#pagePreloader { display: none !important; } .hero-line-reveal, .hero-fade-reveal, .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .stagger-container > * { opacity: 1 !important; transform: none !important; }</style></noscript>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'bg-primary': 'var(--bg-primary)',
-            'bg-secondary': 'var(--bg-secondary)',
-            'text-primary': 'var(--text-primary)',
-            'text-secondary': 'var(--text-secondary)',
-            'accent-primary': 'var(--accent-primary)',
-            'accent-secondary': 'var(--accent-secondary)',
-            'accent-spark': 'var(--accent-spark)',
-            paper: 'var(--bg-primary)',
-            graphite: 'var(--text-primary)',
-            secondary: 'var(--text-secondary)',
-            cobalt: 'var(--accent-secondary)',
-            obsidian: 'var(--bg-primary)',
-          },
-          fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/tailwind.min.css?v=5.1.0">
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <!-- Custom Design System & Animation Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=5.0.0">
+  <link rel="stylesheet" href="css/styles.css?v=5.1.0">
 </head>
 <body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Fullscreen Editorial Menu Overlay -->
   <div id="fullscreenMenu" class="fullscreen-menu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
@@ -228,7 +201,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <main id="main-content" tabindex="-1" class="pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     
     <!-- Editorial Header -->
     <div class="mb-16">
@@ -830,7 +803,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=5.0.0"></script>
+  <script defer src="js/main.js?v=5.1.0"></script>
   <!-- Premium Branded Page Preloader (HPAD Luxury Cinematic Style) -->
   <div id="pagePreloader" aria-hidden="true">
     <div class="preloader-logo-wrap" style="position: relative; width: 84px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">

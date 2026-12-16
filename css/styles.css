@@ -3178,3 +3178,10 @@ html.dark .studio-hero::before { background:radial-gradient(ellipse,rgba(101,78,
 #neuralMotionToggle[aria-pressed="true"]::before { content:""; width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid currentColor; }
 .studio-v5 #navbar > .studio-progress { padding:0!important; }
 @media(prefers-reduced-motion:reduce) { .studio-orb-field #heroNeuralCanvas { opacity:1!important; } }
+
+
+/* V5.1 accessibility and keyboard navigation */
+.skip-link { position:fixed; top:max(8px,env(safe-area-inset-top)); left:max(8px,env(safe-area-inset-left)); z-index:99999; transform:translateY(-180%); padding:12px 18px; background:var(--bg-primary); color:var(--text-primary); border:2px solid var(--accent-primary); border-radius:8px; font-weight:700; }
+.skip-link:focus { transform:translateY(0); }
+#main-content { scroll-margin-top:calc(var(--header-height,72px) + 12px); }
+@media print { .skip-link { display:none!important; } }

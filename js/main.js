@@ -4,17 +4,7 @@
  * Advanced Scroll-Triggered Animation & Responsive Interaction Architecture
  */
 
-// 0. IMMEDIATE THEME REHYDRATION (DEFAULT: PREMIUM DARK HPAD THEME)
-(function() {
-  try {
-    const saved = localStorage.getItem('kt_theme');
-    if (saved === 'light') {
-      document.documentElement.classList.remove('dark');
-    } else {
-      document.documentElement.classList.add('dark');
-    }
-  } catch (e) {}
-})();
+// Theme is initialized in each document head to prevent a flash.
 
 document.addEventListener('DOMContentLoaded', () => {
 
