@@ -17,8 +17,8 @@ module.exports = {
             obsidian: 'var(--bg-primary)',
           },
           fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Manrope"', 'sans-serif'],
+            sans: ['"Manrope"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           }
         }

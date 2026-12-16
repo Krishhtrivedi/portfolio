@@ -963,10 +963,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
-      // The V5 neural visual is a dark canvas in both color themes.
+      // The graphite neural visual remains a dark canvas in both color themes.
       const isDark = true;
 
-      // Connect proximal nodes with violet and cyan filaments
+      // Connect proximal nodes with steel-blue and silver filaments
       const maxDist = currentRadius * 0.68;
       ctx.lineWidth = 0.85;
       for (let i = 0; i < projected.length; i++) {
@@ -981,8 +981,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const linkAlpha = (1 - dist / maxDist) * Math.min(p1.alpha, p2.alpha) * 0.45;
             if (isDark) {
               ctx.strokeStyle = p1.colorType === 'cyan'
-                ? `rgba(6, 182, 212, ${linkAlpha * 1.35})`
-                : `rgba(139, 92, 246, ${linkAlpha * 1.35})`;
+                ? `rgba(155, 197, 210, ${linkAlpha * 1.35})`
+                : `rgba(181, 194, 221, ${linkAlpha * 1.35})`;
             } else {
               ctx.strokeStyle = p1.colorType === 'cyan'
                 ? `rgba(2, 132, 199, ${linkAlpha * 1.1})`
@@ -1003,8 +1003,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         if (isDark) {
           ctx.fillStyle = p.colorType === 'cyan'
-            ? `rgba(6, 182, 212, ${p.alpha * 0.95})`
-            : `rgba(139, 92, 246, ${p.alpha * 0.95})`;
+            ? `rgba(155, 197, 210, ${p.alpha * 0.95})`
+            : `rgba(181, 194, 221, ${p.alpha * 0.95})`;
         } else {
           ctx.fillStyle = p.colorType === 'cyan'
             ? `rgba(2, 132, 199, ${p.alpha * 0.92})`
@@ -1018,8 +1018,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ctx.arc(p.x, p.y, p.size * 2.4, 0, Math.PI * 2);
           if (isDark) {
             ctx.fillStyle = p.colorType === 'cyan'
-              ? `rgba(6, 182, 212, ${p.alpha * 0.32})`
-              : `rgba(139, 92, 246, ${p.alpha * 0.32})`;
+              ? `rgba(155, 197, 210, ${p.alpha * 0.32})`
+              : `rgba(181, 194, 221, ${p.alpha * 0.32})`;
           } else {
             ctx.fillStyle = p.colorType === 'cyan'
               ? `rgba(2, 132, 199, ${p.alpha * 0.22})`
