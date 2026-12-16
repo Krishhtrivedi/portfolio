@@ -102,7 +102,7 @@
       });
     }
     function setMode(next) {
-      mode=next;input.value='';searchMode.setAttribute('aria-pressed',String(mode==='search'));askMode.setAttribute('aria-pressed',String(mode==='ask'));
+      mode=next;title.textContent=mode==='ask'?'Ask Krish':'Explore portfolio';dialog.classList.toggle('v531-chat-dialog',mode==='ask');input.value='';searchMode.setAttribute('aria-pressed',String(mode==='search'));askMode.setAttribute('aria-pressed',String(mode==='ask'));
       info.textContent=mode==='search'?'Find pages, projects, skills and resume.':'Local FAQ assistant. Uses predefined portfolio information, not a live AI model. Your question stays on this page.';
       input.placeholder=mode==='search'?'Search projects, skills, resume…':'Ask about projects, education, or experience…';
       input.setAttribute('aria-label',mode==='search'?'Search portfolio':'Ask Krish');
@@ -114,6 +114,7 @@
       if(document.getElementById('fullscreenMenu')?.classList.contains('open'))document.getElementById('closeMenuBtn')?.click();
       setMode(next);
       if(!dialog.open)dialog.showModal();
+      if(trigger?.classList.contains('v531-chat-launcher'))trigger.setAttribute('aria-expanded','true');
       input.focus();
     }
     close.addEventListener('click',()=>dialog.close());
@@ -130,6 +131,18 @@
     });
     document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!e.altKey&&!e.shiftKey){e.preventDefault();open('search');}});
     document.querySelectorAll('[data-v53-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.v53Open,b)));
+    // Visible on every portfolio page, independent of the search menu.
+    const launcher=button('','v531-chat-launcher no-print');
+    launcher.setAttribute('aria-label','Open Ask Krish chatbot');
+    launcher.setAttribute('aria-haspopup','dialog');
+    launcher.setAttribute('aria-controls',dialog.id);
+    launcher.setAttribute('aria-expanded','false');
+    const chatIcon=element('i');chatIcon.dataset.lucide='message-circle';chatIcon.setAttribute('aria-hidden','true');
+    const chatLabel=element('span','v531-chat-label','Ask Krish');
+    launcher.append(chatIcon,chatLabel);
+    launcher.addEventListener('click',()=>open('ask',launcher));
+    dialog.addEventListener('close',()=>launcher.setAttribute('aria-expanded','false'));
+    document.body.append(launcher);
     const actions=document.querySelector('#navbar > div > div:last-child');
     if(actions){const b=button('','v53-nav-search');b.setAttribute('aria-label','Search portfolio (Ctrl or Command + K)');b.title='Search portfolio (Ctrl / Command + K)';const icon=element('i');icon.dataset.lucide='search';icon.setAttribute('aria-hidden','true');b.append(icon,element('span','v53-search-word','Search'));b.addEventListener('click',()=>open('search',b));actions.insertBefore(b,actions.firstChild);}
     const menu=document.querySelector('#fullscreenMenu nav');

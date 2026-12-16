@@ -3359,3 +3359,15 @@ html.dark .fullscreen-menu { background-color:#0b0d12!important; }
 @media(max-width:479px){.v53-nav-search{display:none}.v53-dialog-header h2{font-size:1.15rem}}
 @media(prefers-reduced-motion:reduce){.v53-button,.v53-question,.v53-preview-button{transition:none}}
 @media print{.v53-dialog,.v53-recruiter-section,.v53-resume-nav,.v53-nav-search,.v53-preview-controls{display:none!important}}
+
+
+/* V5.3.1 — prominent local assistant, safe-area aware on mobile. */
+.v531-chat-launcher {position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:850;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 18px;border:1px solid var(--studio-line);border-radius:999px;background:var(--refine-button,#29313e);color:#fff;font-family:var(--font-display,system-ui);font-size:.87rem;font-weight:750;letter-spacing:-.015em;box-shadow:0 7px 28px #0003;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+.v531-chat-launcher svg {width:20px;height:20px;flex:none}
+.v531-chat-launcher:hover {background:var(--refine-button-hover,#414e64);transform:translateY(-2px);box-shadow:0 10px 35px #0004}
+.v531-chat-launcher:focus-visible {outline:3px solid var(--studio-accent);outline-offset:4px}
+.v53-dialog.v531-chat-dialog {width:min(410px,calc(100% - 32px));max-height:calc(100dvh - 36px - env(safe-area-inset-bottom,0px));margin: auto max(20px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom,0px)) auto}
+.v531-chat-dialog .v53-results {max-height:min(42dvh,360px)}
+@media(max-width:480px){.v531-chat-launcher{right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom,0px));min-height:50px;padding:0 15px}.v53-dialog.v531-chat-dialog{width:calc(100% - 24px);margin:auto 12px calc(12px + env(safe-area-inset-bottom,0px)) 12px;max-height:calc(100dvh - 24px - env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.v531-chat-launcher{transition:none}}
+@media print{.v531-chat-launcher{display:none!important}}
