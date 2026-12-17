@@ -325,7 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Tab' && fullscreenMenu?.classList.contains('open')) {
-      const focusable = [...fullscreenMenu.querySelectorAll('a[href], button:not([disabled])')].filter(el => el.getClientRects().length);
+      const focusable = [...fullscreenMenu.querySelectorAll('a[href], button:not([disabled]), summary')].filter(el => el.getClientRects().length);
       const first = focusable[0], last = focusable[focusable.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
@@ -345,30 +345,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectCards = document.querySelectorAll('.project-card');
 
   filterBtns.forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.filter === 'all'));
     btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
       filterBtns.forEach(b => {
-        b.classList.remove('bg-[#171717]', 'text-white', 'border-[#171717]');
-        b.classList.add('bg-white', 'text-[#777777]', 'border-[#E6E4DE]');
+        const active = b === btn;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('bg-[#171717]', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-[#171717]', active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('text-[#777777]', !active);
+        b.classList.toggle('border-[#E6E4DE]', !active);
       });
-      btn.classList.add('bg-[#171717]', 'text-white', 'border-[#171717]');
-      btn.classList.remove('bg-white', 'text-[#777777]', 'border-[#E6E4DE]');
-
-      const filter = btn.getAttribute('data-filter');
       projectCards.forEach(card => {
-        card.style.transition = 'opacity 0.25s var(--ease-cinematic), transform 0.25s var(--ease-cinematic)';
-        if (filter === 'all' || card.getAttribute('data-category')?.includes(filter)) {
-          card.style.display = '';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 30);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(12px)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 250);
-        }
+        const show = filter === 'all' || card.dataset.category?.split(' ').includes(filter);
+        card.hidden = !show;
+        card.style.display = show ? '' : 'none';
       });
     });
   });

@@ -148,7 +148,7 @@
     const actions=document.querySelector('#navbar > div > div:last-child');
     if(actions){const b=button('','v53-nav-search');b.setAttribute('aria-label','Search portfolio (Ctrl or Command + K)');b.title='Search portfolio (Ctrl / Command + K)';const icon=element('i');icon.dataset.lucide='search';icon.setAttribute('aria-hidden','true');b.append(icon,element('span','v53-search-word','Search'));b.addEventListener('click',()=>open('search',b));actions.insertBefore(b,actions.firstChild);}
     const menu=document.querySelector('#fullscreenMenu nav');
-    if(menu){const b=button('Search portfolio','v53-menu-search');b.addEventListener('click',()=>open('search',b));menu.prepend(b);}
+    if(menu && !menu.classList.contains('kt-index-links')){const b=button('Search portfolio','v53-menu-search');b.addEventListener('click',()=>open('search',b));menu.prepend(b);}
     if(window.lucide)window.lucide.createIcons();
   }
   function initGithub() {

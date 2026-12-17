@@ -86,14 +86,14 @@
   <style>
     body { background-color: var(--bg-primary); color: var(--text-primary); font-family: var(--font-sans); }
   </style>
-<link rel="stylesheet" href="css/kt-elias-pages.css?v=5.8"><script src="js/kt-elias-pages.js?v=5.8" defer></script><link rel="stylesheet" href="css/kt-navigation.css?v=5.9"></head>
+<link rel="stylesheet" href="css/kt-elias-pages.css?v=6.0"><script src="js/kt-elias-pages.js?v=6.0" defer></script><link rel="stylesheet" href="css/kt-navigation.css?v=6.0"></head>
 <body class="p-4 sm:p-10 max-w-6xl mx-auto space-y-10 sm:space-y-12 kt-v58 kt-special">
   <div id="fullscreenMenu" class="fullscreen-menu kt-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
     <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
       <div class="flex items-center justify-between pb-6 border-b border-white/[0.08]">
         <div class="flex items-center gap-3">
           <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-          <span class="font-display font-bold text-white tracking-wider text-sm">Explore portfolio</span>
+          <span class="font-display font-bold text-white tracking-wider text-sm">Menu</span>
         </div>
         <div class="flex items-center gap-2">
           <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
@@ -106,7 +106,7 @@
         </div>
       </div>
 
-      <nav class="kt-index-links" aria-label="All pages"><a href="index.html" class="menu-item-editorial"><span class="item-title">Home</span><span class="kt-index-arrow">↗</span></a><a href="projects.html" class="menu-item-editorial"><span class="item-title">Work</span><span class="kt-index-arrow">↗</span></a><a href="about.html" class="menu-item-editorial"><span class="item-title">About</span><span class="kt-index-arrow">↗</span></a><a href="experience.html" class="menu-item-editorial"><span class="item-title">Experience</span><span class="kt-index-arrow">↗</span></a><a href="ai-lab.html" class="menu-item-editorial"><span class="item-title">AI Lab</span><span class="kt-index-arrow">↗</span></a><a href="skills.html" class="menu-item-editorial"><span class="item-title">Skills</span><span class="kt-index-arrow">↗</span></a><a href="education.html" class="menu-item-editorial"><span class="item-title">Education</span><span class="kt-index-arrow">↗</span></a><a href="services.html" class="menu-item-editorial"><span class="item-title">Services</span><span class="kt-index-arrow">↗</span></a><a href="resume.html" class="menu-item-editorial"><span class="item-title">Resume</span><span class="kt-index-arrow">↗</span></a><a href="recruiter.html" class="menu-item-editorial"><span class="item-title">Recruiter</span><span class="kt-index-arrow">↗</span></a><a href="brand-showcase.html" class="menu-item-editorial" aria-current="page"><span class="item-title">Brand identity</span><span class="kt-index-arrow">↗</span></a><a href="contact.html" class="menu-item-editorial"><span class="item-title">Contact</span><span class="kt-index-arrow">↗</span></a></nav><div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
+      <nav class="kt-index-links" aria-label="All pages"><a href="index.html" class="menu-item-editorial"><span class="item-title">Home</span><span class="kt-index-arrow">↗</span></a><a href="projects.html" class="menu-item-editorial"><span class="item-title">Work</span><span class="kt-index-arrow">↗</span></a><a href="about.html" class="menu-item-editorial"><span class="item-title">About</span><span class="kt-index-arrow">↗</span></a><a href="experience.html" class="menu-item-editorial"><span class="item-title">Experience</span><span class="kt-index-arrow">↗</span></a><a href="ai-lab.html" class="menu-item-editorial"><span class="item-title">AI Lab</span><span class="kt-index-arrow">↗</span></a><a href="resume.html" class="menu-item-editorial"><span class="item-title">Resume</span><span class="kt-index-arrow">↗</span></a><a href="recruiter.html" class="menu-item-editorial"><span class="item-title">Recruiter</span><span class="kt-index-arrow">↗</span></a><a href="contact.html" class="menu-item-editorial"><span class="item-title">Contact</span><span class="kt-index-arrow">↗</span></a><details class="kt-menu-more" open><summary>More pages</summary><div><a href="skills.html" class="menu-item-editorial"><span class="item-title">Skills</span><span class="kt-index-arrow">↗</span></a><a href="education.html" class="menu-item-editorial"><span class="item-title">Education</span><span class="kt-index-arrow">↗</span></a><a href="services.html" class="menu-item-editorial"><span class="item-title">Services</span><span class="kt-index-arrow">↗</span></a><a href="brand-showcase.html" class="menu-item-editorial" aria-current="page"><span class="item-title">Brand identity</span><span class="kt-index-arrow">↗</span></a></div></details></nav><div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
         <span>AHMEDABAD, GUJARAT, INDIA · +91 8849213790</span>
         <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
           <a href="mailto:krish.trivedi28@gmail.com" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">EMAIL</a>
@@ -132,11 +132,11 @@
           <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
         </button>
         <a class="btn-nav-cta kt-contact kt-nav-contact" href="contact.html">Contact ↗</a>
-        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open site index" class="menu-toggle-btn kt-index-button kt-nav-index">Index <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
+        
       </div>
     </div>
   </header>
+<button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open site menu" class="menu-toggle-btn kt-index-button kt-nav-index kt-side-menu"><i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i><span>Menu</span></button>
 
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -322,5 +322,5 @@
     <div class="preloader-status" style="font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8E95A5; margin-top: 14px;">INITIALIZING SYSTEM</div>
   </div>
 </main>
-<script src="js/main.js?v=5.8"></script></body>
+<script src="js/main.js?v=6.0"></script></body>
 </html>
