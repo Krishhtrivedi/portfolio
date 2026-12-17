@@ -154,6 +154,7 @@ footer{display:flex;justify-content:space-between;align-items:center;border-top:
 }
 .selected-heading a:hover { text-decoration: underline; }
 .filmstrip {
+  position: relative;
   border: 1px solid var(--line);
   border-radius: 24px;
   background: var(--paper);
@@ -168,7 +169,6 @@ footer{display:flex;justify-content:space-between;align-items:center;border-top:
   min-height: clamp(210px, 37vw, 442px);
   perspective: 1450px;
   background:
-    radial-gradient(ellipse at 50% 22%, #72503a, transparent 69%),
     linear-gradient(145deg, #24211e, #171614 70%);
 }
 .filmstrip-stage::after {
@@ -177,6 +177,30 @@ footer{display:flex;justify-content:space-between;align-items:center;border-top:
   inset: 0;
   pointer-events: none;
   background: linear-gradient(90deg, #19161590, transparent 19%, transparent 81%, #19161590);
+}
+.filmstrip-light {
+  position: absolute;
+  inset: -24% -12%;
+  background:
+    radial-gradient(ellipse at 45% 48%, var(--stage-light), transparent 54%),
+    repeating-linear-gradient(112deg, transparent 0 39px, #fff2 40px, transparent 41px 69px);
+  opacity: .42;
+  pointer-events: none;
+}
+.filmstrip-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(109deg, transparent 37%, #fff4 49%, transparent 61%);
+  opacity: 0;
+}
+.filmstrip-progress {
+  position: absolute;
+  inset: auto 12px 0;
+  height: 3px;
+  background: var(--stage-light);
+  border-radius: 99px;
+  pointer-events: none;
 }
 .filmstrip-deck { position: absolute; inset: 0; transform-style: preserve-3d; }
 .filmstrip-frame {
@@ -218,7 +242,7 @@ footer{display:flex;justify-content:space-between;align-items:center;border-top:
 .filmstrip-link { flex: none; }
 .filmstrip-controls {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(8px, 1.5vw, 18px);
   padding: 12px clamp(12px, 3vw, 32px);
@@ -250,7 +274,8 @@ footer{display:flex;justify-content:space-between;align-items:center;border-top:
   color: var(--ink);
   background: var(--panel);
 }
-.filmstrip-step[aria-disabled="true"] { opacity: .45; cursor: default; }
+.filmstrip-controls:not(:has(.filmstrip-play)) { grid-template-columns: auto minmax(0, 1fr) auto; }
+.filmstrip-play:hover, .filmstrip-step:hover { color: var(--accent); border-color: var(--accent); }
 .socials a { width: 44px; height: 44px; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -306,6 +331,21 @@ footer{display:flex;justify-content:space-between;align-items:center;border-top:
   }
   .home-drawer[open] { animation: drawer-in .25s cubic-bezier(.16,1,.3,1) both; }
   .home-drawer[open]::backdrop { animation: scrim-in .2s ease-out both; }
+  .filmstrip[data-playing="true"] .filmstrip-light {
+    animation: filmstrip-light-drift 6s ease-in-out infinite alternate;
+  }
+  .filmstrip-scan { animation: filmstrip-sweep .85s cubic-bezier(.18,.78,.25,1) both; }
+  .filmstrip-progress { animation: filmstrip-countdown linear both; transform-origin: left; }
+  @keyframes filmstrip-light-drift {
+    from { transform: translate3d(-7%, 1%, 0) rotate(-7deg); }
+    to { transform: translate3d(8%, -3%, 0) rotate(7deg) scale(1.08); }
+  }
+  @keyframes filmstrip-sweep {
+    0% { opacity: 0; transform: translateX(-55%); }
+    38% { opacity: .65; }
+    100% { opacity: 0; transform: translateX(55%); }
+  }
+  @keyframes filmstrip-countdown { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   .filmstrip-frame {
     transition: transform .65s cubic-bezier(.18,.78,.25,1), opacity .42s ease-out, border-color .3s ease-out;
   }
@@ -362,7 +402,9 @@ footer{display:flex;justify-content:space-between;align-items:center;border-top:
   .filmstrip-frame { width: 73%; --step: 54%; }
   .filmstrip-details { min-height: 0; flex-direction: column; align-items: flex-start; gap: 12px; }
   .filmstrip-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 1 / -1; grid-row: 1; }
-  .filmstrip-controls .filmstrip-step:last-child { grid-column: 3; }
+  .filmstrip-controls { grid-template-columns: repeat(3, auto) minmax(0, 1fr); }
+  .filmstrip-controls:not(:has(.filmstrip-play)) { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .filmstrip-controls .filmstrip-step:last-child { grid-column: -2; justify-self: end; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
