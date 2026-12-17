@@ -4,7 +4,12 @@
  if(trigger&&!trigger.classList.contains('kt-side-menu')){
    trigger.classList.add('kt-side-menu');trigger.setAttribute('aria-label','Open site menu');trigger.setAttribute('aria-controls','fullscreenMenu');trigger.setAttribute('aria-expanded','false');
    [...trigger.childNodes].filter(n=>n.nodeType===3).forEach(n=>n.remove());
-   const label=document.createElement('span');label.textContent='Menu';trigger.append(label);document.getElementById('navbar')?.after(trigger);
+   const label=document.createElement('span');label.textContent='Menu';trigger.append(label);
+ }
+ if (trigger) {
+   trigger.setAttribute('aria-haspopup', 'dialog');
+   const headerActions = document.querySelector('#navbar .kt-nav-actions');
+   if (headerActions && trigger.parentElement !== headerActions) headerActions.append(trigger);
  }
  if(drawer){
    drawer.setAttribute('aria-label','Site menu');

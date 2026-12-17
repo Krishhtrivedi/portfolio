@@ -266,7 +266,8 @@ footer{display:flex;justify-content:space-between;align-items:center;border-top:
   color: var(--muted);
   font-size: 13px;
   font-weight: 650;
-  overflow-wrap: anywhere;
+  text-wrap: balance;
+  overflow-wrap: normal;
 }
 .filmstrip-picker button:hover { border-color: var(--line); color: var(--ink); }
 .filmstrip-picker button[aria-pressed="true"] {
@@ -363,7 +364,7 @@ footer{display:flex;justify-content:space-between;align-items:center;border-top:
   .nav-location { display: none; }
 }
 @media (max-width: 600px) {
-  #top, footer { padding-inline: 20px 56px; }
+  #top, footer { padding-inline: 20px; }
   .hero {
     display: block;
     position: relative;
@@ -412,4 +413,20 @@ footer{display:flex;justify-content:space-between;align-items:center;border-top:
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+.recruiter-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 9px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 650;
+}
+.recruiter-shortcut:hover { text-decoration: underline; }
+.project-role { margin-top: 8px; color: var(--ink); font-size: 14px; line-height: 1.45; }
+@media (min-width: 601px) and (max-width: 780px) {
+  .filmstrip-picker { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }

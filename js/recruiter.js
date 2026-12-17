@@ -23,9 +23,12 @@
     ['Resume','View the recruiter-friendly CV','resume.html','cv hire hiring resume qualifications'],
     ['Download resume PDF','Download the current PDF CV','Krish-Trivedi-Resume.pdf','pdf download cv'],
     ['Contact','Email, WhatsApp and inquiry form','contact.html','contact mail email hire collaboration'],
-    ['GitHub','Public developer repositories','index.html#github-activity','github code open source activity repositories']
+    ['GitHub','Public developer repositories',profile,'github code open source activity repositories']
   ];
   const answers = [
+    { keys:['which project should i see first','start with','recommend a project'], text:'Start with SmartFin AI. The case study shows how the reconciliation workflow reads files, checks records, and sends exceptions for review. You can try a short walkthrough with sample data.', link:'projects/smartfin-ai.html#smartfin-walkthrough', label:'Try the SmartFin walkthrough' },
+    { keys:['what did krish build'], text:'Krish built finance automation with SmartFin AI, travel approvals with HPAD Travel, and multilingual crop assistance with KisanMitra AI. Browse the case studies to see his role in each.', link:'projects.html', label:'Explore the projects' },
+    { keys:['how can i contact him'], text:'You can find Krish’s email and WhatsApp on his Contact page, along with a form that prepares an email draft.', link:'contact.html', label:'Contact Krish' },
     { keys:['who','about','introduction','background','profile','yourself'], text:'Krish Trivedi is an AI developer and full-stack engineer based in Ahmedabad, building intelligent applications, enterprise workflows and web platforms.', link:'about.html', label:'Read about Krish' },
     { keys:['hire','job','internship','available','availability','recruiter','opportunity','collaboration'], text:'Krish is open to AI and software engineering opportunities, freelance projects and technical consulting. Contact him to discuss your requirements.', link:'contact.html', label:'Get in touch' },
     { keys:['smartfin','finance','gst','accounting','reconciliation'], text:'SmartFin AI is a finance and office automation system focused on reconciliation, accounting workflows and enterprise automation. The case study describes the architecture and contribution.', link:'projects/smartfin-ai.html', label:'SmartFin AI case study' },
@@ -37,14 +40,14 @@
     { keys:['experience','work history','company','employment'], text:'The experience page describes professional work in travel technology, software systems and enterprise IT infrastructure, including White Swan Holidays and Arterius Solutions.', link:'experience.html', label:'See experience' },
     { keys:['resume','cv','pdf'], text:'The recruiter-focused resume is available online and as a downloadable PDF.', link:'resume.html', label:'View resume' },
     { keys:['email','contact','whatsapp','phone'], text:'Use the contact page for direct email and WhatsApp details. The inquiry form prepares an email draft; it does not automatically deliver messages.', link:'contact.html', label:'Contact Krish' },
-    { keys:['github','repository','code','open source'], text:'The portfolio includes a public GitHub repository explorer. It loads public data on request and never exposes private repositories.', link:'index.html#github-activity', label:'Explore public GitHub' },
+    { keys:['github','repository','code','open source'], text:'Krish’s GitHub profile lists his public repositories and contributions.', link:'https://github.com/Krishhtrivedi', label:'Explore public GitHub' },
     { keys:['project','portfolio','work','demo'], text:'Selected projects include SmartFin AI, HPAD Travel, KisanMitra AI and White Swan Holidays. Each has a case study with available live links.', link:'projects.html', label:'View projects' }
   ];
   function element(tag, cls, txt) {
     const node=document.createElement(tag); if(cls) node.className=cls; if(txt!==undefined) node.textContent=txt; return node;
   }
   function link(path, label, cls='v53-link') {
-    const a=element('a',cls,label);a.href=local(path);return a;
+    const a=element('a',cls,label);a.href=path===profile ? profile : local(path);return a;
   }
   function button(label, cls='v53-button') {
     const b=element('button',cls,label);b.type='button';return b;
@@ -95,11 +98,13 @@
       const a=answerFor(q);
       results.append(element('strong','v53-answer-heading','Local portfolio answer'));
       results.append(element('p','v53-answer',a?a.text:'I don’t have a verified answer for that question. Please explore Krish’s portfolio or contact him directly.'));
-      results.append(link(a?a.link:'contact.html',a?a.label:'Contact Krish'));
+      const more=button('See suggested questions','v53-question');
+      more.addEventListener('click',()=>{input.value='';showPrompts();results.querySelector('button')?.focus();});
+      results.append(link(a?a.link:'contact.html',a?a.label:'Contact Krish'),more);
     }
     function showPrompts() {
       results.replaceChildren();
-      ['What are your skills?','Tell me about SmartFin','When do you graduate?','Are you available for hire?'].forEach(q=>{
+      ['What did Krish build?','Which project should I see first?','How can I contact him?'].forEach(q=>{
         const b=button(q,'v53-question');b.addEventListener('click',()=>{input.value=q;ask(q);});results.append(b);
       });
     }

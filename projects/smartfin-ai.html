@@ -21,7 +21,8 @@
   <meta property="og:url" content="https://krishtrivedi.in/projects/smartfin-ai.html">
   <meta property="og:title" content="SmartFin AI — Enterprise Finance &amp; Office Automation System | Krish Trivedi">
   <meta property="og:description" content="Enterprise finance automation SaaS by Krish Trivedi: 2-way GST reconciliation, statutory TDS/TCS threshold audits, bank statement ETL, and AI copilot.">
-  <meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png">
+  <meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png?v=6.6">
+  <meta property="og:image:alt" content="Krish Trivedi — AI Developer and Full-Stack Engineer">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Krish Trivedi">
@@ -31,7 +32,8 @@
   <meta name="twitter:url" content="https://krishtrivedi.in/projects/smartfin-ai.html">
   <meta name="twitter:title" content="SmartFin AI — Enterprise Finance &amp; Office Automation System | Krish Trivedi">
   <meta name="twitter:description" content="Enterprise finance automation SaaS by Krish Trivedi: 2-way GST reconciliation, statutory TDS/TCS threshold audits, bank statement ETL, and AI copilot.">
-  <meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png">
+  <meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png?v=6.6">
+  <meta name="twitter:image:alt" content="Krish Trivedi — AI Developer and Full-Stack Engineer">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -83,7 +85,7 @@
   <noscript><style>#pagePreloader { display: none !important; } .hero-line-reveal, .hero-fade-reveal, .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .stagger-container > * { opacity: 1 !important; transform: none !important; }</style></noscript>
   <link rel="stylesheet" href="../css/tailwind.min.css?v=5.2.0">
   <link rel="stylesheet" href="../css/styles.css?v=5.4.0">
-<link rel="stylesheet" href="../css/kt-elias-pages.css?v=6.4"><script src="../js/kt-elias-pages.js?v=6.4" defer></script><link rel="stylesheet" href="../css/kt-navigation.css?v=6.5"></head>
+<link rel="stylesheet" href="../css/kt-elias-pages.css?v=6.6"><script src="../js/kt-elias-pages.js?v=6.6" defer></script><link rel="stylesheet" href="../css/kt-navigation.css?v=6.6"></head>
 <body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative kt-v58">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -152,10 +154,39 @@
       </p>
     </div>
 
+    <section class="kt-case-summary" aria-label="Case study at a glance">
+      <h2>At a glance</h2>
+      <dl>
+        <div><dt>Problem</dt><dd>Accounting teams need to cross-check GST and bank records across spreadsheets and accounting systems.</dd></div>
+        <div><dt>My role</dt><dd>I built GST and bank reconciliation workflows and the spreadsheet-processing pipeline.</dd></div>
+        <div><dt>What I built</dt><dd>FastAPI and PostgreSQL normalize incoming records and flag mismatches for review.</dd></div>
+        <div><dt>Outcome</dt><dd>The workflow separates matched records from exceptions, giving staff a review queue.</dd></div>
+      </dl>
+      <a class="kt-proof-link" href="#smartfin-walkthrough">Try the SmartFin walkthrough</a>
+    </section>
+
+
         <!-- Hero Image Banner -->
     <div class="luxury-card overflow-hidden aspect-[16/9] mb-12 border border-[#E6E4DE]">
       <img src="../img/projects/smartfin-preview.svg" alt="Illustrative SmartFin AI Finance Automation System dashboard" width="1280" height="800" class="w-full h-full object-cover" decoding="async" loading="lazy">
     </div>
+
+    <section id="smartfin-walkthrough" class="kt-walkthrough" aria-labelledby="smartfin-walkthrough-title" data-walkthrough>
+      <h2 id="smartfin-walkthrough-title">SmartFin AI workflow</h2>
+      <p>Follow an illustrative reconciliation in about 24 seconds. All records below are fictional.</p>
+      <ol>
+        <li data-step><h3>Import records</h3><p>Start with a purchase register and a GSTR-2B export. The sample register includes invoices DEMO-101 and DEMO-102.</p><dl><div><dt>Purchase register</dt><dd>DEMO-101, DEMO-102</dd></div><div><dt>GSTR-2B export</dt><dd>DEMO-101</dd></div></dl></li>
+        <li data-step><h3>Normalize fields</h3><p>Clean invoice numbers and align the vendor ID, invoice date and tax columns so both sources can be compared.</p><dl><div><dt>Raw invoice number</dt><dd>demo-101</dd></div><div><dt>Normalized invoice number</dt><dd>DEMO-101</dd></div></dl></li>
+        <li data-step><h3>Match and flag</h3><p>DEMO-101 matches in both sources. DEMO-102 appears in the purchase register and is missing from the matching export.</p><dl><div><dt>DEMO-101</dt><dd>Matched</dd></div><div><dt>DEMO-102</dt><dd>Missing from export</dd></div></dl></li>
+        <li data-step><h3>Review the exception</h3><p>Open the exception list and verify DEMO-102 against the vendor’s records before deciding how to resolve it.</p><dl><div><dt>Review queue</dt><dd>DEMO-102</dd></div><div><dt>Next action</dt><dd>Verify against vendor records</dd></div></dl></li>
+      </ol>
+      <div class="kt-walkthrough-controls" data-controls hidden>
+        <button type="button" data-play>Play walkthrough</button>
+        <button type="button" data-previous>Previous step</button>
+        <button type="button" data-next>Next step</button>
+        <p class="kt-walkthrough-count" data-count role="status"></p>
+      </div>
+    </section>
 
     <!-- Metadata Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 sm:p-5 sm:p-6 bg-white border border-[#E6E4DE] rounded-sm mb-12 font-mono text-xs">
@@ -401,5 +432,6 @@
     </div>
     <div class="preloader-status" style="font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8E95A5; margin-top: 14px;">INITIALIZING SYSTEM</div>
   </div>
+  <script defer src="../js/project-walkthrough.js"></script>
 </body>
 </html>

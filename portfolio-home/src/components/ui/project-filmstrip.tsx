@@ -96,6 +96,7 @@ export function ProjectFilmstrip({ items }: { items: Project[] }) {
           <p className="project-type">{selected.type}</p>
           <h3>{selected.name}</h3>
           <p className="project-description">{selected.description}</p>
+          {selected.role && <p className="project-role">{selected.role}</p>}
           <p className="project-stack">{selected.stack}</p>
         </div>
         <a className="pill solid filmstrip-link" href={selected.href} onFocus={() => setAutoplay(false)}>
@@ -121,9 +122,9 @@ export function ProjectFilmstrip({ items }: { items: Project[] }) {
           <ul className="filmstrip-picker">
             {items.map((project, position) => (
               <li key={project.href}>
-                <button type="button" aria-controls={detailsId} aria-pressed={position === index}
+                <button type="button" aria-controls={detailsId} aria-label={project.name} aria-pressed={position === index}
                   onClick={() => chooseProject(position)}>
-                  {project.name}
+                  {project.shortName ?? project.name}
                 </button>
               </li>
             ))}
