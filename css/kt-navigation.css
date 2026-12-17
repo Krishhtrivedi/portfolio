@@ -73,3 +73,19 @@
 @media print{.kt-side-menu{display:none!important}}
 @media(prefers-reduced-motion:reduce){.kt-side-menu,.kt-menu-more *{transition:none!important}}
 #root>.kt-side-menu{z-index:20!important}
+
+/* V6.1 — one menu across every page; the top bar is only brand and utilities. */
+.kt-nav-shell.site-nav,.kt-v58 #navbar.kt-nav-shell>.kt-nav-row{grid-template-columns:minmax(0,1fr) auto!important;gap:12px!important;min-height:47px}
+.kt-nav-shell.site-nav,.kt-v58 #navbar.kt-nav-shell,.kt-v58 #navbar.kt-nav-shell.scrolled{max-width:1380px!important;padding:12px clamp(24px,6vw,90px)!important}
+.kt-nav-shell.site-nav>.kt-nav-links,.kt-v58 #navbar.kt-nav-shell .kt-nav-links,.kt-v58 #navbar .kt-desktop-nav{display:none!important}
+.kt-nav-shell .kt-nav-actions,.kt-v58 #navbar.kt-nav-shell .kt-nav-actions{grid-column:2!important;grid-row:1!important}
+.kt-nav-shell .kt-nav-contact,.kt-v58 #navbar.kt-nav-shell .kt-nav-contact{display:inline-flex!important;align-items:center;justify-content:center;gap:7px}
+.kt-side-menu{width:42px!important;min-width:42px!important;height:99px!important;min-height:99px!important;top:44%!important;border-radius:14px 0 0 14px!important;box-shadow:0 6px 25px #0002!important}
+.kt-side-menu span{letter-spacing:.07em;font-size:11px}
+.kt-v58 #fullscreenMenu.kt-drawer,.home-drawer{width:min(100%,370px)!important;padding:24px!important}
+.kt-drawer .menu-item-editorial,.home-drawer nav a{min-height:48px!important;padding:8px 10px!important;border-radius:8px!important;border-bottom:0!important;font-size:19px!important}
+.kt-drawer .menu-item-editorial[aria-current],.home-drawer nav a[aria-current]{background:color-mix(in srgb,var(--kt-accent,var(--accent,#895c3f)) 12%,transparent)!important}
+.kt-drawer .menu-item-editorial:hover,.home-drawer nav a:hover{background:color-mix(in srgb,var(--kt-accent,var(--accent,#895c3f)) 8%,transparent)!important}
+.kt-drawer .kt-menu-more>div,.home-drawer .kt-menu-more>div{grid-template-columns:1fr;gap:0}
+.kt-drawer .kt-menu-more a,.home-drawer .kt-menu-more a{min-height:44px!important;font-size:15px!important}
+@media(max-width:600px){.kt-nav-shell.site-nav,.kt-v58 #navbar.kt-nav-shell,.kt-v58 #navbar.kt-nav-shell.scrolled{padding:8px 22px!important}.kt-nav-wordmark{font-size:11px}.kt-nav-shell .kt-nav-contact,.kt-v58 #navbar.kt-nav-shell .kt-nav-contact{display:none!important}.kt-side-menu{width:32px!important;min-width:32px!important;height:88px!important;min-height:88px!important;top:42%!important}.kt-v58 #fullscreenMenu.kt-drawer,.home-drawer{width:min(94%,355px)!important;padding:18px!important}}

@@ -1,6 +1,6 @@
 (()=>{'use strict';
  // Load matching shared design assets on legacy HTML pages without stale cached styles.
- document.querySelectorAll('link[rel=stylesheet]').forEach(link=>{const url=new URL(link.href);if(url.origin===location.origin&&/\/css\/kt-(elias-pages|navigation)\.css$/.test(url.pathname)&&url.searchParams.get('v')!=='6.0'){url.searchParams.set('v','6.0');link.href=url.href}});
+ document.querySelectorAll('link[rel=stylesheet]').forEach(link=>{const url=new URL(link.href);if(url.origin===location.origin&&/\/css\/kt-(elias-pages|navigation)\.css$/.test(url.pathname)&&url.searchParams.get('v')!=='6.1'){url.searchParams.set('v','6.1');link.href=url.href}});
  document.addEventListener('DOMContentLoaded',()=>{
  const drawer=document.getElementById('fullscreenMenu'),close=document.getElementById('closeMenuBtn'),trigger=document.getElementById('menuToggleBtn');
  if(trigger&&!trigger.classList.contains('kt-side-menu')){
