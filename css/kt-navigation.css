@@ -101,3 +101,67 @@
   outline-offset: -4px;
 }
 .kt-drawer, .home-drawer { overscroll-behavior: contain; }
+
+/* Shared decorative light. Keep it behind the page, including dialogs and controls. */
+@media screen {
+  body.kt-v58,
+  body:has(.site-nav.kt-nav-shell) {
+    isolation: isolate;
+  }
+
+  body.kt-v58::before,
+  body:has(.site-nav.kt-nav-shell)::before {
+    --edge-light: #a7734524;
+    --corner-light: #658bb820;
+    content: "";
+    position: fixed;
+    inset: -18%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 13% 23%, var(--edge-light), transparent 37%),
+      radial-gradient(ellipse at 88% 74%, var(--corner-light), transparent 37%);
+  }
+
+  html.dark body.kt-v58::before,
+  html.dark body:has(.site-nav.kt-nav-shell)::before {
+    --edge-light: #d8894c2b;
+    --corner-light: #6f89c42b;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  body.kt-v58::before,
+  body:has(.site-nav.kt-nav-shell)::before {
+    animation: kt-page-light 4.4s ease-out both;
+  }
+
+  @supports (animation-timeline: scroll(root)) {
+    body.kt-v58::before,
+    body:has(.site-nav.kt-nav-shell)::before {
+      animation: kt-page-light linear both;
+      animation-timeline: scroll(root block);
+    }
+
+  }
+
+  @keyframes kt-page-light {
+    from { transform: translate3d(-5%, -2%, 0); }
+    to { transform: translate3d(6%, 7%, 0); }
+  }
+
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #top .hero .hero-haze {
+      animation: kt-hero-light ease-out both;
+      animation-timeline: view(block);
+      animation-range: cover 0% exit 100%;
+    }
+    @keyframes kt-hero-light {
+      from { transform: translate3d(-6%, 0, 0) rotate(-12deg); }
+      to { transform: translate3d(8%, -6%, 0) rotate(5deg); }
+    }
+  }
+}
