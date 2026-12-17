@@ -89,3 +89,15 @@
 .kt-drawer .kt-menu-more>div,.home-drawer .kt-menu-more>div{grid-template-columns:1fr;gap:0}
 .kt-drawer .kt-menu-more a,.home-drawer .kt-menu-more a{min-height:44px!important;font-size:15px!important}
 @media(max-width:600px){.kt-nav-shell.site-nav,.kt-v58 #navbar.kt-nav-shell,.kt-v58 #navbar.kt-nav-shell.scrolled{padding:8px 22px!important}.kt-nav-wordmark{font-size:11px}.kt-nav-shell .kt-nav-contact,.kt-v58 #navbar.kt-nav-shell .kt-nav-contact{display:none!important}.kt-side-menu{width:32px!important;min-width:32px!important;height:88px!important;min-height:88px!important;top:42%!important}.kt-v58 #fullscreenMenu.kt-drawer,.home-drawer{width:min(94%,355px)!important;padding:18px!important}}
+
+/* Shared drawer controls */
+.kt-side-menu {
+  width: 44px !important;
+  min-width: 44px !important;
+  color: var(--kt-ink, var(--ink, #201e1a));
+}
+.kt-side-menu:focus-visible {
+  outline: 2px solid var(--kt-accent, var(--accent, #895c3f));
+  outline-offset: -4px;
+}
+.kt-drawer, .home-drawer { overscroll-behavior: contain; }
