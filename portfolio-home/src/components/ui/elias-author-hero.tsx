@@ -52,8 +52,13 @@ export function Elias({name={first:'Krish',last:'Trivedi'},portrait='assets/kris
   <dialog ref={drawer} id="home-site-menu" className="home-drawer" aria-label="Site menu" onClose={() => { setMenu(false); trigger.current?.focus() }} onClick={event => { if (event.target === event.currentTarget) closeMenu() }}>
    <div className="home-drawer-inner"><div className="drawer-top"><strong>Explore</strong><button className="icon-btn" onClick={closeMenu} aria-label="Close navigation"><X/></button></div><nav aria-label="All pages">{links.map(([label,href])=><a key={label} href={href} onClick={closeMenu} aria-current={label==='Home'?'page':undefined}>{label}<ArrowUpRight size={17}/></a>)}<details className="kt-menu-more"><summary>More pages</summary><div>{more.map(([label,href])=><a key={label} href={href} onClick={closeMenu}>{label}<ArrowUpRight size={15}/></a>)}</div></details></nav></div>
   </dialog>
+  <div className="story-progress" aria-hidden="true" />
   <main id="top" tabIndex={-1}>
    <section className="hero" aria-label="Introduction">
+    <div className="hero-scene" aria-hidden="true">
+     <div className="hero-halo" />
+     <div className="hero-haze" />
+    </div>
     <div className="hero-copy">
      <p className="availability"><span/>Available for opportunities</p>
      <h1 aria-label={name.first+' '+name.last}><span>{name.first}</span><span>{name.last}<b>.</b></span></h1>
@@ -77,6 +82,13 @@ export function Elias({name={first:'Krish',last:'Trivedi'},portrait='assets/kris
      <ProjectFilmstrip items={items} />
     </section>
    )}
+   <section className="story-contact" aria-labelledby="story-contact-title">
+    <div>
+     <h2 id="story-contact-title">Have a project in mind?</h2>
+     <p>Let’s talk about what you’re building.</p>
+    </div>
+    <a className="pill solid" href="contact.html">Get in touch <ArrowUpRight size={17} aria-hidden="true" /></a>
+   </section>
   </main>
   <footer><span>© 2026 Krish Trivedi</span><div className="socials"><a href="https://github.com/Krishhtrivedi" aria-label="GitHub"><Code size={19}/></a><a href="https://www.linkedin.com/in/krishhtrivedi" aria-label="LinkedIn"><BriefcaseBusiness size={18}/></a><a href="contact.html" aria-label="Contact"><Mail size={19}/></a></div></footer>
  </>
