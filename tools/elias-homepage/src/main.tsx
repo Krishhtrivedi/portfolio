@@ -1,0 +1,1 @@
+import React from 'react';import {createRoot} from 'react-dom/client';import {Elias} from './components/ui/elias-author-hero';import './index.css';createRoot(document.getElementById('root')!).render(<Elias/>);
