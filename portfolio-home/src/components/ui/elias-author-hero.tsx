@@ -1,5 +1,6 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
+import { ProjectFilmstrip } from './project-filmstrip'
 import {ArrowUpRight,Menu,X,Moon,Sun,Code,BriefcaseBusiness,Mail} from 'lucide-react'
 
 export type Project={name:string;type:string;description:string;image:string;href:string;stack:string}
@@ -16,7 +17,6 @@ const initialDark = () => document.documentElement.classList.contains('dark')
 export function Elias({name={first:'Krish',last:'Trivedi'},portrait='assets/krish-avatar.webp',items=projects}:EliasProps){
  const [dark, setDark] = useState(initialDark)
  const [menu, setMenu] = useState(false)
- const [photo, setPhoto] = useState(true)
  const drawer = useRef<HTMLDialogElement>(null)
  const trigger = useRef<HTMLButtonElement>(null)
 
@@ -60,11 +60,13 @@ export function Elias({name={first:'Krish',last:'Trivedi'},portrait='assets/kris
      <div className="hero-intro"><h2>Building intelligent systems<br className="desktop-break"/> for real-world impact.</h2><p>AI developer &amp; full-stack engineer creating useful automation and digital experiences.</p></div>
      <div className="hero-buttons"><a className="pill solid" href="#selected-work">Explore my work <ArrowUpRight size={17}/></a><a className="pill soft" href="Krish-Trivedi-Resume.pdf" download>Download CV</a></div>
     </div>
-    <div className="portrait-card">
-     <div className="portrait-arch" aria-hidden="true"/>
-     <div className="portrait-word" aria-hidden="true">KT</div>
-     <div className="portrait-image">{photo?<img src={portrait} alt="Illustrated portrait of Krish Trivedi" fetchPriority="high" width="600" height="600" onError={()=>setPhoto(false)}/>:<img className="portrait-logo" src="assets/logo-kt-light.svg" alt="KT"/>}</div>
-    </div>
+    <figure className="hero-portrait">
+     <div className="hero-portrait-crop">
+      <img src={portrait} alt={`Portrait of ${name.first} ${name.last}`} width="675" height="900"
+       fetchPriority="high" decoding="async" />
+     </div>
+     <img className="hero-portrait-signature" src="assets/logo-kt-light.svg" alt="" width="38" height="20" />
+    </figure>
    </section>
    {items.length > 0 && (
     <section className="selected" id="selected-work" aria-labelledby="selected-title" tabIndex={-1}>
@@ -72,26 +74,7 @@ export function Elias({name={first:'Krish',last:'Trivedi'},portrait='assets/kris
       <h2 id="selected-title">Selected work</h2>
       <a href="projects.html">All projects <ArrowUpRight size={16} aria-hidden="true" /></a>
      </div>
-     <ul className="project-grid">
-      {items.map(project => (
-       <li key={project.href}>
-        <a className="project-tile" href={project.href}>
-         <div className="project-art">
-          <img src={project.image} alt="" width="288" height="162" loading="lazy" decoding="async" />
-         </div>
-         <div className="project-info">
-          <p className="project-type">{project.type}</p>
-          <h3>{project.name}</h3>
-          <p className="project-description">{project.description}</p>
-          <div className="project-meta">
-           <span>{project.stack}</span>
-           <ArrowUpRight size={19} aria-hidden="true" />
-          </div>
-         </div>
-        </a>
-       </li>
-      ))}
-     </ul>
+     <ProjectFilmstrip items={items} />
     </section>
    )}
   </main>
