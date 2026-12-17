@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
+  <script src="js/kt-icons.js" defer></script><meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- Canonical Hostname Enforcer (Redirect www -> apex) -->
@@ -42,7 +42,7 @@
   <!-- Preconnect to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 
   <!-- Immediate Zero-FOUC Theme & Session Preloader Initializer -->
   <script>
@@ -51,7 +51,7 @@
         let theme = localStorage.getItem('kt_theme');
         if (!theme) {
           const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          theme = prefersLight ? 'light' : 'dark';
+          theme = 'light';
         }
         document.documentElement.setAttribute('data-theme', theme);
         if (theme === 'dark') {
@@ -82,7 +82,6 @@
   </script>
   <noscript><style>#pagePreloader { display: none !important; } .hero-line-reveal, .hero-fade-reveal, .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .stagger-container > * { opacity: 1 !important; transform: none !important; }</style></noscript>
   <link rel="stylesheet" href="css/tailwind.min.css?v=5.2.0">
-  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <!-- Custom Design System & Animation Stylesheet -->
   <link rel="stylesheet" href="css/styles.css?v=5.4.0">
   <style>
@@ -94,17 +93,17 @@
   </style>
 <link rel="stylesheet" href="src/shaders/threeui.css">
   <link rel="stylesheet" href="js/threeui-paper/portfolio-paper.css?v=5.5.0">
-</head>
-<body class="studio-v5 bg-[#10131D] text-[#F5F3EE] font-sans antialiased relative architectural-grid-dark">
+<link rel="stylesheet" href="css/kt-elias-pages.css?v=5.8"><script src="js/kt-elias-pages.js?v=5.8" defer></script><link rel="stylesheet" href="css/kt-navigation.css?v=5.9"></head>
+<body class="studio-v5 bg-[#10131D] text-[#F5F3EE] font-sans antialiased relative architectural-grid-dark kt-v58">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Fullscreen Editorial Menu Overlay -->
-  <div id="fullscreenMenu" class="fullscreen-menu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
+  <div id="fullscreenMenu" class="fullscreen-menu kt-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
     <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
       <div class="flex items-center justify-between pb-6 border-b border-white/[0.08]">
         <div class="flex items-center gap-3">
           <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-          <span class="font-display font-bold text-white tracking-wider text-sm">KRISH TRIVEDI // INDEX</span>
+          <span class="font-display font-bold text-white tracking-wider text-sm">Explore portfolio</span>
         </div>
         <div class="flex items-center gap-2">
           <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
@@ -117,46 +116,7 @@
         </div>
       </div>
 
-      <nav class="py-4 sm:py-8 space-y-0.5 sm:space-y-1 flex-1 overflow-y-auto">
-        <a href="index.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">01 HOME</span>
-          <span class="item-sub">MAIN HUB</span>
-        </a>
-        <a href="about.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">02 ABOUT</span>
-          <span class="item-sub">BIOGRAPHY &amp; PHILOSOPHY</span>
-        </a>
-        <a href="projects.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">03 PROJECTS</span>
-          <span class="item-sub">SELECTED CASE STUDIES</span>
-        </a>
-        <a href="ai-lab.html" class="menu-item-editorial group text-[#6D28D9] dark:text-[#C084FC]">
-          <span class="item-title text-lg sm:text-3xl font-bold">04 AI LAB</span>
-          <span class="item-sub">INTERACTIVE DEMOS &amp; CLI</span>
-        </a>
-        <a href="experience.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">05 EXPERIENCE</span>
-          <span class="item-sub">CAREER &amp; SYSTEMS TIMELINE</span>
-        </a>
-        <a href="skills.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">06 SKILLS</span>
-          <span class="item-sub">TECHNICAL CAPABILITIES</span>
-        </a>
-        <a href="services.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">07 SERVICES</span>
-          <span class="item-sub">SOLUTIONS &amp; EXPERTISE</span>
-        </a>
-        <a href="resume.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">08 RESUME</span>
-          <span class="item-sub">CURRICULUM VITAE</span>
-        </a>
-        <a href="contact.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">09 CONTACT</span>
-          <span class="item-sub">LET'S CONNECT</span>
-        </a>
-      <a class="v54-text-link" href="recruiter.html" style="color:inherit">Recruiter overview ↗</a></nav>
-
-      <div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
+      <nav class="kt-index-links" aria-label="All pages"><a href="index.html" class="menu-item-editorial"><span class="item-title">Home</span><span class="kt-index-arrow">↗</span></a><a href="projects.html" class="menu-item-editorial"><span class="item-title">Work</span><span class="kt-index-arrow">↗</span></a><a href="about.html" class="menu-item-editorial"><span class="item-title">About</span><span class="kt-index-arrow">↗</span></a><a href="experience.html" class="menu-item-editorial"><span class="item-title">Experience</span><span class="kt-index-arrow">↗</span></a><a href="ai-lab.html" class="menu-item-editorial" aria-current="page"><span class="item-title">AI Lab</span><span class="kt-index-arrow">↗</span></a><a href="skills.html" class="menu-item-editorial"><span class="item-title">Skills</span><span class="kt-index-arrow">↗</span></a><a href="education.html" class="menu-item-editorial"><span class="item-title">Education</span><span class="kt-index-arrow">↗</span></a><a href="services.html" class="menu-item-editorial"><span class="item-title">Services</span><span class="kt-index-arrow">↗</span></a><a href="resume.html" class="menu-item-editorial"><span class="item-title">Resume</span><span class="kt-index-arrow">↗</span></a><a href="recruiter.html" class="menu-item-editorial"><span class="item-title">Recruiter</span><span class="kt-index-arrow">↗</span></a><a href="brand-showcase.html" class="menu-item-editorial"><span class="item-title">Brand identity</span><span class="kt-index-arrow">↗</span></a><a href="contact.html" class="menu-item-editorial"><span class="item-title">Contact</span><span class="kt-index-arrow">↗</span></a></nav><div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
         <span>AHMEDABAD, GUJARAT, INDIA · +91 8849213790</span>
         <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
           <a href="mailto:krish.trivedi28@gmail.com" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">EMAIL</a>
@@ -170,29 +130,13 @@
   </div>
 
   <!-- Navigation Bar (Dark Styled for AI Lab) -->
-  <header class="luxury-navbar" id="navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3.5 group">
+  <header class="luxury-navbar kt-nav-shell" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between kt-nav-row">
+      <a href="index.html" class="flex items-center gap-3.5 group kt-nav-brand">
         <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-        <div class="flex flex-col">
-          <span class="navbar-brand-title">KRISH TRIVEDI</span>
-          <span class="navbar-brand-sub hidden sm:block">04 // Experimental AI Lab</span>
-        </div>
-      </a>
+        <span class="kt-nav-wordmark">KRISH TRIVEDI</span></a>
 
-      <nav aria-label="Primary navigation" class="hidden lg:flex items-center desktop-nav-rail">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="projects.html" class="nav-link">Projects</a>
-        <a href="ai-lab.html" class="nav-link active" aria-current="page">AI Lab</a>
-        <a href="experience.html" class="nav-link">Experience</a>
-        
-        
-        <a href="resume.html" class="nav-link">Resume</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
+      <nav class="kt-desktop-nav kt-nav-links" aria-label="Primary navigation"><a href="index.html" class="nav-link">Home</a><a href="projects.html" class="nav-link">Work</a><a href="about.html" class="nav-link">About</a><a href="experience.html" class="nav-link">Experience</a><a href="ai-lab.html" class="nav-link active" aria-current="page">AI Lab</a></nav><div class="flex items-center gap-3 kt-nav-actions">
         <!-- Theme Toggle Switcher -->
         <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
           <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
@@ -202,8 +146,7 @@
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span>Local demo</span>
         </span>
-        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open Navigation Index" class="menu-toggle-btn">
-          <i data-lucide="menu" class="w-5 h-5"></i>
+        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open site index" class="menu-toggle-btn kt-index-button kt-nav-index">Index <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
@@ -213,17 +156,11 @@
   <main id="main-content" tabindex="-1" class="pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     
     <!-- Lab Header -->
-    <div class="mb-16">
+    <div class="mb-16 kt-page-intro">
       <div class="section-tag text-[#8E95A5]">
-        <span class="tag-num text-[#526BFF]">04</span>
-        <span class="tag-line bg-white/20"></span>
         <span class="text-white">Experimental Technology Studio</span>
       </div>
-      <h1 class="headline-hero text-white mt-3">
-        The Autonomous AI Lab.<br>
-        <span class="font-serif italic font-normal text-[#526BFF]">Interactive Demos</span> & Workflow Examples.
-      </h1>
-      <p class="text-lg text-[#8E95A5] mt-4 max-w-3xl leading-relaxed">
+      <h1 class="kt-page-title" aria-label="Ai Lab"><span class="kt-title-mask"><span>AI</span></span><span class="kt-title-mask"><span>LAB.</span></span></h1><p class="kt-subheadline">The Autonomous AI Lab. Interactive Demos &amp; Workflow Examples.</p><p class="text-lg text-[#8E95A5] mt-4 max-w-3xl leading-relaxed">
         Explore client-side interactive demonstrations of AI architecture. The demos use predefined templates and a heuristic calculator, not a connected LLM or trained credit model.
       </p>
     </div>
@@ -234,7 +171,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-white/[0.08] mb-6 gap-4">
           <div>
             <div class="text-xs font-mono text-[#526BFF] uppercase tracking-wider">LABORATORY EXPERIMENT 01</div>
-            <h2 class="font-display font-bold text-2xl text-white mt-1">Prompt Playground & Architecture Synthesizer</h2>
+            <h2 class="font-display font-bold text-2xl text-white mt-1">Prompt Playground &amp; Architecture Synthesizer</h2>
           </div>
           <div class="flex items-center gap-4 text-xs font-mono text-[#8E95A5]">
             <div>Input: <span id="aiLabTokenCount" class="text-white font-bold">—</span></div>
@@ -252,7 +189,7 @@
             🤖 Multi-Agent RAG Topology
           </button>
           <button class="prompt-preset-chip min-h-[44px] flex items-center px-3.5 py-2 rounded-sm bg-white/[0.06] hover:bg-[#526BFF]/20 border border-white/[0.1] text-xs font-mono text-[#F5F3EE] transition-colors" data-preset="security-audit">
-            🛡️ LLM Token & Security Audit
+            🛡️ LLM Token &amp; Security Audit
           </button>
           <button class="prompt-preset-chip min-h-[44px] flex items-center px-3.5 py-2 rounded-sm bg-white/[0.06] hover:bg-[#526BFF]/20 border border-white/[0.1] text-xs font-mono text-[#F5F3EE] transition-colors" data-preset="data-pipeline">
             ⚡ Playwright Ingestion Cluster
@@ -285,12 +222,12 @@
    - Embedding: text-embedding-3-small (1536-dim).
    - Hybrid Search: Dense cosine similarity + BM25 sparse keyword weighting.
 
-3. REASONING & EXTRACTION AGENT (Gemini 1.5 Pro / GPT-4o):
+3. REASONING &amp; EXTRACTION AGENT (Gemini 1.5 Pro / GPT-4o):
    - Structured JSON output schema enforced by Pydantic.
    - Cross-checks line items against Supabase ERP database records.
 
-4. AUDIT & HUMAN-IN-THE-LOOP AGENT:
-   - Discrepancy threshold > $50 triggers Slack notification to finance lead.
+4. AUDIT &amp; HUMAN-IN-THE-LOOP AGENT:
+   - Discrepancy threshold &gt; $50 triggers Slack notification to finance lead.
    - Idempotency key: SHA256(invoice_hash) to prevent duplicate ledger writes.</pre>
         </div>
       </div>
@@ -399,7 +336,7 @@
     <section class="luxury-card-dark p-5 sm:p-8 lg:p-10 mb-16">
       <div class="pb-6 border-b border-white/[0.08] mb-8">
         <div class="text-xs font-mono text-[#526BFF] uppercase tracking-wider">LABORATORY EXPERIMENT 03</div>
-        <h2 class="font-display font-bold text-2xl text-white mt-1">Intelligent Workflow & Agent Pipeline Architecture</h2>
+        <h2 class="font-display font-bold text-2xl text-white mt-1">Intelligent Workflow &amp; Agent Pipeline Architecture</h2>
         <p class="text-xs sm:text-sm text-[#8E95A5] mt-1">
           Click any stage of the neural pipeline below to inspect its data contract, transformations, and runtime technologies:
         </p>
@@ -433,14 +370,14 @@
 
         <div class="pipeline-step" data-step="5">
           <div class="font-mono text-[10px] text-[#526BFF] uppercase mb-1">STAGE 05</div>
-          <div class="font-display font-bold text-white text-sm">Guardrails & Delivery</div>
+          <div class="font-display font-bold text-white text-sm">Guardrails &amp; Delivery</div>
           <div class="text-[11px] font-mono text-[#8E95A5] mt-1">Schema Validation</div>
         </div>
       </div>
 
       <!-- Pipeline Inspector Box -->
       <div id="pipelineInspector" class="p-6 bg-[#0B0E17] border border-white/[0.08] rounded-sm">
-        <div class="text-xs font-mono text-[#526BFF] uppercase tracking-wider mb-1">01 // MULTIMODAL INGESTION & PARSING</div>
+        <div class="text-xs font-mono text-[#526BFF] uppercase tracking-wider mb-1">01 // MULTIMODAL INGESTION &amp; PARSING</div>
         <p class="text-sm text-[#F5F3EE] leading-relaxed mb-3">
           Raw user prompts, PDFs, voice audio, or tabular data are received. Text is cleaned, sanitized against prompt injection, and normalized into UTF-8 token sequences.
         </p>
@@ -495,5 +432,3 @@
 <script defer src="js/threeui-paper/loader.js?v=5.5.1"></script>
 </body>
 </html>
-
-

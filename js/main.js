@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let savedTheme = null; try { savedTheme = localStorage.getItem('kt_theme'); } catch (_) {}
     if (!savedTheme) {
       const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-      savedTheme = prefersLight ? 'light' : 'dark';
+      savedTheme = 'light';
     }
 
     function updateDynamicLogos(isDark) {
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function applyTheme(theme) {
-      document.documentElement.classList.add('theme-transition');
+      if (document.documentElement.getAttribute('data-theme') !== theme) document.documentElement.classList.add('theme-transition');
       const isDark = theme === 'dark';
       document.documentElement.setAttribute('data-theme', theme);
       if (isDark) {
@@ -1530,3 +1530,4 @@ Input Features: 24 financial covariates, automated SMOTE balancing`
   }
 
 });
+

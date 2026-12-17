@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
+  <script src="js/kt-icons.js" defer></script><link rel="stylesheet" href="css/tailwind.min.css?v=5.2.0"><meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- Canonical Hostname Enforcer (Redirect www -> apex) -->
@@ -42,7 +42,7 @@
   <!-- Preconnect to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 
   <!-- Immediate Zero-FOUC Theme & Session Preloader Initializer -->
   <script>
@@ -51,7 +51,7 @@
         let theme = localStorage.getItem('kt_theme');
         if (!theme) {
           const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          theme = prefersLight ? 'light' : 'dark';
+          theme = 'light';
         }
         document.documentElement.setAttribute('data-theme', theme);
         if (theme === 'dark') {
@@ -81,66 +81,65 @@
     })();
   </script>
   <noscript><style>#pagePreloader { display: none !important; } .hero-line-reveal, .hero-fade-reveal, .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .stagger-container > * { opacity: 1 !important; transform: none !important; }</style></noscript>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'bg-primary': 'var(--bg-primary)',
-            'bg-secondary': 'var(--bg-secondary)',
-            'text-primary': 'var(--text-primary)',
-            'text-secondary': 'var(--text-secondary)',
-            'accent-primary': 'var(--accent-primary)',
-            'accent-secondary': 'var(--accent-secondary)',
-            'accent-spark': 'var(--accent-spark)',
-            paper: 'var(--bg-primary)',
-            graphite: 'var(--text-primary)',
-            secondary: 'var(--text-secondary)',
-            cobalt: 'var(--accent-secondary)',
-            obsidian: 'var(--bg-primary)',
-          },
-          fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
-  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="css/styles.css?v=5.0.0">
-</head>
-<body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased min-h-screen flex flex-col justify-between">
+<link rel="stylesheet" href="css/kt-elias-pages.css?v=5.8"><script src="js/kt-elias-pages.js?v=5.8" defer></script><link rel="stylesheet" href="css/kt-navigation.css?v=5.9"></head>
+<body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased min-h-screen flex flex-col justify-between kt-v58 kt-special kt-not-found">
 
-  <header class="p-4 sm:p-8">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-3">
-        <img src="img/logo-kt-dark.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto">
-        <span class="font-display font-bold text-sm tracking-widest text-[#171717]">KRISH TRIVEDI</span>
-      </a>
-      <div class="flex items-center gap-2.5">
-        <button class="theme-toggle-btn" aria-label="Toggle color theme" title="Toggle Theme">
+  <div id="fullscreenMenu" class="fullscreen-menu kt-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
+    <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
+      <div class="flex items-center justify-between pb-6 border-b border-white/[0.08]">
+        <div class="flex items-center gap-3">
+          <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
+          <span class="font-display font-bold text-white tracking-wider text-sm">Explore portfolio</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
+            <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
+            <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
+          </button>
+          <button id="closeMenuBtn" aria-label="Close Navigation" class="w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#8E95A5] hover:text-white rounded-full bg-white/[0.06] transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <nav class="kt-index-links" aria-label="All pages"><a href="index.html" class="menu-item-editorial"><span class="item-title">Home</span><span class="kt-index-arrow">↗</span></a><a href="projects.html" class="menu-item-editorial"><span class="item-title">Work</span><span class="kt-index-arrow">↗</span></a><a href="about.html" class="menu-item-editorial"><span class="item-title">About</span><span class="kt-index-arrow">↗</span></a><a href="experience.html" class="menu-item-editorial"><span class="item-title">Experience</span><span class="kt-index-arrow">↗</span></a><a href="ai-lab.html" class="menu-item-editorial"><span class="item-title">AI Lab</span><span class="kt-index-arrow">↗</span></a><a href="skills.html" class="menu-item-editorial"><span class="item-title">Skills</span><span class="kt-index-arrow">↗</span></a><a href="education.html" class="menu-item-editorial"><span class="item-title">Education</span><span class="kt-index-arrow">↗</span></a><a href="services.html" class="menu-item-editorial"><span class="item-title">Services</span><span class="kt-index-arrow">↗</span></a><a href="resume.html" class="menu-item-editorial"><span class="item-title">Resume</span><span class="kt-index-arrow">↗</span></a><a href="recruiter.html" class="menu-item-editorial"><span class="item-title">Recruiter</span><span class="kt-index-arrow">↗</span></a><a href="brand-showcase.html" class="menu-item-editorial"><span class="item-title">Brand identity</span><span class="kt-index-arrow">↗</span></a><a href="contact.html" class="menu-item-editorial"><span class="item-title">Contact</span><span class="kt-index-arrow">↗</span></a></nav><div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
+        <span>AHMEDABAD, GUJARAT, INDIA · +91 8849213790</span>
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+          <a href="mailto:krish.trivedi28@gmail.com" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">EMAIL</a>
+          <a href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">GITHUB</a>
+          <!-- TODO: Verify/adjust LinkedIn profile slug if needed -->
+          <a href="https://www.linkedin.com/in/krishhtrivedi" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">LINKEDIN</a>
+          <a href="https://wa.me/918849213790" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline inline-flex items-center min-h-[44px] px-1">WHATSAPP</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="luxury-navbar kt-nav-shell" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between kt-nav-row">
+      <a href="index.html" class="flex items-center gap-3.5 group kt-nav-brand">
+        <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
+        <span class="kt-nav-wordmark">KRISH TRIVEDI</span></a>
+
+      <nav class="kt-desktop-nav kt-nav-links" aria-label="Primary navigation"><a href="index.html" class="nav-link">Home</a><a href="projects.html" class="nav-link">Work</a><a href="about.html" class="nav-link">About</a><a href="experience.html" class="nav-link">Experience</a><a href="ai-lab.html" class="nav-link">AI Lab</a></nav><div class="flex items-center gap-3 kt-nav-actions">
+        <!-- Theme Toggle Switcher -->
+        <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
           <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
           <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
         </button>
-        <a href="index.html" class="hidden sm:inline-flex btn-luxury btn-outline-editorial text-xs min-h-[44px] py-2 px-4">
-          <span>Back to Home</span>
-        </a>
+        <a class="btn-nav-cta kt-contact kt-nav-contact" href="contact.html">Contact ↗</a>
+        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open site index" class="menu-toggle-btn kt-index-button kt-nav-index">Index <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-xl mx-auto px-4 sm:px-6 text-center my-auto py-16">
+  <main class="max-w-xl mx-auto px-4 sm:px-6 text-center my-auto py-16 kt-page-intro">
     <div class="section-tag mb-4">
-      <span class="tag-num">404</span>
-      <span class="tag-line"></span>
       <span>Route Disconnected</span>
     </div>
-    <h1 class="headline-hero mb-4">Page Not Found</h1>
-    <p class="text-base text-[#777777] mb-8 leading-relaxed">
+    <h1 class="kt-page-title" aria-label="Page Not Found"><span class="kt-title-mask"><span>PAGE</span></span><span class="kt-title-mask"><span>NOT FOUND.</span></span></h1><p class="text-base text-[#777777] mb-8 leading-relaxed">
       The coordinates you requested do not correlate to any published case study, AI laboratory node, or page in this portfolio network.
     </p>
     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">

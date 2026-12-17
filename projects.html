@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
+  <script src="js/kt-icons.js" defer></script><meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- Canonical Hostname Enforcer (Redirect www -> apex) -->
@@ -11,7 +11,7 @@
     }
   </script>
 
-  <title>Projects — Krish Trivedi | AI Developer & Systems Architect</title>
+  <title>Projects — Krish Trivedi | AI Developer &amp; Systems Architect</title>
   <meta name="description" content="Explore production case studies by Krish Trivedi: KisanMitra AI (SIH Finalist), HPAD Travel Approvals, White Swan Holidays, and SmartFin AI automation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://krishtrivedi.in/projects.html">
@@ -19,7 +19,7 @@
   <!-- Open Graph / Social Cards -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://krishtrivedi.in/projects.html">
-  <meta property="og:title" content="Projects — Krish Trivedi | AI Developer & Systems Architect">
+  <meta property="og:title" content="Projects — Krish Trivedi | AI Developer &amp; Systems Architect">
   <meta property="og:description" content="Explore production case studies by Krish Trivedi: KisanMitra AI (SIH Finalist), HPAD Travel Approvals, White Swan Holidays, and SmartFin AI automation.">
   <meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png">
   <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://krishtrivedi.in/projects.html">
-  <meta name="twitter:title" content="Projects — Krish Trivedi | AI Developer & Systems Architect">
+  <meta name="twitter:title" content="Projects — Krish Trivedi | AI Developer &amp; Systems Architect">
   <meta name="twitter:description" content="Explore production case studies by Krish Trivedi: KisanMitra AI (SIH Finalist), HPAD Travel Approvals, White Swan Holidays, and SmartFin AI automation.">
   <meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png">
 
@@ -42,7 +42,7 @@
   <!-- Preconnect to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 
   <!-- Immediate Zero-FOUC Theme & Session Preloader Initializer -->
   <script>
@@ -51,7 +51,7 @@
         let theme = localStorage.getItem('kt_theme');
         if (!theme) {
           const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          theme = prefersLight ? 'light' : 'dark';
+          theme = 'light';
         }
         document.documentElement.setAttribute('data-theme', theme);
         if (theme === 'dark') {
@@ -82,20 +82,19 @@
   </script>
   <noscript><style>#pagePreloader { display: none !important; } .hero-line-reveal, .hero-fade-reveal, .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .stagger-container > * { opacity: 1 !important; transform: none !important; }</style></noscript>
   <link rel="stylesheet" href="css/tailwind.min.css?v=5.2.0">
-  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <!-- Custom Design System & Animation Stylesheet -->
   <link rel="stylesheet" href="css/styles.css?v=5.4.0">
-</head>
-<body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
+<link rel="stylesheet" href="css/kt-elias-pages.css?v=5.8"><script src="js/kt-elias-pages.js?v=5.8" defer></script><link rel="stylesheet" href="css/kt-navigation.css?v=5.9"></head>
+<body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative kt-v58">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Fullscreen Editorial Menu Overlay -->
-  <div id="fullscreenMenu" class="fullscreen-menu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
+  <div id="fullscreenMenu" class="fullscreen-menu kt-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
     <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
       <div class="flex items-center justify-between pb-6 border-b border-white/[0.08]">
         <div class="flex items-center gap-3">
           <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-          <span class="font-display font-bold text-white tracking-wider text-sm">KRISH TRIVEDI // INDEX</span>
+          <span class="font-display font-bold text-white tracking-wider text-sm">Explore portfolio</span>
         </div>
         <div class="flex items-center gap-2">
           <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
@@ -108,46 +107,7 @@
         </div>
       </div>
 
-      <nav class="py-4 sm:py-8 space-y-0.5 sm:space-y-1 flex-1 overflow-y-auto">
-        <a href="index.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">01 HOME</span>
-          <span class="item-sub">MAIN HUB</span>
-        </a>
-        <a href="about.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">02 ABOUT</span>
-          <span class="item-sub">BIOGRAPHY &amp; PHILOSOPHY</span>
-        </a>
-        <a href="projects.html" class="menu-item-editorial group text-[#6D28D9] dark:text-[#C084FC]">
-          <span class="item-title text-lg sm:text-3xl font-bold">03 PROJECTS</span>
-          <span class="item-sub">SELECTED CASE STUDIES</span>
-        </a>
-        <a href="ai-lab.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">04 AI LAB</span>
-          <span class="item-sub">INTERACTIVE DEMOS &amp; CLI</span>
-        </a>
-        <a href="experience.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">05 EXPERIENCE</span>
-          <span class="item-sub">CAREER &amp; SYSTEMS TIMELINE</span>
-        </a>
-        <a href="skills.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">06 SKILLS</span>
-          <span class="item-sub">TECHNICAL CAPABILITIES</span>
-        </a>
-        <a href="services.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">07 SERVICES</span>
-          <span class="item-sub">SOLUTIONS &amp; EXPERTISE</span>
-        </a>
-        <a href="resume.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">08 RESUME</span>
-          <span class="item-sub">CURRICULUM VITAE</span>
-        </a>
-        <a href="contact.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">09 CONTACT</span>
-          <span class="item-sub">LET'S CONNECT</span>
-        </a>
-      <a class="v54-text-link" href="recruiter.html" style="color:inherit">Recruiter overview ↗</a></nav>
-
-      <div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
+      <nav class="kt-index-links" aria-label="All pages"><a href="index.html" class="menu-item-editorial"><span class="item-title">Home</span><span class="kt-index-arrow">↗</span></a><a href="projects.html" class="menu-item-editorial" aria-current="page"><span class="item-title">Work</span><span class="kt-index-arrow">↗</span></a><a href="about.html" class="menu-item-editorial"><span class="item-title">About</span><span class="kt-index-arrow">↗</span></a><a href="experience.html" class="menu-item-editorial"><span class="item-title">Experience</span><span class="kt-index-arrow">↗</span></a><a href="ai-lab.html" class="menu-item-editorial"><span class="item-title">AI Lab</span><span class="kt-index-arrow">↗</span></a><a href="skills.html" class="menu-item-editorial"><span class="item-title">Skills</span><span class="kt-index-arrow">↗</span></a><a href="education.html" class="menu-item-editorial"><span class="item-title">Education</span><span class="kt-index-arrow">↗</span></a><a href="services.html" class="menu-item-editorial"><span class="item-title">Services</span><span class="kt-index-arrow">↗</span></a><a href="resume.html" class="menu-item-editorial"><span class="item-title">Resume</span><span class="kt-index-arrow">↗</span></a><a href="recruiter.html" class="menu-item-editorial"><span class="item-title">Recruiter</span><span class="kt-index-arrow">↗</span></a><a href="brand-showcase.html" class="menu-item-editorial"><span class="item-title">Brand identity</span><span class="kt-index-arrow">↗</span></a><a href="contact.html" class="menu-item-editorial"><span class="item-title">Contact</span><span class="kt-index-arrow">↗</span></a></nav><div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
         <span>AHMEDABAD, GUJARAT, INDIA · +91 8849213790</span>
         <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
           <a href="mailto:krish.trivedi28@gmail.com" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">EMAIL</a>
@@ -161,40 +121,20 @@
   </div>
 
   <!-- Navigation Bar -->
-  <header class="luxury-navbar" id="navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3.5 group">
+  <header class="luxury-navbar kt-nav-shell" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between kt-nav-row">
+      <a href="index.html" class="flex items-center gap-3.5 group kt-nav-brand">
         <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-        <div class="flex flex-col">
-          <span class="navbar-brand-title">KRISH TRIVEDI</span>
-          <span class="navbar-brand-sub hidden sm:block">03 // Selected Projects</span>
-        </div>
-      </a>
+        <span class="kt-nav-wordmark">KRISH TRIVEDI</span></a>
 
-      <nav aria-label="Primary navigation" class="hidden lg:flex items-center desktop-nav-rail">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="projects.html" class="nav-link active" aria-current="page">Projects</a>
-        <a href="ai-lab.html" class="nav-link">AI Lab</a>
-        <a href="experience.html" class="nav-link">Experience</a>
-        
-        
-        <a href="resume.html" class="nav-link">Resume</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
+      <nav class="kt-desktop-nav kt-nav-links" aria-label="Primary navigation"><a href="index.html" class="nav-link">Home</a><a href="projects.html" class="nav-link active" aria-current="page">Work</a><a href="about.html" class="nav-link">About</a><a href="experience.html" class="nav-link">Experience</a><a href="ai-lab.html" class="nav-link">AI Lab</a></nav><div class="flex items-center gap-3 kt-nav-actions">
         <!-- Theme Toggle Switcher -->
         <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
           <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
           <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
         </button>
-        <a href="Krish-Trivedi-Resume.pdf" target="_blank" rel="noopener noreferrer" class="hidden lg:inline-flex btn-nav-cta">
-          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-          <span>Resume</span>
-        </a>
-        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open Navigation Index" class="menu-toggle-btn">
-          <i data-lucide="menu" class="w-5 h-5"></i>
+        <a class="btn-nav-cta kt-contact kt-nav-contact" href="contact.html">Contact ↗</a>
+        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open site index" class="menu-toggle-btn kt-index-button kt-nav-index">Index <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
@@ -204,17 +144,11 @@
   <main id="main-content" tabindex="-1" class="pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     
     <!-- Editorial Header -->
-    <div class="mb-16">
+    <div class="mb-16 kt-page-intro">
       <div class="section-tag">
-        <span class="tag-num">03</span>
-        <span class="tag-line"></span>
         <span>Case Studies</span>
       </div>
-      <h1 class="headline-hero mt-3">
-        Selected Engineering Projects<br>
-        <span class="font-serif italic font-normal text-[#526BFF]">&</span> Production Architectures.
-      </h1>
-      <p class="text-lg text-[#777777] mt-4 max-w-3xl leading-relaxed">
+      <h1 class="kt-page-title" aria-label="Selected Work"><span class="kt-title-mask"><span>SELECTED</span></span><span class="kt-title-mask"><span>WORK.</span></span></h1><p class="kt-subheadline">Selected Engineering Projects &amp; Production Architectures.</p><p class="text-lg text-[#777777] mt-4 max-w-3xl leading-relaxed">
         Explore seven projects and engineering case studies, from multimodal AI vision agents to enterprise Next.js logistics and financial machine learning pipelines.
       </p>
     </div>
@@ -222,8 +156,8 @@
     <!-- Filter Buttons -->
     <div class="mobile-project-filters flex flex-wrap items-center gap-2 mb-10 sm:mb-16 pb-1" aria-label="Filter projects">
       <button class="filter-btn flex-shrink-0 whitespace-nowrap text-xs font-mono uppercase px-4 py-2.5 min-h-[44px] flex items-center justify-center border rounded-sm transition-all bg-[#171717] text-white border-[#171717]" data-filter="all">All Projects (7)</button>
-      <button class="filter-btn flex-shrink-0 whitespace-nowrap text-xs font-mono uppercase px-4 py-2.5 min-h-[44px] flex items-center justify-center border rounded-sm transition-all bg-white text-[#777777] border-[#E6E4DE] hover:border-[#171717]" data-filter="ai">AI & Machine Learning (4)</button>
-      <button class="filter-btn flex-shrink-0 whitespace-nowrap text-xs font-mono uppercase px-4 py-2.5 min-h-[44px] flex items-center justify-center border rounded-sm transition-all bg-white text-[#777777] border-[#E6E4DE] hover:border-[#171717]" data-filter="web">Web & Cloud Systems (3)</button>
+      <button class="filter-btn flex-shrink-0 whitespace-nowrap text-xs font-mono uppercase px-4 py-2.5 min-h-[44px] flex items-center justify-center border rounded-sm transition-all bg-white text-[#777777] border-[#E6E4DE] hover:border-[#171717]" data-filter="ai">AI &amp; Machine Learning (4)</button>
+      <button class="filter-btn flex-shrink-0 whitespace-nowrap text-xs font-mono uppercase px-4 py-2.5 min-h-[44px] flex items-center justify-center border rounded-sm transition-all bg-white text-[#777777] border-[#E6E4DE] hover:border-[#171717]" data-filter="web">Web &amp; Cloud Systems (3)</button>
       <button class="filter-btn flex-shrink-0 whitespace-nowrap text-xs font-mono uppercase px-4 py-2.5 min-h-[44px] flex items-center justify-center border rounded-sm transition-all bg-white text-[#777777] border-[#E6E4DE] hover:border-[#171717]" data-filter="enterprise">Enterprise Ingestion (2)</button>
     </div>
 
@@ -260,9 +194,9 @@
           <div class="lg:col-span-7 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="editorial-tag text-[#E65909] border-[#E65909]/30 font-bold">CASE STUDY 00 // FINANCIAL ERP AUTOMATION</span>
-              <span class="font-mono text-xs text-[#777777]">ENTERPRISE AI & SAAS</span>
+              <span class="font-mono text-xs text-[#777777]">ENTERPRISE AI &amp; SAAS</span>
             </div>
-            <h2 class="font-display font-bold text-3xl text-[#171717]">SmartFin AI – Finance & Office Automation</h2>
+            <h2 class="font-display font-bold text-3xl text-[#171717]">SmartFin AI – Finance &amp; Office Automation</h2>
             
             <div class="space-y-3 text-sm text-[#777777] leading-relaxed">
               <p>
@@ -326,7 +260,7 @@
           <div class="lg:col-span-7 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="editorial-tag text-[#526BFF] border-[#526BFF]/30 font-bold">CASE STUDY 01 // SMART INDIA HACKATHON</span>
-              <span class="font-mono text-xs text-[#777777]">AI & COMPUTER VISION</span>
+              <span class="font-mono text-xs text-[#777777]">AI &amp; COMPUTER VISION</span>
             </div>
             <h2 class="font-display font-bold text-3xl text-[#171717]">KisanMitra – AI Krishi Officer</h2>
             
@@ -366,7 +300,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
             <h3 class="font-mono text-xs uppercase tracking-wider text-[#141024] dark:text-[#F6F4FF] font-bold">SYSTEM ARCHITECTURE BLUEPRINT // SMARTFIN AI</h3>
           </div>
-          <div class="text-[11px] font-mono text-[#57506E] dark:text-[#A69EC4]">EVENT-DRIVEN ETL &middot; ASYNC WORKFLOW &middot; ILLUSTRATIVE DATA FLOW</div>
+          <div class="text-[11px] font-mono text-[#57506E] dark:text-[#A69EC4]">EVENT-DRIVEN ETL · ASYNC WORKFLOW · ILLUSTRATIVE DATA FLOW</div>
         </div>
 
         <!-- Vertical Flow Diagram for Mobile (< 768px, Zero Horizontal Scroll) -->
@@ -378,7 +312,7 @@
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             </div>
             <h4 class="font-display font-bold text-sm text-[var(--text-primary)]">WhatsApp Webhook</h4>
-            <p class="font-mono text-xs text-[var(--text-secondary)] mt-0.5">Async Ingestion &middot; HMAC Signature</p>
+            <p class="font-mono text-xs text-[var(--text-secondary)] mt-0.5">Async Ingestion · HMAC Signature</p>
           </div>
 
           <!-- Connector Down Pulse -->
@@ -394,8 +328,8 @@
               <span class="font-mono text-[10px] font-bold text-purple-400 uppercase tracking-wider">CORE ENGINE 02</span>
               <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
             </div>
-            <h4 class="font-display font-bold text-sm text-[var(--text-primary)]">FastAPI &middot; ETL Engine</h4>
-            <p class="font-mono text-xs text-[var(--text-secondary)] mt-0.5">2-Way GSTR Matching &middot; &plusmn;&#8377;1 Rounding &middot; TDS 26Q</p>
+            <h4 class="font-display font-bold text-sm text-[var(--text-primary)]">FastAPI · ETL Engine</h4>
+            <p class="font-mono text-xs text-[var(--text-secondary)] mt-0.5">2-Way GSTR Matching · ±₹1 Rounding · TDS 26Q</p>
           </div>
 
           <!-- Connector Down Pulse -->
@@ -412,60 +346,60 @@
               <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
             </div>
             <h4 class="font-display font-bold text-sm text-[var(--text-primary)]">GST Portal &amp; BRS</h4>
-            <p class="font-mono text-xs text-[var(--text-secondary)] mt-0.5">Statutory Audit Logs &middot; Automated Export</p>
+            <p class="font-mono text-xs text-[var(--text-secondary)] mt-0.5">Statutory Audit Logs · Automated Export</p>
           </div>
         </div>
 
         <!-- Desktop Horizontal SVG Vector Blueprint (>= 768px) -->
         <div class="hidden md:block overflow-x-auto py-2">
-          <svg class="w-full min-w-[620px] h-[160px]" viewBox="0 0 680 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-full min-w-[620px] h-[160px]" viewbox="0 0 680 160" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="flowGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#8B5CF6"/>
-                <stop offset="100%" stop-color="#06B6D4"/>
-              </linearGradient>
+              <lineargradient id="flowGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8B5CF6"></stop>
+                <stop offset="100%" stop-color="#06B6D4"></stop>
+              </lineargradient>
               <filter id="cyanGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="3" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
+                <fegaussianblur stddeviation="3" result="blur"></fegaussianblur>
+                <femerge>
+                  <femergenode in="blur"></femergenode>
+                  <femergenode in="SourceGraphic"></femergenode>
+                </femerge>
               </filter>
             </defs>
 
             <!-- Connecting Flow Lines -->
-            <path d="M 175 80 L 265 80" stroke="rgba(139, 92, 246, 0.3)" stroke-width="2"/>
-            <path d="M 175 80 L 265 80" stroke="#06B6D4" stroke-width="2.5" class="flow-pulse-line" filter="url(#cyanGlow)"/>
+            <path d="M 175 80 L 265 80" stroke="rgba(139, 92, 246, 0.3)" stroke-width="2"></path>
+            <path d="M 175 80 L 265 80" stroke="#06B6D4" stroke-width="2.5" class="flow-pulse-line" filter="url(#cyanGlow)"></path>
 
-            <path d="M 445 80 L 535 80" stroke="rgba(139, 92, 246, 0.3)" stroke-width="2"/>
-            <path d="M 445 80 L 535 80" stroke="#06B6D4" stroke-width="2.5" class="flow-pulse-line" filter="url(#cyanGlow)"/>
+            <path d="M 445 80 L 535 80" stroke="rgba(139, 92, 246, 0.3)" stroke-width="2"></path>
+            <path d="M 445 80 L 535 80" stroke="#06B6D4" stroke-width="2.5" class="flow-pulse-line" filter="url(#cyanGlow)"></path>
 
             <!-- Stage 1: WhatsApp Webhook / Ingestion API -->
             <g transform="translate(15, 30)">
-              <rect width="160" height="100" rx="8" fill="rgba(30, 21, 56, 0.6)" stroke="rgba(167, 139, 250, 0.3)" stroke-width="1.2"/>
-              <circle cx="28" cy="30" r="12" fill="rgba(16, 185, 129, 0.15)"/>
-              <path d="M 23 30 L 27 34 L 34 26" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect width="160" height="100" rx="8" fill="rgba(30, 21, 56, 0.6)" stroke="rgba(167, 139, 250, 0.3)" stroke-width="1.2"></rect>
+              <circle cx="28" cy="30" r="12" fill="rgba(16, 185, 129, 0.15)"></circle>
+              <path d="M 23 30 L 27 34 L 34 26" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
               <text x="48" y="34" fill="#A69EC4" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" letter-spacing="0.08em">STAGE 01</text>
               <text x="20" y="62" fill="#F6F4FF" font-family="'Manrope', sans-serif" font-size="13" font-weight="700">WhatsApp Webhook</text>
-              <text x="20" y="80" fill="#57506E" font-family="'JetBrains Mono', monospace" font-size="9.5">Async Ingestion &middot; HMAC</text>
+              <text x="20" y="80" fill="#57506E" font-family="'JetBrains Mono', monospace" font-size="9.5">Async Ingestion · HMAC</text>
             </g>
 
             <!-- Stage 2: Automation Engine (FastAPI) -->
             <g transform="translate(265, 20)">
-              <rect width="180" height="120" rx="8" fill="rgba(30, 21, 56, 0.75)" stroke="url(#flowGrad1)" stroke-width="1.8"/>
-              <circle cx="30" cy="32" r="14" fill="rgba(139, 92, 246, 0.25)"/>
-              <circle cx="30" cy="32" r="5" fill="#8B5CF6" class="flow-pulse-dot"/>
+              <rect width="180" height="120" rx="8" fill="rgba(30, 21, 56, 0.75)" stroke="url(#flowGrad1)" stroke-width="1.8"></rect>
+              <circle cx="30" cy="32" r="14" fill="rgba(139, 92, 246, 0.25)"></circle>
+              <circle cx="30" cy="32" r="5" fill="#8B5CF6" class="flow-pulse-dot"></circle>
               <text x="52" y="36" fill="#C084FC" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.08em">CORE ENGINE 02</text>
-              <text x="22" y="66" fill="#F6F4FF" font-family="'Manrope', sans-serif" font-size="14" font-weight="800">FastAPI &middot; ETL Engine</text>
+              <text x="22" y="66" fill="#F6F4FF" font-family="'Manrope', sans-serif" font-size="14" font-weight="800">FastAPI · ETL Engine</text>
               <text x="22" y="85" fill="#A69EC4" font-family="'JetBrains Mono', monospace" font-size="10">2-Way GSTR Matching</text>
-              <text x="22" y="102" fill="#06B6D4" font-family="'JetBrains Mono', monospace" font-size="9.5">&plusmn;&#8377;1 Rounding &middot; TDS 26Q</text>
+              <text x="22" y="102" fill="#06B6D4" font-family="'JetBrains Mono', monospace" font-size="9.5">±₹1 Rounding · TDS 26Q</text>
             </g>
 
             <!-- Stage 3: GST / Tax Portal & Accounting Ledgers -->
             <g transform="translate(535, 30)">
-              <rect width="135" height="100" rx="8" fill="rgba(30, 21, 56, 0.6)" stroke="rgba(6, 182, 212, 0.35)" stroke-width="1.2"/>
-              <circle cx="26" cy="30" r="12" fill="rgba(6, 182, 212, 0.15)"/>
-              <path d="M 21 34 L 26 25 L 31 34 Z" stroke="#06B6D4" stroke-width="1.5" fill="none"/>
+              <rect width="135" height="100" rx="8" fill="rgba(30, 21, 56, 0.6)" stroke="rgba(6, 182, 212, 0.35)" stroke-width="1.2"></rect>
+              <circle cx="26" cy="30" r="12" fill="rgba(6, 182, 212, 0.15)"></circle>
+              <path d="M 21 34 L 26 25 L 31 34 Z" stroke="#06B6D4" stroke-width="1.5" fill="none"></path>
               <text x="46" y="34" fill="#A69EC4" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" letter-spacing="0.08em">DEST 03</text>
               <text x="18" y="62" fill="#F6F4FF" font-family="'Manrope', sans-serif" font-size="13" font-weight="700">GST Portal &amp; BRS</text>
               <text x="18" y="80" fill="#57506E" font-family="'JetBrains Mono', monospace" font-size="9.5">Statutory Audit Logs</text>
@@ -565,7 +499,7 @@
           <div class="lg:col-span-7 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="editorial-tag text-[#171717] font-bold">CASE STUDY 03 // COMMERCIAL WEB ENGINE</span>
-              <span class="font-mono text-xs text-[#777777]">FULL-STACK & CLOUD</span>
+              <span class="font-mono text-xs text-[#777777]">FULL-STACK &amp; CLOUD</span>
             </div>
             <h2 class="font-display font-bold text-3xl text-[#171717]">White Swan Holidays Digital Platform</h2>
             
@@ -689,9 +623,9 @@
           <div class="lg:col-span-7 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="editorial-tag text-teal-700 border-teal-300 font-bold">CASE STUDY 05 // GENERATIVE AI</span>
-              <span class="font-mono text-xs text-[#777777]">NLP & MENTAL HEALTH</span>
+              <span class="font-mono text-xs text-[#777777]">NLP &amp; MENTAL HEALTH</span>
             </div>
-            <h2 class="font-display font-bold text-3xl text-[#171717]">AI Psychology & Wellness Companion</h2>
+            <h2 class="font-display font-bold text-3xl text-[#171717]">AI Psychology &amp; Wellness Companion</h2>
             
             <div class="space-y-3 text-sm text-[#777777] leading-relaxed">
               <p>
@@ -750,7 +684,7 @@
               <span class="editorial-tag text-blue-700 border-blue-300 font-bold">CASE STUDY 06 // DATA AUTOMATION</span>
               <span class="font-mono text-xs text-[#777777]">DISTRIBUTED INGESTION</span>
             </div>
-            <h2 class="font-display font-bold text-3xl text-[#171717]">High-Throughput Web Scraping & Ingestion Cluster</h2>
+            <h2 class="font-display font-bold text-3xl text-[#171717]">High-Throughput Web Scraping &amp; Ingestion Cluster</h2>
             
             <div class="space-y-3 text-sm text-[#777777] leading-relaxed">
               <p>

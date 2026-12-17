@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
+  <script src="../js/kt-icons.js" defer></script><meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- Canonical Hostname Enforcer (Redirect www -> apex) -->
@@ -42,7 +42,7 @@
   <!-- Preconnect to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 
   <!-- Immediate Zero-FOUC Theme & Session Preloader Initializer -->
   <script>
@@ -51,7 +51,7 @@
         let theme = localStorage.getItem('kt_theme');
         if (!theme) {
           const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          theme = prefersLight ? 'light' : 'dark';
+          theme = 'light';
         }
         document.documentElement.setAttribute('data-theme', theme);
         if (theme === 'dark') {
@@ -82,20 +82,19 @@
   </script>
   <noscript><style>#pagePreloader { display: none !important; } .hero-line-reveal, .hero-fade-reveal, .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .stagger-container > * { opacity: 1 !important; transform: none !important; }</style></noscript>
   <link rel="stylesheet" href="../css/tailwind.min.css?v=5.2.0">
-  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <!-- Custom Design System & Animation Stylesheet -->
   <link rel="stylesheet" href="../css/styles.css?v=5.4.0">
-</head>
-<body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
+<link rel="stylesheet" href="../css/kt-elias-pages.css?v=5.8"><script src="../js/kt-elias-pages.js?v=5.8" defer></script><link rel="stylesheet" href="../css/kt-navigation.css?v=5.9"></head>
+<body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative kt-v58">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Fullscreen Editorial Menu Overlay -->
-  <div id="fullscreenMenu" class="fullscreen-menu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
+  <div id="fullscreenMenu" class="fullscreen-menu kt-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
     <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
       <div class="flex items-center justify-between pb-6 border-b border-white/[0.08]">
         <div class="flex items-center gap-3">
           <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-          <span class="font-display font-bold text-white tracking-wider text-sm">KRISH TRIVEDI // INDEX</span>
+          <span class="font-display font-bold text-white tracking-wider text-sm">Explore portfolio</span>
         </div>
         <div class="flex items-center gap-2">
           <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
@@ -108,46 +107,7 @@
         </div>
       </div>
 
-      <nav class="py-4 sm:py-8 space-y-0.5 sm:space-y-1 flex-1 overflow-y-auto">
-        <a href="../index.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">01 HOME</span>
-          <span class="item-sub">MAIN HUB</span>
-        </a>
-        <a href="../about.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">02 ABOUT</span>
-          <span class="item-sub">BIOGRAPHY &amp; PHILOSOPHY</span>
-        </a>
-        <a href="../projects.html" class="menu-item-editorial group text-[#6D28D9] dark:text-[#C084FC]">
-          <span class="item-title text-lg sm:text-3xl font-bold">03 PROJECTS</span>
-          <span class="item-sub">SELECTED CASE STUDIES</span>
-        </a>
-        <a href="../ai-lab.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">04 AI LAB</span>
-          <span class="item-sub">INTERACTIVE DEMOS &amp; CLI</span>
-        </a>
-        <a href="../experience.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">05 EXPERIENCE</span>
-          <span class="item-sub">CAREER &amp; SYSTEMS TIMELINE</span>
-        </a>
-        <a href="../skills.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">06 SKILLS</span>
-          <span class="item-sub">TECHNICAL CAPABILITIES</span>
-        </a>
-        <a href="../services.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">07 SERVICES</span>
-          <span class="item-sub">SOLUTIONS &amp; EXPERTISE</span>
-        </a>
-        <a href="../resume.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">08 RESUME</span>
-          <span class="item-sub">CURRICULUM VITAE</span>
-        </a>
-        <a href="../contact.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">09 CONTACT</span>
-          <span class="item-sub">LET'S CONNECT</span>
-        </a>
-      <a class="v54-text-link" href="../recruiter.html" style="color:inherit">Recruiter overview ↗</a></nav>
-
-      <div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
+      <nav class="kt-index-links" aria-label="All pages"><a href="../index.html" class="menu-item-editorial"><span class="item-title">Home</span><span class="kt-index-arrow">↗</span></a><a href="../projects.html" class="menu-item-editorial"><span class="item-title">Work</span><span class="kt-index-arrow">↗</span></a><a href="../about.html" class="menu-item-editorial"><span class="item-title">About</span><span class="kt-index-arrow">↗</span></a><a href="../experience.html" class="menu-item-editorial"><span class="item-title">Experience</span><span class="kt-index-arrow">↗</span></a><a href="../ai-lab.html" class="menu-item-editorial"><span class="item-title">AI Lab</span><span class="kt-index-arrow">↗</span></a><a href="../skills.html" class="menu-item-editorial"><span class="item-title">Skills</span><span class="kt-index-arrow">↗</span></a><a href="../education.html" class="menu-item-editorial"><span class="item-title">Education</span><span class="kt-index-arrow">↗</span></a><a href="../services.html" class="menu-item-editorial"><span class="item-title">Services</span><span class="kt-index-arrow">↗</span></a><a href="../resume.html" class="menu-item-editorial"><span class="item-title">Resume</span><span class="kt-index-arrow">↗</span></a><a href="../recruiter.html" class="menu-item-editorial"><span class="item-title">Recruiter</span><span class="kt-index-arrow">↗</span></a><a href="../brand-showcase.html" class="menu-item-editorial"><span class="item-title">Brand identity</span><span class="kt-index-arrow">↗</span></a><a href="../contact.html" class="menu-item-editorial"><span class="item-title">Contact</span><span class="kt-index-arrow">↗</span></a></nav><div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
         <span>AHMEDABAD, GUJARAT, INDIA · +91 8849213790</span>
         <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
           <a href="mailto:krish.trivedi28@gmail.com" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">EMAIL</a>
@@ -161,40 +121,20 @@
   </div>
 
   <!-- Navigation Bar -->
-  <header class="luxury-navbar" id="navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
-      <a href="../index.html" class="flex items-center gap-3.5 group">
+  <header class="luxury-navbar kt-nav-shell" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between kt-nav-row">
+      <a href="../index.html" class="flex items-center gap-3.5 group kt-nav-brand">
         <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-        <div class="flex flex-col">
-          <span class="navbar-brand-title">KRISH TRIVEDI</span>
-          <span class="navbar-brand-sub hidden sm:block">Case Study // White Swan</span>
-        </div>
-      </a>
+        <span class="kt-nav-wordmark">KRISH TRIVEDI</span></a>
 
-      <nav aria-label="Primary navigation" class="hidden lg:flex items-center desktop-nav-rail">
-        <a href="../index.html" class="nav-link">Home</a>
-        <a href="../about.html" class="nav-link">About</a>
-        <a href="../projects.html" class="nav-link active" aria-current="page">Projects</a>
-        <a href="../ai-lab.html" class="nav-link">AI Lab</a>
-        <a href="../experience.html" class="nav-link">Experience</a>
-        
-        
-        <a href="../resume.html" class="nav-link">Resume</a>
-        <a href="../contact.html" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
+      <nav class="kt-desktop-nav kt-nav-links" aria-label="Primary navigation"><a href="../index.html" class="nav-link">Home</a><a href="../projects.html" class="nav-link active" aria-current="page">Work</a><a href="../about.html" class="nav-link">About</a><a href="../experience.html" class="nav-link">Experience</a><a href="../ai-lab.html" class="nav-link">AI Lab</a></nav><div class="flex items-center gap-3 kt-nav-actions">
         <!-- Theme Toggle Switcher -->
         <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
           <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
           <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
         </button>
-        <a href="https://whiteswanholidays.onrender.com/" target="_blank" rel="noopener noreferrer" class="hidden lg:inline-flex btn-nav-cta">
-          <span>Live Site</span>
-          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-        </a>
-        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open Navigation Index" class="menu-toggle-btn">
-          <i data-lucide="menu" class="w-5 h-5"></i>
+        <a class="btn-nav-cta kt-contact kt-nav-contact" href="../contact.html">Contact ↗</a>
+        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open site index" class="menu-toggle-btn kt-index-button kt-nav-index">Index <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
@@ -204,23 +144,18 @@
   <main id="main-content" tabindex="-1" class="pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     
     <!-- Header -->
-    <div class="mb-12">
+    <div class="mb-12 kt-page-intro">
       <div class="section-tag">
-        <span class="tag-num">03</span>
-        <span class="tag-line"></span>
         <span>Case Study // Commercial Digital Platform</span>
       </div>
-      <h1 class="headline-hero mt-3">
-        White Swan Holidays
-      </h1>
-      <p class="text-lg text-[#777777] mt-3 max-w-2xl leading-relaxed">
+      <h1 class="kt-page-title" aria-label="White Swan Holidays"><span class="kt-title-mask"><span>WHITE SWAN</span></span><span class="kt-title-mask"><span>HOLIDAYS.</span></span></h1><p class="text-lg text-[#777777] mt-3 max-w-2xl leading-relaxed">
         Responsive commercial booking engine, itinerary catalog, and automated customer lead generation pipeline deployed on Render.
       </p>
     </div>
 
     <!-- Hero Image Banner -->
     <div class="luxury-card overflow-hidden aspect-[16/9] mb-12 border border-[#E6E4DE]">
-      <img width="1280" height="800" loading="lazy" src="../img/projects/whiteswan-preview.webp" alt="White Swan Holidays public homepage" class="w-full h-full object-cover" decoding="async" loading="lazy">
+      <img width="1280" height="800" loading="lazy" src="../img/projects/whiteswan-preview.webp" alt="White Swan Holidays public homepage" class="w-full h-full object-cover" decoding="async">
     </div>
 
     <!-- Quick Spec Grid -->

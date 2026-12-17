@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
+  <script src="js/kt-icons.js" defer></script><meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- Canonical Hostname Enforcer (Redirect www -> apex) -->
@@ -11,7 +11,7 @@
     }
   </script>
 
-  <title>Recruiter Overview — Krish Trivedi | AI & Software Engineering</title>
+  <title>Recruiter Overview — Krish Trivedi | AI &amp; Software Engineering</title>
   <meta name="description" content="Recruiter overview of Krish Trivedi, B.Tech IT (2028), with selected AI, full-stack and automation projects, skills evidence, resume and contact links.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://krishtrivedi.in/recruiter.html">
@@ -19,7 +19,7 @@
   <!-- Open Graph / Social Cards -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://krishtrivedi.in/recruiter.html">
-  <meta property="og:title" content="Recruiter Overview — Krish Trivedi | AI & Software Engineering">
+  <meta property="og:title" content="Recruiter Overview — Krish Trivedi | AI &amp; Software Engineering">
   <meta property="og:description" content="Recruiter overview of Krish Trivedi, B.Tech IT (2028), with selected AI, full-stack and automation projects, skills evidence, resume and contact links.">
   <meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png">
   <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://krishtrivedi.in/recruiter.html">
-  <meta name="twitter:title" content="Recruiter Overview — Krish Trivedi | AI & Software Engineering">
+  <meta name="twitter:title" content="Recruiter Overview — Krish Trivedi | AI &amp; Software Engineering">
   <meta name="twitter:description" content="Recruiter overview of Krish Trivedi, B.Tech IT (2028), with selected AI, full-stack and automation projects, skills evidence, resume and contact links.">
   <meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png">
 
@@ -42,7 +42,7 @@
   <!-- Preconnect to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 
   <!-- Immediate Zero-FOUC Theme & Session Preloader Initializer -->
   <script>
@@ -51,7 +51,7 @@
         let theme = localStorage.getItem('kt_theme');
         if (!theme) {
           const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          theme = prefersLight ? 'light' : 'dark';
+          theme = 'light';
         }
         document.documentElement.setAttribute('data-theme', theme);
         if (theme === 'dark') {
@@ -82,7 +82,6 @@
   </script>
   <noscript><style>#pagePreloader { display: none !important; } .hero-line-reveal, .hero-fade-reveal, .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .stagger-container > * { opacity: 1 !important; transform: none !important; }</style></noscript>
   <link rel="stylesheet" href="css/tailwind.min.css?v=5.2.0">
-  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <!-- Custom Design System & Animation Stylesheet -->
   <link rel="stylesheet" href="css/styles.css?v=5.4.0">
   <style>
@@ -98,17 +97,17 @@
 .v54-workflow-title{font-size:clamp(1.05rem,2.2vw,1.5rem);font-weight:780;letter-spacing:-.035em;line-height:1.2}
 .v54-workflow ul{display:grid;gap:7px;list-style:none;margin:0;padding:0}.v54-workflow li{font-size:clamp(.75rem,1.5vw,.9rem);font-weight:650;border:1px solid var(--studio-line);padding:7px 12px;border-radius:6px;background:var(--studio-panel);line-height:1.3}
 @media(max-width:380px){.v54-workflow{aspect-ratio:auto;min-height:180px}}
-</style></head>
-<body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
+</style><link rel="stylesheet" href="css/kt-elias-pages.css?v=5.8"><script src="js/kt-elias-pages.js?v=5.8" defer></script><link rel="stylesheet" href="css/kt-navigation.css?v=5.9"></head>
+<body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative kt-v58">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Fullscreen Editorial Menu Overlay -->
-  <div id="fullscreenMenu" class="fullscreen-menu no-print" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
+  <div id="fullscreenMenu" class="fullscreen-menu kt-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
     <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
       <div class="flex items-center justify-between pb-6 border-b border-white/[0.08]">
         <div class="flex items-center gap-3">
           <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-          <span class="font-display font-bold text-white tracking-wider text-sm">KRISH TRIVEDI // INDEX</span>
+          <span class="font-display font-bold text-white tracking-wider text-sm">Explore portfolio</span>
         </div>
         <div class="flex items-center gap-2">
           <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
@@ -121,46 +120,7 @@
         </div>
       </div>
 
-      <nav class="py-4 sm:py-8 space-y-0.5 sm:space-y-1 flex-1 overflow-y-auto">
-        <a href="index.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">01 HOME</span>
-          <span class="item-sub">MAIN HUB</span>
-        </a>
-        <a href="about.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">02 ABOUT</span>
-          <span class="item-sub">BIOGRAPHY &amp; PHILOSOPHY</span>
-        </a>
-        <a href="projects.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">03 PROJECTS</span>
-          <span class="item-sub">SELECTED CASE STUDIES</span>
-        </a>
-        <a href="ai-lab.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">04 AI LAB</span>
-          <span class="item-sub">INTERACTIVE DEMOS &amp; CLI</span>
-        </a>
-        <a href="experience.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">05 EXPERIENCE</span>
-          <span class="item-sub">CAREER &amp; SYSTEMS TIMELINE</span>
-        </a>
-        <a href="skills.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">06 SKILLS</span>
-          <span class="item-sub">TECHNICAL CAPABILITIES</span>
-        </a>
-        <a href="services.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">07 SERVICES</span>
-          <span class="item-sub">SOLUTIONS &amp; EXPERTISE</span>
-        </a>
-        <a href="resume.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">08 RESUME</span>
-          <span class="item-sub">CURRICULUM VITAE</span>
-        </a>
-        <a href="contact.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">09 CONTACT</span>
-          <span class="item-sub">LET'S CONNECT</span>
-        </a>
-      <a class="v54-text-link" href="recruiter.html" style="color:inherit">Recruiter overview ↗</a></nav>
-
-      <div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
+      <nav class="kt-index-links" aria-label="All pages"><a href="index.html" class="menu-item-editorial"><span class="item-title">Home</span><span class="kt-index-arrow">↗</span></a><a href="projects.html" class="menu-item-editorial"><span class="item-title">Work</span><span class="kt-index-arrow">↗</span></a><a href="about.html" class="menu-item-editorial"><span class="item-title">About</span><span class="kt-index-arrow">↗</span></a><a href="experience.html" class="menu-item-editorial"><span class="item-title">Experience</span><span class="kt-index-arrow">↗</span></a><a href="ai-lab.html" class="menu-item-editorial"><span class="item-title">AI Lab</span><span class="kt-index-arrow">↗</span></a><a href="skills.html" class="menu-item-editorial"><span class="item-title">Skills</span><span class="kt-index-arrow">↗</span></a><a href="education.html" class="menu-item-editorial"><span class="item-title">Education</span><span class="kt-index-arrow">↗</span></a><a href="services.html" class="menu-item-editorial"><span class="item-title">Services</span><span class="kt-index-arrow">↗</span></a><a href="resume.html" class="menu-item-editorial"><span class="item-title">Resume</span><span class="kt-index-arrow">↗</span></a><a href="recruiter.html" class="menu-item-editorial" aria-current="page"><span class="item-title">Recruiter</span><span class="kt-index-arrow">↗</span></a><a href="brand-showcase.html" class="menu-item-editorial"><span class="item-title">Brand identity</span><span class="kt-index-arrow">↗</span></a><a href="contact.html" class="menu-item-editorial"><span class="item-title">Contact</span><span class="kt-index-arrow">↗</span></a></nav><div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
         <span>AHMEDABAD, GUJARAT, INDIA · +91 8849213790</span>
         <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
           <a href="mailto:krish.trivedi28@gmail.com" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">EMAIL</a>
@@ -174,29 +134,13 @@
   </div>
 
   <!-- Navigation Bar -->
-  <header class="luxury-navbar no-print" id="navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3.5 group">
+  <header class="luxury-navbar no-print kt-nav-shell" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between kt-nav-row">
+      <a href="index.html" class="flex items-center gap-3.5 group kt-nav-brand">
         <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-        <div class="flex flex-col">
-          <span class="navbar-brand-title">KRISH TRIVEDI</span>
-          <span class="navbar-brand-sub hidden sm:block">Recruiter overview</span>
-        </div>
-      </a>
+        <span class="kt-nav-wordmark">KRISH TRIVEDI</span></a>
 
-      <nav aria-label="Primary navigation" class="hidden lg:flex items-center desktop-nav-rail">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="projects.html" class="nav-link">Projects</a>
-        <a href="ai-lab.html" class="nav-link">AI Lab</a>
-        <a href="experience.html" class="nav-link">Experience</a>
-        
-        
-        <a href="resume.html" class="nav-link">Resume</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
+      <nav class="kt-desktop-nav kt-nav-links" aria-label="Primary navigation"><a href="index.html" class="nav-link">Home</a><a href="projects.html" class="nav-link">Work</a><a href="about.html" class="nav-link">About</a><a href="experience.html" class="nav-link">Experience</a><a href="ai-lab.html" class="nav-link">AI Lab</a></nav><div class="flex items-center gap-3 kt-nav-actions">
         <!-- Theme Toggle Switcher -->
         <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
           <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
@@ -205,12 +149,8 @@
         <button onclick="window.print()" aria-label="Print recruiter overview" class="hidden 2xl:inline-flex btn-luxury btn-outline-editorial text-xs py-2 px-3">
           <i data-lucide="printer" class="w-3.5 h-3.5"></i>
         </button>
-        <a href="Krish-Trivedi-Resume.pdf" download="Krish-Trivedi-Resume.pdf" class="hidden lg:inline-flex btn-nav-cta">
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span>Download PDF</span>
-        </a>
-        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open Navigation Index" class="menu-toggle-btn">
-          <i data-lucide="menu" class="w-5 h-5"></i>
+        <a class="btn-nav-cta kt-contact kt-nav-contact" href="contact.html">Contact ↗</a>
+        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open site index" class="menu-toggle-btn kt-index-button kt-nav-index">Index <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
@@ -219,14 +159,14 @@
   <!-- Main Content -->
   <main id="main-content" tabindex="-1" class="v54-main">
 <section class="v54-hero" aria-labelledby="v54-title">
-  <div><p class="v54-caption">Recruiter overview</p><h1 id="v54-title">Krish Trivedi</h1><h2>AI Developer &amp; Full-Stack Engineer</h2><p class="v54-intro">B.Tech IT student building practical AI applications, business automation and web platforms. Open to AI/ML and software engineering opportunities.</p>
+  <div><p class="v54-caption">Recruiter overview</p><h1 id="v54-title" class="kt-display-name">Krish Trivedi</h1><h2>AI Developer &amp; Full-Stack Engineer</h2><p class="v54-intro">B.Tech IT student building practical AI applications, business automation and web platforms. Open to AI/ML and software engineering opportunities.</p>
   <div class="v54-actions"><a class="v54-primary" href="Krish-Trivedi-Resume.pdf" download>Download resume (PDF)</a><a class="v54-secondary" href="contact.html">Get in touch</a><a class="v54-secondary" href="resume.html">View online resume</a></div>
   <div class="v54-actions"><a href="https://github.com/Krishhtrivedi" class="v54-text-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/krishhtrivedi" class="v54-text-link" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><button class="v54-text-link" type="button" data-copy-recruiter>Copy recruiter link</button><span id="v54-share-status" class="v54-caption" role="status"></span></div></div>
   <dl class="v54-facts"><div><dt>Location</dt><dd>Ahmedabad, India</dd></div><div><dt>Education</dt><dd>B.Tech IT · Expected 2028</dd></div><div><dt>Current work</dt><dd>White Swan Holidays</dd></div><div><dt>Focus</dt><dd>AI · Full-stack · Automation</dd></div></dl>
 </section>
 <nav class="v54-jump" aria-label="Recruiter sections"><a href="#selected-work">Selected projects</a><a href="#skills-evidence">Skills evidence</a><a href="#career">Experience &amp; education</a></nav>
-<section class="v54-section" id="selected-work"><div class="v54-heading"><h2>Selected projects</h2><a href="projects.html" class="v54-text-link">All projects →</a></div><div class="v54-project-grid"><article class="v54-project"><div class="v54-workflow" aria-label="Finance automation workflow"><div class="v54-workflow-title">Finance automation</div><ul><li>GST reconciliation</li><li>Bank reconciliation</li><li>Spreadsheet workflows</li></ul></div><div class="v54-project-body"><p class="v54-caption">Project workflow · Finance automation</p><h3>SmartFin AI</h3><p>Designed finance workflows for GST and bank reconciliation, ledger automation and spreadsheet processing.</p><p class="v54-stack">Python · FastAPI · React · PostgreSQL</p><div class="v54-actions"><a href="projects/smartfin-ai.html" class="v54-text-link">Case study →</a><a href="https://smartfin-ai-kg6b.onrender.com" class="v54-text-link" target="_blank" rel="noopener noreferrer">Open application ↗</a></div></div></article><article class="v54-project"><div class="v54-proj-image"><img src="img/projects/hpad-preview.webp" width="1280" height="800" alt="HPAD sign-in page" loading="lazy" decoding="async"></div><div class="v54-project-body"><p class="v54-caption">Existing public sign-in screenshot · Enterprise workflows</p><h3>HPAD Travel Management</h3><p>Built a role-based portal for employee requests, admin decisions, notifications and reports.</p><p class="v54-stack">Next.js · React · TypeScript · Supabase</p><div class="v54-actions"><a href="projects/hpad-travel.html" class="v54-text-link">Case study →</a><a href="https://hpad-travel-jyxx.onrender.com/" class="v54-text-link" target="_blank" rel="noopener noreferrer">Open sign-in page ↗</a></div></div></article><article class="v54-project"><div class="v54-workflow" aria-label="Multilingual AI workflow"><div class="v54-workflow-title">Multilingual AI</div><ul><li>Image-based crop guidance</li><li>Voice interaction</li><li>Regional language support</li></ul></div><div class="v54-project-body"><p class="v54-caption">Project workflow · AI & computer vision</p><h3>KisanMitra AI</h3><p>Developed a multilingual agronomy assistant concept using image-based diagnostics and voice interaction.</p><p class="v54-stack">Python · FastAPI · Gemini Vision · Whisper</p><div class="v54-actions"><a href="projects/kisanmitra.html" class="v54-text-link">Case study →</a></div></div></article><article class="v54-project"><div class="v54-proj-image"><img src="img/projects/whiteswan-preview.webp" width="1280" height="800" alt="White Swan Holidays public homepage" loading="lazy" decoding="async"></div><div class="v54-project-body"><p class="v54-caption">Existing public homepage screenshot · Web & cloud</p><h3>White Swan Holidays</h3><p>Built responsive trip discovery, inquiry and quotation workflows with WhatsApp routing and cloud deployment.</p><p class="v54-stack">HTML · CSS · JavaScript · Node.js · Express · Render</p><div class="v54-actions"><a href="projects/white-swan.html" class="v54-text-link">Case study →</a><a href="https://whiteswanholidays.onrender.com/" class="v54-text-link" target="_blank" rel="noopener noreferrer">Visit website ↗</a></div></div></article></div></section>
-<section class="v54-section" id="skills-evidence"><div class="v54-heading"><h2>Skills backed by work</h2><a href="skills.html" class="v54-text-link">Technical skills →</a></div><div class="v54-skill-list"><div class="v54-skill-row"><div><strong>AI & machine learning</strong><p>Vision models, multilingual assistance, Python</p></div><a href="projects/kisanmitra.html" class="v54-text-link">KisanMitra AI →</a></div><div class="v54-skill-row"><div><strong>Business automation</strong><p>Reconciliation, data processing, FastAPI</p></div><a href="projects/smartfin-ai.html" class="v54-text-link">SmartFin AI →</a></div><div class="v54-skill-row"><div><strong>Full-stack engineering</strong><p>Next.js, React, TypeScript, relational workflows</p></div><a href="projects/hpad-travel.html" class="v54-text-link">HPAD Travel →</a></div><div class="v54-skill-row"><div><strong>Web & cloud deployment</strong><p>JavaScript, Express, Render, customer workflows</p></div><a href="projects/white-swan.html" class="v54-text-link">White Swan Holidays →</a></div><div class="v54-skill-row"><div><strong>IT infrastructure</strong><p>Firewall, Microsoft 365, DNS and endpoint support</p></div><a href="experience.html" class="v54-text-link">Professional experience →</a></div></div></section>
+<section class="v54-section" id="selected-work"><div class="v54-heading"><h2>Selected projects</h2><a href="projects.html" class="v54-text-link">All projects →</a></div><div class="v54-project-grid"><article class="v54-project"><div class="v54-workflow" aria-label="Finance automation workflow"><div class="v54-workflow-title">Finance automation</div><ul><li>GST reconciliation</li><li>Bank reconciliation</li><li>Spreadsheet workflows</li></ul></div><div class="v54-project-body"><p class="v54-caption">Project workflow · Finance automation</p><h3>SmartFin AI</h3><p>Designed finance workflows for GST and bank reconciliation, ledger automation and spreadsheet processing.</p><p class="v54-stack">Python · FastAPI · React · PostgreSQL</p><div class="v54-actions"><a href="projects/smartfin-ai.html" class="v54-text-link">Case study →</a><a href="https://smartfin-ai-kg6b.onrender.com" class="v54-text-link" target="_blank" rel="noopener noreferrer">Open application ↗</a></div></div></article><article class="v54-project"><div class="v54-proj-image"><img src="img/projects/hpad-preview.webp" width="1280" height="800" alt="HPAD sign-in page" loading="lazy" decoding="async"></div><div class="v54-project-body"><p class="v54-caption">Existing public sign-in screenshot · Enterprise workflows</p><h3>HPAD Travel Management</h3><p>Built a role-based portal for employee requests, admin decisions, notifications and reports.</p><p class="v54-stack">Next.js · React · TypeScript · Supabase</p><div class="v54-actions"><a href="projects/hpad-travel.html" class="v54-text-link">Case study →</a><a href="https://hpad-travel-jyxx.onrender.com/" class="v54-text-link" target="_blank" rel="noopener noreferrer">Open sign-in page ↗</a></div></div></article><article class="v54-project"><div class="v54-workflow" aria-label="Multilingual AI workflow"><div class="v54-workflow-title">Multilingual AI</div><ul><li>Image-based crop guidance</li><li>Voice interaction</li><li>Regional language support</li></ul></div><div class="v54-project-body"><p class="v54-caption">Project workflow · AI &amp; computer vision</p><h3>KisanMitra AI</h3><p>Developed a multilingual agronomy assistant concept using image-based diagnostics and voice interaction.</p><p class="v54-stack">Python · FastAPI · Gemini Vision · Whisper</p><div class="v54-actions"><a href="projects/kisanmitra.html" class="v54-text-link">Case study →</a></div></div></article><article class="v54-project"><div class="v54-proj-image"><img src="img/projects/whiteswan-preview.webp" width="1280" height="800" alt="White Swan Holidays public homepage" loading="lazy" decoding="async"></div><div class="v54-project-body"><p class="v54-caption">Existing public homepage screenshot · Web &amp; cloud</p><h3>White Swan Holidays</h3><p>Built responsive trip discovery, inquiry and quotation workflows with WhatsApp routing and cloud deployment.</p><p class="v54-stack">HTML · CSS · JavaScript · Node.js · Express · Render</p><div class="v54-actions"><a href="projects/white-swan.html" class="v54-text-link">Case study →</a><a href="https://whiteswanholidays.onrender.com/" class="v54-text-link" target="_blank" rel="noopener noreferrer">Visit website ↗</a></div></div></article></div></section>
+<section class="v54-section" id="skills-evidence"><div class="v54-heading"><h2>Skills backed by work</h2><a href="skills.html" class="v54-text-link">Technical skills →</a></div><div class="v54-skill-list"><div class="v54-skill-row"><div><strong>AI &amp; machine learning</strong><p>Vision models, multilingual assistance, Python</p></div><a href="projects/kisanmitra.html" class="v54-text-link">KisanMitra AI →</a></div><div class="v54-skill-row"><div><strong>Business automation</strong><p>Reconciliation, data processing, FastAPI</p></div><a href="projects/smartfin-ai.html" class="v54-text-link">SmartFin AI →</a></div><div class="v54-skill-row"><div><strong>Full-stack engineering</strong><p>Next.js, React, TypeScript, relational workflows</p></div><a href="projects/hpad-travel.html" class="v54-text-link">HPAD Travel →</a></div><div class="v54-skill-row"><div><strong>Web &amp; cloud deployment</strong><p>JavaScript, Express, Render, customer workflows</p></div><a href="projects/white-swan.html" class="v54-text-link">White Swan Holidays →</a></div><div class="v54-skill-row"><div><strong>IT infrastructure</strong><p>Firewall, Microsoft 365, DNS and endpoint support</p></div><a href="experience.html" class="v54-text-link">Professional experience →</a></div></div></section>
 <section class="v54-section" id="career"><div class="v54-heading"><h2>Experience &amp; education</h2><a href="experience.html" class="v54-text-link">Full experience →</a></div><div class="v54-career-grid"><article class="v54-career"><p class="v54-caption">Aug 2025 – Present</p><h3>White Swan Holidays</h3><p>Technology, business development &amp; operations. Digital platform, deployment and client workflows.</p></article><article class="v54-career"><p class="v54-caption">May – Aug 2025</p><h3>Arterius Solutions</h3><p>Technical Engineer. Firewall, Microsoft 365, DNS/SSL and IT support.</p></article><article class="v54-career"><p class="v54-caption">Expected 2028</p><h3>JG University</h3><p>B.Tech in Information Technology; Diploma in IT, L.J. University.</p><a href="education.html" class="v54-text-link">Education &amp; credentials →</a></article></div><p class="v54-caption">Credential and award details are listed in the resume and education page; issuer verification links are not currently available.</p></section>
 <section class="v54-section v54-final"><h2>Let's discuss the right opportunity.</h2><div class="v54-actions"><a href="contact.html" class="v54-primary">Contact Krish</a><a href="Krish-Trivedi-Resume.pdf" class="v54-secondary" download>Download resume</a></div></section>
 </main>

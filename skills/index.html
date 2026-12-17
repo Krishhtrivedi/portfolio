@@ -1,7 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../css/tailwind.min.css?v=5.2.0"><script src="../js/kt-icons.js" defer></script><meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Canonical Hostname Enforcer (Redirect www -> apex) -->
@@ -11,7 +11,7 @@
     }
   </script>
 
-  <title>Technical Skills — Krish Trivedi | AI Developer & Systems Architect</title>
+  <title>Technical Skills — Krish Trivedi | AI Developer &amp; Systems Architect</title>
   <meta name="description" content="Technical competencies and arsenal of Krish Trivedi: Python, FastAPI, Next.js, Gemini Vision, Docker, Supabase, Cloud Architecture, and IT Security.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://krishtrivedi.in/skills.html">
@@ -19,7 +19,7 @@
   <!-- Open Graph / Social Cards -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://krishtrivedi.in/skills.html">
-  <meta property="og:title" content="Technical Skills — Krish Trivedi | AI Developer & Systems Architect">
+  <meta property="og:title" content="Technical Skills — Krish Trivedi | AI Developer &amp; Systems Architect">
   <meta property="og:description" content="Technical competencies and arsenal of Krish Trivedi: Python, FastAPI, Next.js, Gemini Vision, Docker, Supabase, Cloud Architecture, and IT Security.">
   <meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png">
   <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://krishtrivedi.in/skills.html">
-  <meta name="twitter:title" content="Technical Skills — Krish Trivedi | AI Developer & Systems Architect">
+  <meta name="twitter:title" content="Technical Skills — Krish Trivedi | AI Developer &amp; Systems Architect">
   <meta name="twitter:description" content="Technical competencies and arsenal of Krish Trivedi: Python, FastAPI, Next.js, Gemini Vision, Docker, Supabase, Cloud Architecture, and IT Security.">
   <meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png">
 
@@ -42,7 +42,7 @@
   <!-- Preconnect to Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 
   <!-- Immediate Zero-FOUC Theme & Session Preloader Initializer -->
   <script>
@@ -51,7 +51,7 @@
         let theme = localStorage.getItem('kt_theme');
         if (!theme) {
           const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          theme = prefersLight ? 'light' : 'dark';
+          theme = 'light';
         }
         document.documentElement.setAttribute('data-theme', theme);
         if (theme === 'dark') {
@@ -81,48 +81,18 @@
     })();
   </script>
   <noscript><style>#pagePreloader { display: none !important; } .hero-line-reveal, .hero-fade-reveal, .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .stagger-container > * { opacity: 1 !important; transform: none !important; }</style></noscript>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'bg-primary': 'var(--bg-primary)',
-            'bg-secondary': 'var(--bg-secondary)',
-            'text-primary': 'var(--text-primary)',
-            'text-secondary': 'var(--text-secondary)',
-            'accent-primary': 'var(--accent-primary)',
-            'accent-secondary': 'var(--accent-secondary)',
-            'accent-spark': 'var(--accent-spark)',
-            paper: 'var(--bg-primary)',
-            graphite: 'var(--text-primary)',
-            secondary: 'var(--text-secondary)',
-            cobalt: 'var(--accent-secondary)',
-            obsidian: 'var(--bg-primary)',
-          },
-          fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
-  <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Custom Design System & Animation Stylesheet -->
   <link rel="stylesheet" href="../css/styles.css?v=3.9.2">
-</head>
-<body class="bg-[#FAF9FE] text-[#141024] font-sans antialiased relative">
+<link rel="stylesheet" href="../css/kt-elias-pages.css?v=5.8"><script src="../js/kt-elias-pages.js?v=5.8" defer></script><link rel="stylesheet" href="../css/kt-navigation.css?v=5.9"></head>
+<body class="bg-[#FAF9FE] text-[#141024] font-sans antialiased relative kt-v58">
 
   <!-- Fullscreen Editorial Menu Overlay -->
-  <div id="fullscreenMenu" class="fullscreen-menu">
+  <div id="fullscreenMenu" class="fullscreen-menu kt-drawer">
     <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
       <div class="flex items-center justify-between pb-6 border-b border-white/[0.08]">
         <div class="flex items-center gap-3">
           <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-          <span class="font-display font-bold text-white tracking-wider text-sm">KRISH TRIVEDI // INDEX</span>
+          <span class="font-display font-bold text-white tracking-wider text-sm">Explore portfolio</span>
         </div>
         <div class="flex items-center gap-2">
           <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
@@ -135,46 +105,7 @@
         </div>
       </div>
 
-      <nav class="py-4 sm:py-8 space-y-0.5 sm:space-y-1 flex-1 overflow-y-auto">
-        <a href="../index.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">01 HOME</span>
-          <span class="item-sub">MAIN HUB</span>
-        </a>
-        <a href="../about.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">02 ABOUT</span>
-          <span class="item-sub">BIOGRAPHY &amp; PHILOSOPHY</span>
-        </a>
-        <a href="../projects.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">03 PROJECTS</span>
-          <span class="item-sub">SELECTED CASE STUDIES</span>
-        </a>
-        <a href="../ai-lab.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">04 AI LAB</span>
-          <span class="item-sub">INTERACTIVE DEMOS &amp; CLI</span>
-        </a>
-        <a href="../experience.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">05 EXPERIENCE</span>
-          <span class="item-sub">CAREER &amp; SYSTEMS TIMELINE</span>
-        </a>
-        <a href="../skills.html" class="menu-item-editorial group text-[#6D28D9] dark:text-[#C084FC]">
-          <span class="item-title text-lg sm:text-3xl font-bold">06 SKILLS</span>
-          <span class="item-sub">TECHNICAL CAPABILITIES</span>
-        </a>
-        <a href="../services.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">07 SERVICES</span>
-          <span class="item-sub">SOLUTIONS &amp; EXPERTISE</span>
-        </a>
-        <a href="../resume.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">08 RESUME</span>
-          <span class="item-sub">CURRICULUM VITAE</span>
-        </a>
-        <a href="../contact.html" class="menu-item-editorial group">
-          <span class="item-title text-lg sm:text-3xl font-bold">09 CONTACT</span>
-          <span class="item-sub">LET'S CONNECT</span>
-        </a>
-      </nav>
-
-      <div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
+      <nav class="kt-index-links" aria-label="All pages"><a href="../index.html" class="menu-item-editorial"><span class="item-title">Home</span><span class="kt-index-arrow">↗</span></a><a href="../projects.html" class="menu-item-editorial"><span class="item-title">Work</span><span class="kt-index-arrow">↗</span></a><a href="../about.html" class="menu-item-editorial"><span class="item-title">About</span><span class="kt-index-arrow">↗</span></a><a href="../experience.html" class="menu-item-editorial"><span class="item-title">Experience</span><span class="kt-index-arrow">↗</span></a><a href="../ai-lab.html" class="menu-item-editorial"><span class="item-title">AI Lab</span><span class="kt-index-arrow">↗</span></a><a href="../skills.html" class="menu-item-editorial" aria-current="page"><span class="item-title">Skills</span><span class="kt-index-arrow">↗</span></a><a href="../education.html" class="menu-item-editorial"><span class="item-title">Education</span><span class="kt-index-arrow">↗</span></a><a href="../services.html" class="menu-item-editorial"><span class="item-title">Services</span><span class="kt-index-arrow">↗</span></a><a href="../resume.html" class="menu-item-editorial"><span class="item-title">Resume</span><span class="kt-index-arrow">↗</span></a><a href="../recruiter.html" class="menu-item-editorial"><span class="item-title">Recruiter</span><span class="kt-index-arrow">↗</span></a><a href="../brand-showcase.html" class="menu-item-editorial"><span class="item-title">Brand identity</span><span class="kt-index-arrow">↗</span></a><a href="../contact.html" class="menu-item-editorial"><span class="item-title">Contact</span><span class="kt-index-arrow">↗</span></a></nav><div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
         <span>AHMEDABAD, GUJARAT, INDIA · +91 8849213790</span>
         <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
           <a href="mailto:krish.trivedi28@gmail.com" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">EMAIL</a>
@@ -188,40 +119,20 @@
   </div>
 
   <!-- Navigation Bar -->
-  <header class="luxury-navbar" id="navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
-      <a href="../index.html" class="flex items-center gap-3.5 group">
+  <header class="luxury-navbar kt-nav-shell" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between kt-nav-row">
+      <a href="../index.html" class="flex items-center gap-3.5 group kt-nav-brand">
         <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-        <div class="flex flex-col">
-          <span class="navbar-brand-title">KRISH TRIVEDI</span>
-          <span class="navbar-brand-sub hidden sm:block">Technical Arsenal & Stack</span>
-        </div>
-      </a>
+        <span class="kt-nav-wordmark">KRISH TRIVEDI</span></a>
 
-      <nav class="hidden lg:flex items-center desktop-nav-rail">
-        <a href="../index.html" class="nav-link">Home</a>
-        <a href="../about.html" class="nav-link">About</a>
-        <a href="../projects.html" class="nav-link">Projects</a>
-        <a href="../ai-lab.html" class="nav-link">AI Lab</a>
-        <a href="../experience.html" class="nav-link">Experience</a>
-        <a href="../skills.html" class="nav-link active">Skills</a>
-        <a href="../services.html" class="nav-link">Services</a>
-        <a href="../resume.html" class="nav-link">Resume</a>
-        <a href="../contact.html" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
+      <nav class="kt-desktop-nav kt-nav-links" aria-label="Primary navigation"><a href="../index.html" class="nav-link">Home</a><a href="../projects.html" class="nav-link">Work</a><a href="../about.html" class="nav-link">About</a><a href="../experience.html" class="nav-link">Experience</a><a href="../ai-lab.html" class="nav-link">AI Lab</a></nav><div class="flex items-center gap-3 kt-nav-actions">
         <!-- Theme Toggle Switcher -->
         <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
           <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
           <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
         </button>
-        <a href="../Krish-Trivedi-Resume.pdf" target="_blank" rel="noopener noreferrer" class="hidden lg:inline-flex btn-nav-cta">
-          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-          <span>Resume</span>
-        </a>
-        <button id="menuToggleBtn" aria-label="Open Navigation Index" class="menu-toggle-btn">
-          <i data-lucide="menu" class="w-5 h-5"></i>
+        <a class="btn-nav-cta kt-contact kt-nav-contact" href="../contact.html">Contact ↗</a>
+        <button id="menuToggleBtn" aria-label="Open site index" class="menu-toggle-btn kt-index-button kt-nav-index">Index <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
@@ -231,17 +142,11 @@
   <main class="pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     
     <!-- Editorial Header -->
-    <div class="mb-16">
+    <div class="mb-16 kt-page-intro">
       <div class="section-tag">
-        <span class="tag-num">04</span>
-        <span class="tag-line"></span>
         <span>Verified Competencies</span>
       </div>
-      <h1 class="headline-hero mt-3">
-        The Technical Arsenal.<br>
-        <span class="font-serif italic font-normal text-[#526BFF]">Languages, Frameworks</span> & Infrastructure.
-      </h1>
-      <p class="text-lg text-[#777777] mt-4 max-w-3xl leading-relaxed">
+      <h1 class="kt-page-title" aria-label="Technical Skills"><span class="kt-title-mask"><span>TECHNICAL</span></span><span class="kt-title-mask"><span>SKILLS.</span></span></h1><p class="kt-subheadline">The Technical Arsenal. Languages, Frameworks &amp; Infrastructure.</p><p class="text-lg text-[#777777] mt-4 max-w-3xl leading-relaxed">
         A structured breakdown of my programming proficiencies, AI/ML tools, modern web architectures, and cloud IT security governance.
       </p>
     </div>
@@ -251,28 +156,28 @@
       
       <!-- Box 1 -->
       <div class="luxury-card p-5 sm:p-8 bg-white border-editorial">
-        <div class="font-mono text-xs text-[#526BFF] font-bold uppercase tracking-wider mb-2">01 // AI & DATA SCIENCE</div>
+        <div class="font-mono text-xs text-[#526BFF] font-bold uppercase tracking-wider mb-2">01 // AI &amp; DATA SCIENCE</div>
         <h2 class="font-display font-bold text-xl text-[#171717] mb-4">Machine Intelligence</h2>
         <ul class="space-y-3 font-mono text-xs text-[#777777]">
           <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>Python 3.11+ (Advanced)</li>
-          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>LangChain & RAG Topology</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>LangChain &amp; RAG Topology</li>
           <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>Gemini 1.5 Flash Vision</li>
-          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>Scikit-learn & XGBoost</li>
-          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>FAISS & pgvector Search</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>Scikit-learn &amp; XGBoost</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>FAISS &amp; pgvector Search</li>
           <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>Whisper AI Audio Models</li>
-          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>Pandas & NumPy Analytics</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>Pandas &amp; NumPy Analytics</li>
         </ul>
       </div>
 
       <!-- Box 2 -->
       <div class="luxury-card p-5 sm:p-8 bg-white border-editorial">
-        <div class="font-mono text-xs text-[#526BFF] font-bold uppercase tracking-wider mb-2">02 // WEB & BACKEND</div>
+        <div class="font-mono text-xs text-[#526BFF] font-bold uppercase tracking-wider mb-2">02 // WEB &amp; BACKEND</div>
         <h2 class="font-display font-bold text-xl text-[#171717] mb-4">Full-Stack Cloud</h2>
         <ul class="space-y-3 font-mono text-xs text-[#777777]">
           <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>Next.js 15 (App Router)</li>
           <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>React 19 Server Components</li>
           <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>FastAPI Python Asynchronous</li>
-          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>Node.js & Express REST</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>Node.js &amp; Express REST</li>
           <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>Supabase PostgreSQL RLS</li>
           <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>Tailwind CSS 3 / 4</li>
           <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>WebSocket Real-Time Feed</li>
@@ -281,7 +186,7 @@
 
       <!-- Box 3 -->
       <div class="luxury-card p-5 sm:p-8 bg-white border-editorial">
-        <div class="font-mono text-xs text-[#526BFF] font-bold uppercase tracking-wider mb-2">03 // AUTOMATION & SCRAPING</div>
+        <div class="font-mono text-xs text-[#526BFF] font-bold uppercase tracking-wider mb-2">03 // AUTOMATION &amp; SCRAPING</div>
         <h2 class="font-display font-bold text-xl text-[#171717] mb-4">Ingestion Clusters</h2>
         <ul class="space-y-3 font-mono text-xs text-[#777777]">
           <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>Playwright Headless Cluster</li>
@@ -296,7 +201,7 @@
 
       <!-- Box 4 -->
       <div class="luxury-card p-5 sm:p-8 bg-white border-editorial">
-        <div class="font-mono text-xs text-[#526BFF] font-bold uppercase tracking-wider mb-2">04 // CLOUD & SECURITY</div>
+        <div class="font-mono text-xs text-[#526BFF] font-bold uppercase tracking-wider mb-2">04 // CLOUD &amp; SECURITY</div>
         <h2 class="font-display font-bold text-xl text-[#171717] mb-4">Infrastructure Security</h2>
         <ul class="space-y-3 font-mono text-xs text-[#777777]">
           <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#171717]"></span>AWS Certified Practitioner</li>
