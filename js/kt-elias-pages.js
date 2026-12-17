@@ -46,5 +46,154 @@
    });
    document.querySelectorAll('.filter-btn').forEach(b=>{const category=b.dataset.filter;const count=cards.filter(c=>category==='all'||c.dataset.category?.split(' ').includes(category)).length;b.textContent=b.textContent.replace(/\(\d+\)/,'('+count+')')});
  }
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('kt-in-view');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('main .luxury-card,main .v54-project,main .v54-career').forEach(e=>{e.dataset.ktEnter='';io.observe(e)});}
-});})();
+ const main = document.querySelector('main');
+ if (main) {
+   const intro = main.querySelector('.kt-page-intro, .v54-hero');
+   const firstSection = main.querySelector('#cv-summary, :scope > section');
+   intro?.classList.add('kt-motion-intro');
+
+   const headings = [...main.querySelectorAll('h2')].filter(
+     heading => !heading.closest('.kt-page-intro, .v54-hero, [hidden], [aria-hidden="true"]') && heading.textContent.trim(),
+   );
+   if ((intro || firstSection) && headings.length > 1) {
+     addPageHighlights(intro, firstSection, headings.slice(0, 8));
+   }
+   const progress = document.createElement('div');
+   progress.className = 'kt-page-progress';
+   progress.setAttribute('aria-hidden', 'true');
+   main.before(progress);
+   observePageMotion(main, headings);
+ }
+ });
+
+ function observePageMotion(main, headings) {
+   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+
+   const observer = new IntersectionObserver(entries => {
+     for (const { isIntersecting, target } of entries) {
+       if (!isIntersecting) continue;
+       target.classList.add('kt-motion-visible');
+       observer.unobserve(target);
+     }
+   }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+
+   const cards = [...main.querySelectorAll('.luxury-card, .v54-project, .v54-career, .kt-work-card')];
+   const targets = new Set([
+     ...cards.filter(card => !cards.some(other => other !== card && other.contains(card))),
+     ...headings.filter(heading => !cards.some(card => card.contains(heading))),
+   ]);
+   for (const target of targets) {
+     target.classList.add('kt-scroll-reveal');
+     observer.observe(target);
+   }
+ }
+
+ function addPageHighlights(intro, firstSection, headings) {
+   const titles = headings.map((heading, i) => {
+     if (!heading.id) {
+       let id = 'portfolio-highlight-' + (i + 1);
+       while (document.getElementById(id)) id += '-section';
+       heading.id = id;
+       heading.classList.add('kt-highlight-target');
+     }
+     return { id: heading.id, title: heading.textContent.replace(/\s+/g, ' ').trim() };
+   });
+
+   const panel = document.createElement('section');
+   panel.className = 'kt-page-highlights';
+   panel.setAttribute('aria-label', 'Page highlights');
+   panel.innerHTML = `
+     <div class="kt-scene-lights" aria-hidden="true"></div>
+     <div class="kt-scene-orbits" aria-hidden="true"></div>
+     <div class="kt-highlight-content">
+       <p class="kt-highlight-label">Page highlights</p>
+       <a class="kt-highlight-link"><span></span><span aria-hidden="true">↗</span></a>
+     </div>
+     <div class="kt-highlight-controls" role="group" aria-label="Highlight controls">
+       <button type="button" class="kt-highlight-play"></button>
+       <button type="button" class="kt-highlight-prev" aria-label="Previous highlight">←</button>
+       <button type="button" class="kt-highlight-next" aria-label="Next highlight">→</button>
+     </div>
+     <div class="kt-highlight-counter" aria-live="off"></div>
+     <div class="kt-highlight-timer" aria-hidden="true"></div>`;
+   if (intro) intro.after(panel);
+   else firstSection.before(panel);
+
+   const link = panel.querySelector('.kt-highlight-link');
+   const counter = panel.querySelector('.kt-highlight-counter');
+   const play = panel.querySelector('.kt-highlight-play');
+   const preference = matchMedia('(prefers-reduced-motion: reduce)');
+   const colors = ['#ef9465', '#9f86ed', '#69c1ad', '#77a9f2', '#e8a4ba'];
+   const duration = 4800;
+   let index = 0;
+   const supportsPlayback = 'IntersectionObserver' in window;
+   let enabled = supportsPlayback && !preference.matches;
+   let visible = false;
+   let timer;
+
+   function render() {
+     const highlight = titles[index];
+     panel.style.setProperty('--kt-scene-color', colors[index % colors.length]);
+     link.href = '#' + encodeURIComponent(highlight.id);
+     // Replacing the text node's wrapper restarts the reveal without replacing the focused link.
+     const title = document.createElement('span');
+     title.className = 'kt-highlight-title';
+     title.textContent = highlight.title;
+     link.firstElementChild.replaceWith(title);
+     counter.textContent = (index + 1) + ' / ' + titles.length;
+     const timerTrack = panel.querySelector('.kt-highlight-timer');
+     timerTrack.replaceWith(timerTrack.cloneNode());
+   }
+
+   function updatePlayback() {
+     clearTimeout(timer);
+     const running = enabled && visible && !document.hidden && !preference.matches;
+     panel.dataset.playing = String(running);
+     play.hidden = preference.matches || !supportsPlayback;
+     play.textContent = enabled ? 'Pause' : 'Play';
+     play.setAttribute('aria-label', enabled ? 'Pause highlights' : 'Play highlights');
+     counter.setAttribute('aria-live', running ? 'off' : 'polite');
+     if (running) {
+       timer = setTimeout(() => {
+         index = (index + 1) % titles.length;
+         render();
+         updatePlayback();
+       }, duration);
+     }
+   }
+
+   function select(offset) {
+     enabled = false;
+     index = (index + offset + titles.length) % titles.length;
+     updatePlayback();
+     render();
+   }
+
+   play.addEventListener('click', () => {
+     enabled = !enabled;
+     updatePlayback();
+   });
+   panel.querySelector('.kt-highlight-prev').addEventListener('click', () => select(-1));
+   panel.querySelector('.kt-highlight-next').addEventListener('click', () => select(1));
+   link.addEventListener('focus', () => {
+     enabled = false;
+     updatePlayback();
+   });
+
+   preference.addEventListener('change', () => {
+     enabled = supportsPlayback && !preference.matches;
+     updatePlayback();
+   });
+   document.addEventListener('visibilitychange', updatePlayback);
+
+   if (supportsPlayback) {
+     const observer = new IntersectionObserver(([entry]) => {
+       visible = entry.intersectionRatio >= 0.35;
+       updatePlayback();
+     }, { threshold: 0.35 });
+     observer.observe(panel);
+   }
+   render();
+   updatePlayback();
+ }
+})();
