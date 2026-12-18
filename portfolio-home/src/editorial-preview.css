@@ -251,7 +251,11 @@
 .kt-morph :focus-visible { outline-color: #efbd85; }
 .kt-morph-scroll { display: none; }
 @media (min-height: 575px) and (prefers-reduced-motion: no-preference) {
-  .kt-morph-track { padding-bottom: clamp(620px,112svh,1100px); }
+  .kt-morph-track::after {
+    content: "";
+    display: block;
+    height: clamp(620px, 112svh, 1100px);
+  }
   .kt-morph-panel { position: sticky; top: 22px; }
   .kt-morph-scroll { display: flex; align-items: center; justify-content: end; gap: 5px; margin: 0; padding: 0 12px 8px; color: #bacabd; font-size: .75rem; }
 }
