@@ -1,7 +1,8 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import { WorksWheel } from './works-wheel'
-import { SoundControl } from './sound-control'
+import { EditorialHero, EditorialIndex } from './editorial-hero'
+import { PortfolioMorph } from './portfolio-morph'
 import { SmartfinScrollDemo } from './smartfin-scroll-demo'
 import {ArrowUpRight,Menu,X,Moon,Sun,Code,BriefcaseBusiness,Mail} from 'lucide-react'
 
@@ -57,32 +58,8 @@ export function Elias({name={first:'Krish',last:'Trivedi'},portrait='assets/kris
   </dialog>
   <div className="story-progress" aria-hidden="true" />
   <main id="top" tabIndex={-1}>
-   <section className="cinema-hero" aria-label="Introduction">
-    <div className="cinema-stage">
-     <figure className="cinema-portrait">
-      <div className="cinema-orbit" aria-hidden="true" />
-      <div className="cinema-portrait-frame" aria-hidden="true" />
-      <img className="cinema-sketch" src={portrait} alt="" width="675" height="900" decoding="async" />
-      <img className="cinema-photo" src={portrait} alt={`Portrait of ${name.first} ${name.last}`}
-       width="675" height="900" fetchPriority="high" decoding="async" />
-      <div className="cinema-sweep" aria-hidden="true" />
-     </figure>
-     <div className="cinema-copy">
-      <p className="cinema-eyebrow">AI developer &amp; full-stack engineer</p>
-      <h1 aria-label={name.first + ' ' + name.last}>
-       <span>{name.first}</span><span>{name.last}<b>.</b></span>
-      </h1>
-      <p className="cinema-intro">I build AI and automation for real-world workflows.</p>
-     </div>
-    </div>
-    <div className="cinema-footer">
-     <div className="cinema-links">
-      <a className="cinema-primary" href="#smartfin-demo">Explore my work <ArrowUpRight size={17} aria-hidden="true" /></a>
-      <a className="cinema-cv" href="Krish-Trivedi-Resume.pdf" download>Download CV</a>
-     </div>
-     <SoundControl />
-    </div>
-   </section>
+   <EditorialHero first={name.first} last={name.last} portrait={portrait} />
+   <PortfolioMorph portrait={portrait} items={items} />
    <SmartfinScrollDemo />
    {items.length > 0 && (
     <section className="selected" id="selected-work" aria-labelledby="selected-title" tabIndex={-1}>
@@ -99,6 +76,7 @@ export function Elias({name={first:'Krish',last:'Trivedi'},portrait='assets/kris
      <a className="recruiter-shortcut" href="recruiter.html">Recruiter overview <ArrowUpRight size={16} aria-hidden="true" /></a>
     </section>
    )}
+   {items.length > 0 && <EditorialIndex items={items} />}
    <section className="story-contact" aria-labelledby="story-contact-title">
     <div>
      <h2 id="story-contact-title">Have a project in mind?</h2>
