@@ -1,9 +1,7 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import { WorksWheel } from './works-wheel'
-import { EditorialHero, EditorialIndex } from './editorial-hero'
-import { PortfolioMorph } from './portfolio-morph'
-import { SmartfinScrollDemo } from './smartfin-scroll-demo'
+import { EditorialHero } from './editorial-hero'
 import {ArrowUpRight,Menu,X,Moon,Sun,Code,BriefcaseBusiness,Mail} from 'lucide-react'
 
 export type Project={name:string;type:string;description:string;image:string;href:string;stack:string;role?:string;shortName?:string}
@@ -59,8 +57,6 @@ export function Elias({name={first:'Krish',last:'Trivedi'},portrait='assets/kris
   <div className="story-progress" aria-hidden="true" />
   <main id="top" tabIndex={-1}>
    <EditorialHero first={name.first} last={name.last} portrait={portrait} />
-   <PortfolioMorph portrait={portrait} items={items} />
-   <SmartfinScrollDemo />
    {items.length > 0 && (
     <section className="selected" id="selected-work" aria-labelledby="selected-title" tabIndex={-1}>
      <div className="selected-heading">
@@ -76,7 +72,6 @@ export function Elias({name={first:'Krish',last:'Trivedi'},portrait='assets/kris
      <a className="recruiter-shortcut" href="recruiter.html">Recruiter overview <ArrowUpRight size={16} aria-hidden="true" /></a>
     </section>
    )}
-   {items.length > 0 && <EditorialIndex items={items} />}
    <section className="story-contact" aria-labelledby="story-contact-title">
     <div>
      <h2 id="story-contact-title">Have a project in mind?</h2>

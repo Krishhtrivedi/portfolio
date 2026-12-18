@@ -26,7 +26,7 @@ export function EditorialHero({first, last, portrait}: {first: string; last: str
         <p className="kt-editorial-eyebrow">AI developer &amp; full-stack engineer</p>
         <h1 id="kt-editorial-title"><span>{first}</span><span>{last}</span></h1>
         <p>Building AI and automation for the work people do every day.</p>
-        <a className="kt-editorial-primary" href="#project-story">Explore projects <ArrowDown size={17} aria-hidden="true" /></a>
+        <a className="kt-editorial-primary" href="#selected-work">Explore projects <ArrowDown size={17} aria-hidden="true" /></a>
       </div>
       <figure className="kt-editorial-art">
         <img src={portrait} alt={`Portrait of ${first} ${last}`} width="675" height="900" fetchPriority="high" decoding="async" />
