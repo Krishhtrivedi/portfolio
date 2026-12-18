@@ -1,6 +1,8 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
-import { ProjectFilmstrip } from './project-filmstrip'
+import { WorksWheel } from './works-wheel'
+import { SoundControl } from './sound-control'
+import { SmartfinScrollDemo } from './smartfin-scroll-demo'
 import {ArrowUpRight,Menu,X,Moon,Sun,Code,BriefcaseBusiness,Mail} from 'lucide-react'
 
 export type Project={name:string;type:string;description:string;image:string;href:string;stack:string;role?:string;shortName?:string}
@@ -55,32 +57,45 @@ export function Elias({name={first:'Krish',last:'Trivedi'},portrait='assets/kris
   </dialog>
   <div className="story-progress" aria-hidden="true" />
   <main id="top" tabIndex={-1}>
-   <section className="hero" aria-label="Introduction">
-    <div className="hero-scene" aria-hidden="true">
-     <div className="hero-halo" />
-     <div className="hero-haze" />
-    </div>
-    <div className="hero-copy">
-     <p className="availability"><span/>Available for opportunities</p>
-     <h1 aria-label={name.first+' '+name.last}><span>{name.first}</span><span>{name.last}<b>.</b></span></h1>
-     <div className="hero-intro"><h2>Building intelligent systems<br className="desktop-break"/> for real-world impact.</h2><p>AI developer &amp; full-stack engineer creating useful automation and digital experiences.</p></div>
-     <div className="hero-buttons"><a className="pill solid" href="#selected-work">Explore my work <ArrowUpRight size={17}/></a><a className="pill soft" href="Krish-Trivedi-Resume.pdf" download>Download CV</a></div>
-    </div>
-    <figure className="hero-portrait">
-     <div className="hero-portrait-crop">
-      <img src={portrait} alt={`Portrait of ${name.first} ${name.last}`} width="675" height="900"
-       fetchPriority="high" decoding="async" />
+   <section className="cinema-hero" aria-label="Introduction">
+    <div className="cinema-stage">
+     <figure className="cinema-portrait">
+      <div className="cinema-orbit" aria-hidden="true" />
+      <div className="cinema-portrait-frame" aria-hidden="true" />
+      <img className="cinema-sketch" src={portrait} alt="" width="675" height="900" decoding="async" />
+      <img className="cinema-photo" src={portrait} alt={`Portrait of ${name.first} ${name.last}`}
+       width="675" height="900" fetchPriority="high" decoding="async" />
+      <div className="cinema-sweep" aria-hidden="true" />
+     </figure>
+     <div className="cinema-copy">
+      <p className="cinema-eyebrow">AI developer &amp; full-stack engineer</p>
+      <h1 aria-label={name.first + ' ' + name.last}>
+       <span>{name.first}</span><span>{name.last}<b>.</b></span>
+      </h1>
+      <p className="cinema-intro">I build AI and automation for real-world workflows.</p>
      </div>
-     <img className="hero-portrait-signature" src="assets/logo-kt-light.svg" alt="" width="38" height="20" />
-    </figure>
+    </div>
+    <div className="cinema-footer">
+     <div className="cinema-links">
+      <a className="cinema-primary" href="#smartfin-demo">Explore my work <ArrowUpRight size={17} aria-hidden="true" /></a>
+      <a className="cinema-cv" href="Krish-Trivedi-Resume.pdf" download>Download CV</a>
+     </div>
+     <SoundControl />
+    </div>
    </section>
+   <SmartfinScrollDemo />
    {items.length > 0 && (
     <section className="selected" id="selected-work" aria-labelledby="selected-title" tabIndex={-1}>
      <div className="selected-heading">
       <h2 id="selected-title">Selected work</h2>
       <a href="projects.html">All projects <ArrowUpRight size={16} aria-hidden="true" /></a>
      </div>
-     <ProjectFilmstrip items={items} />
+     <WorksWheel label="Project wheel" items={items.map(project => ({
+      title: project.name,
+      image: project.image,
+      href: project.href,
+      description: project.description,
+     }))} />
      <a className="recruiter-shortcut" href="recruiter.html">Recruiter overview <ArrowUpRight size={16} aria-hidden="true" /></a>
     </section>
    )}

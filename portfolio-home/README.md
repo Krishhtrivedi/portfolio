@@ -6,7 +6,7 @@ From this directory, run:
 
 ```sh
 mkdir -p public/assets public/css
-cp ../assets/{krish-avatar.webp,logo-kt-light.svg,krish-trivedi-logo-canvas.svg,hpad-preview.webp,kisanmitra-preview.svg,smartfin-preview.svg,whiteswan-preview.webp} public/assets/
+cp ../assets/{krish-avatar.webp,logo-kt-light.svg,krish-trivedi-logo-canvas.svg,hpad-preview.webp,kisanmitra-preview.svg,smartfin-preview.svg,whiteswan-preview.webp,kt-opening-theme.wav} public/assets/
 cp ../css/kt-navigation.css public/css/
 npm ci
 npm run dev
