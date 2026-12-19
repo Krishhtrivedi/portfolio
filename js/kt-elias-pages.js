@@ -61,7 +61,7 @@
      heading => !heading.closest('.kt-page-intro, .v54-hero, [hidden], [aria-hidden="true"]') && heading.textContent.trim(),
    );
    if ((intro || firstSection) && headings.length > 1) {
-     addPageHighlights(intro, firstSection, headings.slice(0, 8));
+     addPageHighlights(intro, firstSection, headings);
    }
    const progress = document.createElement('div');
    progress.className = 'kt-page-progress';
