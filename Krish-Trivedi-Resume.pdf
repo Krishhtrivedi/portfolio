@@ -1,74 +1,76 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<<
-/F1 2 0 R /F2 3 0 R
->>
+<< /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
->>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
 endobj
 4 0 obj
-<<
-/Contents 8 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 7 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<<
-/PageMode /UseNone /Pages 7 0 R /Type /Catalog
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<<
-/Author (Krish Trivedi) /CreationDate (D:20261216180023+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261216180023+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (Krish Trivedi \204 Resume) /Trapped /False
->>
+<< /Length 3654 >>
+stream
+BT /F2 20 Tf 40 786.9 Td (KRISH TRIVEDI) Tj ET
+BT /F1 9.5 Tf 40 770.9 Td (AI Developer \267 Intelligent Applications \267 Systems Engineer) Tj ET
+BT /F1 8 Tf 40 757.9 Td (Ahmedabad, Gujarat, India | krish.trivedi28@gmail.com | +91 8849213790) Tj ET
+BT /F1 8 Tf 40 746.9 Td (krishtrivedi.in | github.com/Krishhtrivedi) Tj ET
+BT /F2 10 Tf 40 724.9 Td (PROFESSIONAL SUMMARY) Tj ET
+BT /F1 8.5 Tf 40 711.9 Td (B.Tech IT student and AI developer with experience in AI/ML workflows, full-stack cloud applications and enterprise IT) Tj ET
+BT /F1 8.5 Tf 40 699.9 Td (infrastructure. Smart India Hackathon 2025 finalist for KisanMitra AI Krishi Officer. Builds and maintains commercial web) Tj ET
+BT /F1 8.5 Tf 40 687.9 Td (platforms deployed on Render.) Tj ET
+BT /F2 10 Tf 40 665.9 Td (WORK EXPERIENCE) Tj ET
+BT /F2 8.5 Tf 40 650.9 Td (HPA Design \(HPAD\) | AI \226 Account Executive | Dec 2026 \226 Present) Tj ET
+BT /F1 8.5 Tf 40 638.9 Td (\225 AI solutions and account-facing technical work.) Tj ET
+BT /F2 8.5 Tf 40 623.9 Td (White Swan Holidays | Technology, Business Development & Operations | Aug 2025 \226 Dec 2026) Tj ET
+BT /F1 8.5 Tf 40 611.9 Td (\225 Architected and managed a multi-page customer booking portal on Render.) Tj ET
+BT /F1 8.5 Tf 40 599.9 Td (\225 Developed WhatsApp lead routing and supported digital operations, SEO and client workflows.) Tj ET
+BT /F2 8.5 Tf 40 584.9 Td (Arterius Solutions | Technical Engineer | May 2025 \226 Aug 2025) Tj ET
+BT /F1 8.5 Tf 40 572.9 Td (\225 Configured Sophos firewalls, NAT rules and VPN routing.) Tj ET
+BT /F1 8.5 Tf 40 560.9 Td (\225 Administered Microsoft 365 and Exchange; supported DNS, SSL, patch management and hardware.) Tj ET
+BT /F2 10 Tf 40 538.9 Td (SELECTED PROJECTS) Tj ET
+BT /F2 8.5 Tf 40 523.9 Td (SmartFin AI \226 Finance & Office Automation) Tj ET
+BT /F1 8.5 Tf 40 511.9 Td (Built a finance workflow platform with GST and bank reconciliation, Excel processing and ledger automation. Stack: FastAPI,) Tj ET
+BT /F1 8.5 Tf 40 499.9 Td (React, PostgreSQL, Docker.) Tj ET
+BT /F2 8.5 Tf 40 484.9 Td (KisanMitra \226 AI Krishi Officer \(SIH 2025 Finalist\)) Tj ET
+BT /F1 8.5 Tf 40 472.9 Td (Multilingual agricultural assistance with voice and crop disease diagnostics. Stack: Python, FastAPI, Gemini Vision, Whisper.) Tj ET
+BT /F2 8.5 Tf 40 457.9 Td (HPAD Travel Management System) Tj ET
+BT /F1 8.5 Tf 40 445.9 Td (Corporate travel and site-visit workflow platform. Stack: Next.js, React, Supabase, Render.) Tj ET
+BT /F2 8.5 Tf 40 430.9 Td (Loan Default Prediction Model) Tj ET
+BT /F1 8.5 Tf 40 418.9 Td (Credit risk machine learning project using ROC-AUC evaluation and SMOTE class balancing. Stack: Python, Scikit-learn,) Tj ET
+BT /F1 8.5 Tf 40 406.9 Td (XGBoost, Streamlit.) Tj ET
+BT /F2 10 Tf 40 384.9 Td (EDUCATION & CERTIFICATIONS) Tj ET
+BT /F1 8.5 Tf 40 371.9 Td (B.Tech Information Technology \227 JG University, Ahmedabad | Expected graduation: 2028) Tj ET
+BT /F1 8.5 Tf 40 359.9 Td (Diploma Information Technology \227 L.J. University, Ahmedabad | 6.33 CGPA) Tj ET
+BT /F1 8.5 Tf 40 347.9 Td (AWS Certified Cloud Practitioner \227 Amazon Web Services) Tj ET
+BT /F2 10 Tf 40 325.9 Td (TECHNICAL SKILLS) Tj ET
+BT /F1 8.5 Tf 40 312.9 Td (AI & programming: Python, JavaScript, SQL, LangChain, RAG, PyTorch, Scikit-learn, XGBoost) Tj ET
+BT /F1 8.5 Tf 40 300.9 Td (Web & cloud: Next.js, React, FastAPI, Node.js, Express, Supabase, PostgreSQL, Tailwind CSS, Render) Tj ET
+BT /F1 8.5 Tf 40 288.9 Td (Infrastructure: Sophos, Microsoft 365, DNS/SSL, Linux, Git) Tj ET
+BT /F1 8.5 Tf 40 276.9 Td (Data & automation: Playwright, Scrapy, BeautifulSoup, Pandas, NumPy, WhatsApp Business API) Tj ET
+endstream
 endobj
 7 0 obj
-<<
-/Count 1 /Kids [ 4 0 R ] /Type /Pages
->>
-endobj
-8 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2234
->>
-stream
-Gatm;;0/3t&q801kbj[=:*p#f,ir?u8D$rofig\)h($0u@>#sK(iC1lk\>VFomjirO\%H+WU)qQ\pO;NqWi#4#5Bprs'Yuu/q>nD-C>PO>;1iP&:u3Q_5mUM1653@#;Da:`agiqi#?pY(ef^^3<<VDSd]HL%!,t<0-K:VB[(?5fFT<Ag]G[M`[s]MmTjZFrZq]:`CFj\p^Mi$&H#0_qu]/j4*=#0Vq-)HR\3Sp1r.uWgX4lMo8*\jPR"KeTC)dCoRV%F;$j^t1PS>u.-E.YW<,$%3"(RP,0d1#rZP?"ah^V[Q;T1o_]0.i@=ArMBcE(ma#%oQ3i\%^mhVKX%#2>dBLM8Ze;&tA1Qb)u1"_9op`&WIbBJ](m"%XMRf"3SKQ/4N$/YRR'Wk/c;p2Pgdm4kUNjr0)F*tr7.6\V*[4C\;CN$BJc2)>@+jERt$QGX=,7GY&B;iRmK7d`oC@oc%^2C/WDf3i`hd>/D]1_WXXB+cOY:eGPG[ad9Y"b_KfKmesb+X=6R5ib(s5Q-?';gLeqR8.b*Pjf^T]$@r!T^8:1]p8e!HKH#33pRE!W@V:N2@a%9Ur_>ZWb4PaSRP*qn*HoK(H<ROmjDY/rBp*Rn)0XR\hjX*)gr[T<ZGbXX(H?7ApPb%Ib#TeIgh7ZprP?UgOWc_-<3<c>j(m+lS=?,[E,NM2nusNkrt`b<dZfGZQR?<Gmp6WPZCi&EAGdO:_tLHIkQHEMCf(&j2m+(C(iZHJHk(6;*kON1;dA0;64[S';[mJ$-K0_RlCbSR/S<XO@o-Zu9,JJQ[eOl/[,H6I.`j./8.P_PQ0A,)7/=6;o'C>f;C]jtau_cgt<s'$ZQjE.`6lUAHmZ79j8CCS@u7--btRc;UAS4Jri;_lf#.=LD$H8c(X-Tm(:4a5G*:T-mSD@Kh3Q@XS\W_%f&Tn/I$LXopK\mY&)_BagDk$;'ajoo^;keQOOLpp;7q7th(@8H_p*9#%Pmj[H&ki%ks4:!r*l"SKV*DT\kDc?/cK]'8;-BKH-L51:_/&cRXu4VslWXN83o]VpB3J]9J,NOn/2.ro<s=_$2(lI[qJ^E1[g8@L->?&12uCaX8Q!(lp<F3NmV)h9J!XigS%qRX],.=?#tYS;54C-*p]8s,%6!o"TXDgGd-*D'c;T,*1QCEGk6Q[Qr26?TASPgo!.,;RsdPcN*"%&^4t]LX)kDs>LJD[tDPhW'mYl.<A9_r>;3U(l\[;Xu>%i&/nfi:TrbOW[b$-.=rn)N9Zl5OMc6HVS`:'R@WlljGkI\uME(oVun:pd#5?*D,]cdSQ__j/e3KYJI+V1+>Oh\@RtdNFFFAd[U^"P4!.)i>c'e]3b-!k-:U*`0k-fEYV74s+-,sMt$^-SRXW:gUVQCA[cto<O#==,2Dni`FW&ukJo3$qcd]dA#HFl5DYW-&NUBP9'\.N$l>j",aL""*t#!^@,c0F-kXsR4U=c^;D"`d:el((E+Zn:+AOZ9/Bf%med">YoG^ojK'H6hO";s3`TEJ!ho!;Kr(<6f>e>%_,f,Ll3ngN%2+)T-0m!ie=(Zh,,cV`um]NR/au4t0na$;*UV8=H-EYnlM_[Jk`#dV!(E(NV3UQjf<&Crem;oosT1aa!add5TdR=Z^&IW_M_Fd4\GK)?SrktVfV)L3t>le!W4Z3E_1fC@:!1B-/KG:%umXV$2Oj2/;bl'3tqET:&8k>@uIruEL3!:Ac;3!VV?FQu5D"^5>cdZ*3qGCu+]QbfcrchX=8eTEK-Of^eqVITQf3P';2CEhcoXt!TR2b(AJs&@i2SnC#;17nL6h\lCn_iIhni.7a5;El$RnB^&=s`i]:+\hIU"7[j3/7/Dn0,c):*S_<Q>Q=eS8p_sBZ`UqQ6`IqHE/?4dYn^=\9`4N]0Sd_RJ3QJhK[VdA(W]`0%TG^J*n[+AlL7gAJjF.>cH9ebE6Mja!LXfO)@;`LQR"ZGMlEqJ4c8SJn.X2`VP`8-1GN5f16<TA$6ZkALBDfa*DS!\#77@-b+^Zn$T;a`%o.E&AS0%5BV7b-P+-+--LB^l%Zmil#4#J'bU,`]te6/#R'Q-:C7\o"aCY3SaY1\id8Q6;a#!OeMW4dGltU54&b"%g@e&L&B=GQ"_?cm[0WC`A+A)-I3OnjN:)0Y#5@f'qkb?WQRj`&?lrsXcT*A1i'AG4UJlI#jKOt%hWarmP%8loV"b;O(>K]pL1`k.,^P+sP4bOK\5bDe->)EIJ)JlW!I/0A0`~>endstream
+<< /Title (Krish Trivedi - Resume) /Author (Krish Trivedi) >>
 endobj
 xref
-0 9
+0 8
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000524 00000 n 
-0000000592 00000 n 
-0000000884 00000 n 
-0000000943 00000 n 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000257 00000 n 
+0000000354 00000 n 
+0000000456 00000 n 
+0000004161 00000 n 
 trailer
-<<
-/ID 
-[<5b3cbe7f4b1b4dde9980becf4d7f119b><5b3cbe7f4b1b4dde9980becf4d7f119b>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 6 0 R
-/Root 5 0 R
-/Size 9
->>
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
 startxref
-3268
+4238
 %%EOF
