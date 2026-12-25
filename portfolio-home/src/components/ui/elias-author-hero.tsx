@@ -80,7 +80,7 @@ export function Elias({name={first:'Krish',last:'Trivedi'},portrait='assets/kris
     <a className="pill solid" href="contact.html">Get in touch <ArrowUpRight size={17} aria-hidden="true" /></a>
    </section>
   </main>
-  <footer><span>© 2026 Krish Trivedi</span><div className="socials"><a href="https://github.com/Krishhtrivedi" aria-label="GitHub"><Code size={19}/></a><a href="https://www.linkedin.com/in/krishhtrivedi" aria-label="LinkedIn"><BriefcaseBusiness size={18}/></a><a href="contact.html" aria-label="Contact"><Mail size={19}/></a></div></footer>
+  <footer><span>© 2026 Krish Trivedi</span><div className="socials"><a href="https://github.com/Krishhtrivedi" aria-label="GitHub"><Code size={19}/></a><a href="https://www.linkedin.com/in/krish-trivedi-149915283" aria-label="LinkedIn"><BriefcaseBusiness size={18}/></a><a href="contact.html" aria-label="Contact"><Mail size={19}/></a></div></footer>
  </>
 }
 export default Elias
