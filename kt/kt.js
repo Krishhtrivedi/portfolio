@@ -205,6 +205,12 @@
     } });
     $$('[data-clip]').forEach(m => gsap.to(m, { clipPath: 'inset(0% 0% 0% 0% round 34px)', opacity: 1, duration: 1.2, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: m, start: 'top 86%', once: true } }));
     $$('[data-chips]').forEach(u => gsap.from(u.children, { opacity: 0, y: 18, scale: .86, duration: .5, stagger: .035, ease: 'back.out(1.8)', clearProps: 'all', scrollTrigger: { trigger: u, start: 'top 90%', once: true } }));
+    /* reading progress, and screens that open up as they arrive */
+    const prog = document.createElement('div'); prog.className = 'prog'; document.body.append(prog);
+    gsap.to(prog, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+    $$('.pcard .media, .ps .media').forEach(m => gsap.fromTo(m, { y: 60, scale: .92, rotationX: 9, transformPerspective: 1400, transformOrigin: '50% 100%' }, { y: 0, scale: 1, rotationX: 0, ease: 'none', scrollTrigger: { trigger: m.parentNode, start: 'top bottom', end: 'top 40%', scrub: true } }));
+    $$('.portrait img').forEach(i => gsap.fromTo(i, { scale: 1.14, transformOrigin: '50% 100%' }, { scale: 1, ease: 'none', scrollTrigger: { trigger: i.parentNode, start: 'top bottom', end: 'top 25%', scrub: true } }));
+    $$('.ph h1').forEach(h => gsap.to(h, { y: -50, ease: 'none', scrollTrigger: { trigger: h.closest('.ph'), start: 'top top', end: 'bottom top', scrub: true } }));
     /* counters */
     $$('[data-n]').forEach(n => {
       const end = +n.dataset.n, suf = n.dataset.s || '', o = { v: 0 }; n.textContent = '0' + suf;

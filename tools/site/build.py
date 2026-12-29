@@ -30,7 +30,7 @@ facts = lambda xs: '<dl class="facts">' + "".join(f"<div><dt>{e(a)}</dt><dd>{b}<
 # ---------------------------------------------------------------- content
 P = {
  "smartfin-ai": dict(
-  name="SmartFin AI", full="SmartFin AI – Finance & Office Automation", kind="Finance automation", img="smartfin", w=1440, h=896, url="smartfin-ai-kg6b.onrender.com", live=SMARTFIN, livet="Open the app", cap="Live app, sign-in screen", c=("#123a5c", "#0a1c30"),
+  name="SmartFin AI", full="SmartFin AI – Finance & Office Automation", kind="Finance automation", img="smartfin", w=1440, h=896, url="smartfin-ai-kg6b.onrender.com", live=SMARTFIN, livet="Open the app", cap="Live app, sign-in screen", c=("#2b3239", "#191a1c"),
   alt="SmartFin AI sign-in screen: Organisational Financial Systems by Design",
   short="GST and bank reconciliation, ledger automation and spreadsheet processing for accounting teams.",
   tags=["FastAPI", "React 18", "TypeScript", "PostgreSQL", "Tailwind CSS", "Docker"],
@@ -40,7 +40,7 @@ P = {
   solution="Designed and deployed an enterprise automation SaaS built to Vichar Vimarsh's architectural systems design. Automates GST invoice matching (with ₹1 tolerance), automated bank BRS tolerance checks, vendor/customer aging ledgers, Excel cleaning pipelines, and a grounded AI copilot.",
   mine="Architected the entire full-stack system: FastAPI backend with 12 REST API modules, 17+ SQLAlchemy models, 5 algorithmic reconciliation engines, single-service multi-stage Docker deployment on Render, and React 18 dashboard."),
  "kisanmitra": dict(
-  name="KisanMitra", full="KisanMitra – AI Krishi Officer", kind="Smart India Hackathon 2025 finalist", img="kisanmitra", w=1440, h=900, url=None, live=None, livet=None, cap="Interface mockup with sample content", c=("#1f5b35", "#0c2a1e"),
+  name="KisanMitra", full="KisanMitra – AI Krishi Officer", kind="Smart India Hackathon 2025 finalist", img="kisanmitra", w=1440, h=900, url=None, live=None, livet=None, cap="Interface mockup with sample content", c=("#2e3527", "#191b16"),
   alt="Mockup of KisanMitra on two phones: photographing a crop leaf, and a sample conversation about leaf blight",
   short="A voice and vision assistant that helps farmers understand crop disease in Hindi, Gujarati or English.",
   tags=["Python", "FastAPI", "Gemini Vision", "Whisper AI", "LangChain"],
@@ -50,7 +50,7 @@ P = {
   solution="Engineered an end-to-end voice and vision platform where farmers photograph infected leaves and receive automated, multimodal pathology diagnostics in Hindi, Gujarati, or English.",
   mine="Designed the FastAPI inference microservice, orchestrated Gemini 1.5 Flash Vision for leaf pathology segmentation, and integrated Whisper AI audio pipelines with Twilio Voice for phone accessibility."),
  "hpad-travel": dict(
-  name="HPAD Travel", full="HPAD Travel Management System", kind="Corporate travel workflow", img="hpad-travel", w=1280, h=800, url="hpad-travel-jyxx.onrender.com", live=HPADT, livet="Open sign-in page", cap="Live app, sign-in screen", c=("#493d51", "#1f1826"),
+  name="HPAD Travel", full="HPAD Travel Management System", kind="Corporate travel workflow", img="hpad-travel", w=1280, h=800, url="hpad-travel-jyxx.onrender.com", live=HPADT, livet="Open sign-in page", cap="Live app, sign-in screen", c=("#373039", "#1c191d"),
   alt="HPAD Travel Management Portal sign-in screen",
   short="One portal for flight and site-visit requests, approvals and reports at Hiren Patel Architect.",
   tags=["Next.js 15", "React 19", "TypeScript", "Supabase", "PostgreSQL", "Render"],
@@ -60,7 +60,7 @@ P = {
   solution="Built a role-based portal for Employees, Admins and Super Admins, with approvals, notifications, travel history and reports.",
   mine="Architected Next.js 15 App Router frontend with React 19 server components, configured Supabase PostgreSQL with strict Row-Level Security policies, and deployed the continuous production pipeline on Render."),
  "white-swan": dict(
-  name="White Swan Holidays", full="White Swan Holidays Digital Platform", kind="Travel website", img="whiteswan", w=1440, h=740, url="whiteswanholidays.onrender.com", live=SWAN, livet="Visit the website", cap="Live website, homepage", c=("#5a3d1b", "#20180f"),
+  name="White Swan Holidays", full="White Swan Holidays Digital Platform", kind="Travel website", img="whiteswan", w=1440, h=740, url="whiteswanholidays.onrender.com", live=SWAN, livet="Visit the website", cap="Live website, homepage", c=("#41331f", "#1d1914"),
   alt="White Swan Holidays homepage: Craft Your Sunlit Journey, Anywhere in the World",
   short="Trip discovery, inquiries and quotations for a travel agency, with WhatsApp routing to consultants.",
   tags=["JavaScript", "Node.js", "Express", "CSS", "Render"],
@@ -156,7 +156,7 @@ def pcard(k):
     p = P[k]; live = ext(p["live"], p["livet"]) if p["live"] else ""
     return f'''<article class="pcard" style="--c1:{p["c"][0]};--c2:{p["c"][1]}">
 <a class="media" href="{{r}}projects/{k}.html" data-view aria-label="{e(p["name"])} case study">{shot(p)}<p class="cap">{p["cap"]}</p></a>
-<div class="info"><p class="kind">{p["kind"]}</p><h3 class="d3">{e(p["full"]).replace(" – ", "&nbsp;– ")}</h3><p>{e(p["short"])}</p>{tags(p["tags"])}
+<div class="info"><p class="kind">{p["kind"]}</p><h3 class="d3">{e(p["full"]).replace(" – ", "&nbsp;– ")}</h3><p>{e(p["short"])}</p>{tags(p["tags"])}<p class="role"><b>My role</b>{e(CASE[k]["glance"][1][1])}</p>
 <div class="btns"><a class="btn pri" href="{{r}}projects/{k}.html">Read the case study</a>{live}</div></div></article>'''
 
 def job(j, full=True, h="h3"):
@@ -205,7 +205,8 @@ def home():
 <div class="hero-stage"><div class="hero-sun"></div><div class="hero-me"><img src="{{r}}kt/img/krish.webp" srcset="{{r}}kt/img/krish-sm.webp 450w, {{r}}kt/img/krish.webp 675w" sizes="(max-width:760px) 80vw, 45vw" width="675" height="900" alt="Portrait of Krish Trivedi" fetchpriority="high"></div></div>
 <div class="hero-copy"><p>AI developer and systems architect in Ahmedabad, building AI and automation for the work people do every day.</p><div class="btns"><a class="btn pri" href="#work">See my work</a><a class="btn" href="{{r}}{PDF}" download>Download resume</a></div></div></section>
 <section class="sec wrap about-grid" id="about"><p class="state" data-read>My background in IT operations shaped how I build software. I focus on tools that fit into real workflows, from accounting reconciliation to travel approvals and local-language crop assistance.</p>
-<div class="about-foot"><p class="mute" data-r>I am an AI developer and systems engineer based in Ahmedabad, India. I have worked from training predictive machine learning models and orchestrating multi-agent LLM systems to configuring enterprise firewalls and managing cloud servers.</p><div class="btns" data-r><a class="btn" href="{{r}}about.html">More about me</a></div></div></section>
+<div class="glass spot about-card" data-r><p>I am an AI developer and systems engineer based in Ahmedabad, India. I have worked from training predictive machine learning models and orchestrating multi-agent LLM systems to configuring enterprise firewalls and managing cloud servers.</p>
+{facts([("Now", "AI – Account Executive, HPAD"), ("Also running", "Helion Enterprise"), ("Studying", "B.Tech IT, JG University"), ("Certified", "AWS Cloud Practitioner")])}<div class="btns"><a class="btn" href="{{r}}about.html">More about me</a></div></div></section>
 {film()}
 <section class="wrap sec" aria-label="In numbers" style="padding-bottom:0"><div class="nums">
 <div class="num" data-r><b data-n="7">7</b><p>projects and case studies on this site</p></div><div class="num" data-r><b data-n="12">12</b><p>REST API modules behind SmartFin AI</p></div>
@@ -220,7 +221,7 @@ def home():
 
 def film():
     figs = "".join(f'<figure>{pic(P[k]["img"], "", P[k]["w"], P[k]["h"], sizes="100vw")}<figcaption><b>{e(P[k]["name"])}</b><span>{P[k]["cap"]}</span></figcaption></figure>' for k in ("kisanmitra", "white-swan", "hpad-travel", "smartfin-ai"))
-    lid = f'<svg class="film-lid" preserveAspectRatio="none"><path fill="#071a1e" fill-rule="evenodd" d="M-6000 -6000H6600V6600H-6000ZM218 34h27v133h-27z{LOGO_D}"/></svg>'
+    lid = f'<svg class="film-lid" preserveAspectRatio="none"><path fill="var(--bg)" fill-rule="evenodd" d="M-6000 -6000H6600V6600H-6000ZM218 34h27v133h-27z{LOGO_D}"/></svg>'
     return f'<section class="film" aria-hidden="true"><div class="film-in">{figs}{lid}</div></section>'
 
 def projects():
@@ -295,7 +296,7 @@ def resume():
     r = lambda a, b, c, xs, logo="": f'<div class="r"><h3>{logo}{e(a)}</h3><span>{b}</span></div><p>{e(c)}</p>' + (("<ul>" + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul>") if xs else "")
     hl = '<img class="hp-logo" src="{r}img/projects/hpad-logo-white.png" width="565" height="263" alt="HPAD logo" style="margin-bottom:8px">'
     return ph("Resume", "AI Developer · Intelligent Applications · Systems Engineer", f'<div class="btns" data-r><a class="btn pri" href="{{r}}{PDF}" download>Download PDF</a><button class="btn" type="button" onclick="print()">Print</button><button class="btn" type="button" data-copy="{SITE}resume.html">Copy resume link</button></div>') + f'''<div class="wrap sec" style="padding-top:0"><article class="cv">
-<p style="font-size:2.2rem;font-weight:820;color:#14262a;line-height:1.1">Krish Trivedi</p><p>Ahmedabad, Gujarat, India<br>{MAIL}<br>{TEL}<br>github.com/Krishhtrivedi<br>krishtrivedi.in</p>
+<p style="font-size:2.2rem;font-weight:820;color:#221d17;line-height:1.1">Krish Trivedi</p><p>Ahmedabad, Gujarat, India<br>{MAIL}<br>{TEL}<br>github.com/Krishhtrivedi<br>krishtrivedi.in</p>
 <h2>Professional summary</h2><p>Ambitious AI Developer and Information Technology engineer with cross-functional expertise across modern Artificial Intelligence, Machine Learning pipelines, full-stack cloud applications (Next.js, FastAPI, Supabase), and hardened IT infrastructure (firewalls, Microsoft 365, network governance). Finalist at Smart India Hackathon (SIH 2025) for KisanMitra AI Krishi Officer. Proven record designing and maintaining commercial platforms on Render.</p>
 <h2>Work experience</h2>{r("AI – Account Executive", "Dec 2026 – Present", "Hiren Patel Architect (HPAD)", ["AI solutions and account-facing technical work."], hl)}
 {r("Technology, Business Development & Operations", "Aug 2025 – Dec 2026", "White Swan Holidays, Ahmedabad", ["Architected and managed multi-page client booking engine deployed on Render Cloud web services.", "Engineered automated WhatsApp lead routing workflows, to streamline lead response.", "Directed digital operations, tour package databases, SEO keyword optimization, and client conversions."])}
@@ -326,18 +327,18 @@ def shell(path, title, desc, body, depth, canon, scripts="", absolute=False):
     r = "/" if absolute else ("../" * depth or "./")
     cur = lambda u: ' aria-current="page"' if u == path else ""
     links = "".join(f'<a href="{{r}}{u}"{cur(u)}>{t}</a>' for u, t in NAV)
-    person = {"@context": "https://schema.org", "@type": "Person", "@id": SITE + "#person", "name": "Krish Trivedi", "url": SITE, "image": SITE + "img/og-preview.png", "jobTitle": "AI Developer & Systems Architect", "worksFor": {"@type": "Organization", "name": "Hiren Patel Architect (HPAD)", "url": "https://hpad.co.in/"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "JG University"}, "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "India"}, "sameAs": [GH, LI], "knowsAbout": ["Artificial Intelligence", "Generative AI", "Autonomous Agents", "Full-Stack Development", "Machine Learning", "FastAPI", "Next.js", "Python", "TypeScript", "Docker", "Supabase", "Financial Automation"]}
+    person = {"@context": "https://schema.org", "@type": "Person", "@id": SITE + "#person", "name": "Krish Trivedi", "url": SITE, "image": SITE + "img/og-share.jpg", "jobTitle": "AI Developer & Systems Architect", "worksFor": {"@type": "Organization", "name": "Hiren Patel Architect (HPAD)", "url": "https://hpad.co.in/"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "JG University"}, "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "India"}, "sameAs": [GH, LI], "knowsAbout": ["Artificial Intelligence", "Generative AI", "Autonomous Agents", "Full-Stack Development", "Machine Learning", "FastAPI", "Next.js", "Python", "TypeScript", "Docker", "Supabase", "Financial Automation"]}
     site = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "#website", "name": "Krish Trivedi", "url": SITE, "publisher": {"@id": SITE + "#person"}}
     ld = f'<script type="application/ld+json">{json.dumps([person, site] if path == "index.html" else person, ensure_ascii=False)}</script>'
     pre = '<link rel="preload" as="image" type="image/webp" href="{r}kt/img/krish.webp" imagesrcset="{r}kt/img/krish-sm.webp 450w, {r}kt/img/krish.webp 675w" imagesizes="(max-width:760px) 80vw, 45vw" fetchpriority="high">' if path == "index.html" else ""
     robots = "noindex" if path == "404.html" else "index, follow"
     doc = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="author" content="Krish Trivedi"><meta name="robots" content="{robots}"><meta name="theme-color" content="#071a1e">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="author" content="Krish Trivedi"><meta name="robots" content="{robots}"><meta name="theme-color" content="#161412">
 <link rel="canonical" href="{canon}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Krish Trivedi"><meta property="og:url" content="{canon}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE}img/og-preview.png?v={VER}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Krish Trivedi, AI Developer and Systems Architect">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITE}img/og-preview.png?v={VER}">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="Krish Trivedi"><meta property="og:url" content="{canon}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{SITE}img/og-share.jpg?v={VER}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Krish Trivedi, AI Developer and Systems Architect">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITE}img/og-share.jpg?v={VER}">
 <link rel="icon" type="image/svg+xml" href="{{r}}favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="{{r}}favicon-96x96.png"><link rel="icon" href="{{r}}favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="{{r}}apple-touch-icon.png">
 <script>if(location.hostname==='www.krishtrivedi.in')location.replace('https://krishtrivedi.in'+location.pathname+location.search+location.hash);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{var h=document.documentElement;h.classList.add('anim');try{{if(sessionStorage.getItem('kt_nav')){{h.classList.add('arriving');sessionStorage.removeItem('kt_nav')}}}}catch(e){{}}setTimeout(function(){{if(!window.KT_READY)h.classList.remove('anim','arriving')}},3500)}}</script>
@@ -346,7 +347,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{var h=document.docu
 <header class="top"><div class="wrap top-in"><a class="logo" href="{{r}}index.html" aria-label="Krish Trivedi, home">{LOGO}</a><nav aria-label="Main">{links}</nav><a class="btn" href="{{r}}{PDF}" download>Resume</a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
 <div class="menu" id="menu"><div class="wrap menu-in"><nav class="menu-big" aria-label="All pages"><a href="{{r}}index.html"{cur("index.html")}>Home</a>{links}</nav><div class="menu-side">{"".join(f'<a href="{{r}}{u}"{cur(u)}>{t}</a>' for u, t in MORE)}<a class="txt" href="mailto:{MAIL}">{MAIL}</a></div></div></div>
 <main id="main" tabindex="-1">{body}</main>
-<footer><div class="wrap foot"><div><h2>Krish Trivedi</h2><p style="color:#d9c9b2;max-width:30ch">AI developer and systems architect. Ahmedabad, Gujarat, India.</p></div>
+<footer><div class="wrap foot"><div><h2>Krish Trivedi</h2><p style="color:#d6cab4;max-width:30ch">AI developer and systems architect. Ahmedabad, Gujarat, India.</p></div>
 <div><h2>Pages</h2>{links}</div><div><h2>More</h2>{"".join(f'<a href="{{r}}{u}">{t}</a>' for u, t in MORE)}</div>
 <div><h2>Connect</h2><a href="mailto:{MAIL}">Email</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{LI}" target="_blank" rel="noopener">LinkedIn</a><a href="{GH}" target="_blank" rel="noopener">GitHub</a></div></div>
 <div class="wrap legal"><p>© 2026 Krish Trivedi</p><button type="button" data-top>Back to top</button></div><p class="giant" aria-hidden="true">KRISH TRIVEDI</p></footer>
@@ -356,7 +357,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{var h=document.docu
     return doc.replace("{r}", r)
 
 T = " — Krish Trivedi | AI Developer & Systems Architect"
-LABJS = '<link rel="stylesheet" href="{r}src/shaders/threeui.css"><script defer src="{r}kt/lab.js"></script><script defer src="{r}js/threeui-paper/loader.js?v=5.5.1"></script>'
+LABJS = '<link rel="stylesheet" href="{r}src/shaders/threeui.css" media="print" onload="this.media=\'all\'"><script defer src="{r}kt/lab.js"></script><script defer src="{r}js/threeui-paper/loader.js?v=5.5.1"></script>'
 PAGES = [
  ("index.html", "Krish Trivedi — AI Developer & Systems Architect", "Krish Trivedi — AI Developer & Full-Stack Systems Architect in Ahmedabad. Building autonomous agent systems, Next.js portals, and enterprise automation.", home, ""),
  ("projects.html", "Projects" + T, "Explore production case studies by Krish Trivedi: KisanMitra AI (SIH Finalist), HPAD Travel Approvals, White Swan Holidays, and SmartFin AI automation.", projects, ""),
