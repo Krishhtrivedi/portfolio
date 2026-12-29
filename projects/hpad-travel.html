@@ -1,285 +1,39 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-<head>
-  <script src="../js/kt-icons.js" defer></script><meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
-  <!-- Canonical Hostname Enforcer (Redirect www -> apex) -->
-  <script>
-    if (window.location.hostname === 'www.krishtrivedi.in') {
-      window.location.replace('https://krishtrivedi.in' + window.location.pathname + window.location.search + window.location.hash);
-    }
-  </script>
-
-  <title>HPAD Travel Management System — Case Study | Krish Trivedi</title>
-  <meta name="description" content="Enterprise travel request and approval platform engineered for Hiren Patel Architect with Next.js 15, React 19, Supabase RLS, and Render.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://krishtrivedi.in/projects/hpad-travel.html">
-
-  <!-- Open Graph / Social Cards -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://krishtrivedi.in/projects/hpad-travel.html">
-  <meta property="og:title" content="HPAD Travel Management System — Case Study | Krish Trivedi">
-  <meta property="og:description" content="Enterprise travel request and approval platform engineered for Hiren Patel Architect with Next.js 15, React 19, Supabase RLS, and Render.">
-  <meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png?v=6.6">
-  <meta property="og:image:alt" content="Krish Trivedi — AI Developer and Systems Architect">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:site_name" content="Krish Trivedi">
-
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://krishtrivedi.in/projects/hpad-travel.html">
-  <meta name="twitter:title" content="HPAD Travel Management System — Case Study | Krish Trivedi">
-  <meta name="twitter:description" content="Enterprise travel request and approval platform engineered for Hiren Patel Architect with Next.js 15, React 19, Supabase RLS, and Render.">
-  <meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png?v=6.6">
-  <meta name="twitter:image:alt" content="Krish Trivedi — AI Developer and Systems Architect">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
-  <!-- Preconnect to Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-
-  <!-- Immediate Zero-FOUC Theme & Session Preloader Initializer -->
-  <script>
-    (function() {
-      try {
-        let theme = localStorage.getItem('kt_theme');
-        if (!theme) {
-          const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          theme = 'light';
-        }
-        document.documentElement.setAttribute('data-theme', theme);
-        if (theme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-        const ua = navigator.userAgent || '';
-        const isBot = /bot|google|crawl|spider|slurp|bing|duckduck|yandex|baidu|lighthouse|pagespeed|chrome-lighthouse|headless|inspectiontool|ptst|applebot|facebookexternalhit|twitterbot|linkedinbot/i.test(ua) || !!navigator.webdriver;
-        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const visited = sessionStorage.getItem('kt_visited') === 'true';
-        if (isBot || reducedMotion) {
-          document.documentElement.classList.add('seo-instant');
-        } else {
-          document.documentElement.classList.add('kt-animate-pending');
-          if (!visited) {
-            /* Preloader disabled: content is visible immediately. */
-          }
-        }
-        if (isBot || reducedMotion || visited) {
-          const s = document.createElement('style');
-          s.id = 'preloader-skip-style';
-          s.textContent = '#pagePreloader { display: none !important; }';
-          document.head.appendChild(s);
-        }
-      } catch (e) {}
-    })();
-  </script>
-  <noscript><style>#pagePreloader { display: none !important; } .hero-line-reveal, .hero-fade-reveal, .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .stagger-container > * { opacity: 1 !important; transform: none !important; }</style></noscript>
-  <link rel="stylesheet" href="../css/tailwind.min.css?v=5.2.0">
-  <!-- Custom Design System & Animation Stylesheet -->
-  <link rel="stylesheet" href="../css/styles.css?v=5.4.0">
-<link rel="stylesheet" href="../css/kt-elias-pages.css?v=6.6"><script src="../js/kt-elias-pages.js?v=6.6" defer></script><link rel="stylesheet" href="../css/kt-navigation.css?v=6.6"></head>
-<body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative kt-v58">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <!-- Fullscreen Editorial Menu Overlay -->
-  <div id="fullscreenMenu" class="fullscreen-menu kt-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
-    <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
-      <div class="flex items-center justify-between pb-6 border-b border-white/[0.08]">
-        <div class="flex items-center gap-3">
-          <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-          <span class="font-display font-bold text-white tracking-wider text-sm">Explore portfolio</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
-            <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
-            <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
-          </button>
-          <button id="closeMenuBtn" aria-label="Close Navigation" class="w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#8E95A5] hover:text-white rounded-full bg-white/[0.06] transition-colors">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-
-      <nav class="kt-index-links" aria-label="All pages"><a href="../index.html" class="menu-item-editorial"><span class="item-title">Home</span><span class="kt-index-arrow">↗</span></a><a href="../projects.html" class="menu-item-editorial"><span class="item-title">Work</span><span class="kt-index-arrow">↗</span></a><a href="../about.html" class="menu-item-editorial"><span class="item-title">About</span><span class="kt-index-arrow">↗</span></a><a href="../experience.html" class="menu-item-editorial"><span class="item-title">Experience</span><span class="kt-index-arrow">↗</span></a><a href="../ai-lab.html" class="menu-item-editorial"><span class="item-title">AI Lab</span><span class="kt-index-arrow">↗</span></a><a href="../skills.html" class="menu-item-editorial"><span class="item-title">Skills</span><span class="kt-index-arrow">↗</span></a><a href="../education.html" class="menu-item-editorial"><span class="item-title">Education</span><span class="kt-index-arrow">↗</span></a><a href="../services.html" class="menu-item-editorial"><span class="item-title">Services</span><span class="kt-index-arrow">↗</span></a><a href="../resume.html" class="menu-item-editorial"><span class="item-title">Resume</span><span class="kt-index-arrow">↗</span></a><a href="../recruiter.html" class="menu-item-editorial"><span class="item-title">Recruiter</span><span class="kt-index-arrow">↗</span></a><a href="../brand-showcase.html" class="menu-item-editorial"><span class="item-title">Brand identity</span><span class="kt-index-arrow">↗</span></a><a href="../contact.html" class="menu-item-editorial"><span class="item-title">Contact</span><span class="kt-index-arrow">↗</span></a></nav><div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
-        <span>AHMEDABAD, GUJARAT, INDIA · +91 8849213790</span>
-        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-          <a href="mailto:krish.trivedi28@gmail.com" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">EMAIL</a>
-          <a href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">GITHUB</a>
-          <!-- TODO: Verify/adjust LinkedIn profile slug if needed -->
-          <a href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">LINKEDIN</a>
-          <a href="https://wa.me/918849213790" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline inline-flex items-center min-h-[44px] px-1">WHATSAPP</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Navigation Bar -->
-  <header class="luxury-navbar kt-nav-shell" id="navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between kt-nav-row">
-      <a href="../index.html" class="flex items-center gap-3.5 group kt-nav-brand">
-        <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-        <span class="kt-nav-wordmark">KRISH TRIVEDI</span></a>
-
-      <nav class="kt-desktop-nav kt-nav-links" aria-label="Primary navigation"><a href="../index.html" class="nav-link">Home</a><a href="../projects.html" class="nav-link active" aria-current="page">Work</a><a href="../about.html" class="nav-link">About</a><a href="../experience.html" class="nav-link">Experience</a><a href="../ai-lab.html" class="nav-link">AI Lab</a></nav><div class="flex items-center gap-3 kt-nav-actions">
-        <!-- Theme Toggle Switcher -->
-        <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
-          <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
-          <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
-        </button>
-        <a class="btn-nav-cta kt-contact kt-nav-contact" href="../contact.html">Contact ↗</a>
-        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open site index" class="menu-toggle-btn kt-index-button kt-nav-index">Index <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Case Study Main Container -->
-  <main id="main-content" tabindex="-1" class="pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- Header -->
-    <div class="mb-12 kt-page-intro">
-      <div class="section-tag">
-        <span>Case Study // Corporate Deployment</span>
-      </div>
-      <h1 class="kt-page-title" aria-label="HPAD Travel"><span class="kt-title-mask"><span>HPAD</span></span><span class="kt-title-mask"><span>TRAVEL.</span></span></h1><p class="kt-subheadline">HPAD Travel Management System</p><p class="text-lg text-[#777777] mt-3 max-w-2xl leading-relaxed">
-        Enterprise travel request and approval platform engineered for Hiren Patel Architect (HPAD).
-      </p>
-    </div>
-
-    <section class="kt-case-summary" aria-label="Case study at a glance">
-      <h2>At a glance</h2>
-      <dl>
-        <div><dt>Problem</dt><dd>Travel and site visits needed a shared request and approval workflow.</dd></div>
-        <div><dt>My role</dt><dd>I built the Next.js interface, Supabase data model, approval workflows and reports.</dd></div>
-        <div><dt>What I built</dt><dd>Team members submit requests and authorized staff review them with role-based access.</dd></div>
-        <div><dt>Outcome</dt><dd>The portal brings request status, approval history and reports together.</dd></div>
-      </dl>
-    </section>
-
-
-    <!-- Hero Image Banner -->
-    <div class="luxury-card kt-hpad-illustration overflow-hidden mb-12 border border-[#E6E4DE]">
-      <img width="960" height="600" loading="lazy" src="../img/projects/hpad-workflow-demo.webp" alt="Illustrative HPAD travel approvals dashboard with fictional sample records" class="w-full h-full object-cover" decoding="async">
-    </div>
-
-    <!-- Quick Spec Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 sm:p-6 bg-white border-editorial rounded-sm mb-12 text-xs font-mono">
-      <div>
-        <div class="text-[#777777] uppercase">Client</div>
-        <div class="font-bold text-[#171717] mt-1">Hiren Patel Architect (HPAD)</div>
-      </div>
-      <div>
-        <div class="text-[#777777] uppercase">Frontend</div>
-        <div class="font-bold text-[#526BFF] mt-1">Next.js 15 &amp; React 19</div>
-      </div>
-      <div>
-        <div class="text-[#777777] uppercase">Database</div>
-        <div class="font-bold text-[#171717] mt-1">Supabase PostgreSQL RLS</div>
-      </div>
-      <div>
-        <div class="text-[#777777] uppercase">Application URL</div>
-        <a href="https://hpad-travel-jyxx.onrender.com/" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-600 hover:underline mt-1 block">Live on Render ↗</a>
-      </div>
-    </div>
-
-    <!-- Editorial Case Study Body -->
-    <div class="luxury-card p-5 sm:p-10 lg:p-14 bg-white space-y-10 leading-relaxed text-sm sm:text-base text-[#171717]">
-      
-      <!-- Section 1 -->
-      <div>
-        <h2 class="font-display font-bold text-2xl text-[#171717] mb-3">01 // Problem Statement</h2>
-        <p class="text-[#777777] leading-relaxed">
-          Hiren Patel Architect (HPAD) needed a centralized system for flight and external site-visit requests, approval decisions and travel history.
-        </p>
-      </div>
-
-      <!-- Section 2 -->
-      <div>
-        <h2 class="font-display font-bold text-2xl text-[#171717] mb-3">02 // The Engineering Solution</h2>
-        <p class="text-[#777777] leading-relaxed">
-          I designed a travel management portal with three roles: Super Admin, Admin and Employee. Employees submit travel requests, assigned administrators approve or reject them, and super administrators oversee requests and reports.
-        </p>
-      </div>
-
-      <!-- Section 3 -->
-      <div>
-        <h2 class="font-display font-bold text-2xl text-[#171717] mb-3">03 // My Technical Contributions</h2>
-        <ul class="text-[#777777] space-y-2 list-disc list-inside">
-          <li>Architected the frontend using Next.js 15 App Router with React 19 server components and Tailwind CSS.</li>
-          <li>Engineered the relational database schema in Supabase PostgreSQL, enforcing strict Row-Level Security (RLS) policies so employees only access their authorized division records.</li>
-          <li>Implemented request and approval workflows, notification history, and report generation.</li>
-          <li>Configured the application for cloud deployment; the published URL opens the sign-in screen.</li>
-        </ul>
-      </div>
-
-      <!-- Section 4 -->
-      <div>
-        <h2 class="font-display font-bold text-2xl text-[#171717] mb-3">04 // Technology Stack</h2>
-        <div class="flex flex-wrap gap-2 pt-2">
-          <span class="editorial-tag">Next.js 15</span>
-          <span class="editorial-tag">React 19</span>
-          <span class="editorial-tag">Supabase</span>
-          <span class="editorial-tag">PostgreSQL</span>
-          <span class="editorial-tag">Row-Level Security</span>
-          <span class="editorial-tag">Tailwind CSS</span>
-          <span class="editorial-tag">Render Cloud</span>
-        </div>
-      </div>
-
-      <!-- Next Project Link -->
-      <div class="pt-8 border-editorial-t flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <a href="kisanmitra.html" class="btn-luxury btn-outline-editorial w-full sm:w-auto justify-center min-h-[48px] text-xs">
-          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-          <span>Previous: KisanMitra</span>
-        </a>
-        <a href="white-swan.html" class="btn-luxury btn-primary-dark w-full sm:w-auto justify-center min-h-[48px] text-xs">
-          <span>Next: White Swan Holidays</span>
-          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-
-    </div>
-
-  <section class="v54-section" aria-labelledby="v54-evidence"><div class="v54-heading"><h2 id="v54-evidence">Project evidence</h2><a class="v54-text-link" href="../recruiter.html">Recruiter overview →</a></div><div class="v54-evidence"><div><h3>Problem</h3><p>Travel requests and approval tracking across an architecture firm.</p></div><div><h3>My contribution</h3><p>Built a role-based portal for employee requests, admin decisions, notifications and reports.</p></div><div><h3>Technology</h3><p>Next.js · React · TypeScript · Supabase</p></div><div><h3>Evidence &amp; scope</h3><p>Repository documents database-level access policies, approval history and reporting. Live employee data and private dashboards are not shared.</p></div></div><div class="v54-actions"><a class="v54-text-link" href="https://github.com/Krishhtrivedi/hpad-travel/blob/main/package.json" target="_blank" rel="noopener noreferrer">Repository dependency manifest ↗</a><a href="../img/projects/hpad-workflow-demo.webp" target="_blank" rel="noopener noreferrer" class="v54-text-link">Illustrative approval dashboard (sample data) ↗</a><a href="https://hpad-travel-jyxx.onrender.com/" class="v54-text-link" target="_blank" rel="noopener noreferrer">Open sign-in page ↗</a></div></section></main>
-
-  
-
-  <!-- Footer -->
-  <footer class="bg-[#10131D] text-[#F5F3EE] py-12 border-t border-white/[0.08]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-[#8E95A5] gap-4">
-      <div class="flex items-center gap-3">
-        <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-        <span>© 2026 KRISH TRIVEDI · AI DEVELOPER</span>
-      </div>
-      <div class="flex items-center gap-6">
-        <a href="../index.html" class="hover:text-white">Home</a>
-        <a href="../projects.html" class="hover:text-white">Projects</a>
-        <a href="../ai-lab.html" class="hover:text-white">AI Lab</a>
-        <a href="../contact.html" class="hover:text-white">Contact</a>
-      </div>
-    </div>
-  </footer>
-
-  <script defer src="../js/main.js?v=5.4.0"></script>
-  <script defer src="../js/recruiter.js?v=5.4.0"></script>
-  <!-- Premium Branded Page Preloader (HPAD Luxury Cinematic Style) -->
-  <div id="pagePreloader" aria-hidden="true">
-    <div class="preloader-logo-wrap" style="position: relative; width: 84px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">
-      <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="w-20 h-auto" style="width: 76px; height: auto;">
-    </div>
-    <div class="preloader-progress-track" style="width: 140px; height: 2px; background-color: rgba(255, 255, 255, 0.1); position: relative; overflow: hidden; border-radius: 2px;">
-      <div class="preloader-progress-bar" style="position: absolute; top: 0; left: 0; height: 100%; width: 0%; background-color: #8B5CF6;"></div>
-    </div>
-    <div class="preloader-status" style="font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8E95A5; margin-top: 14px;">INITIALIZING SYSTEM</div>
-  </div>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HPAD Travel Management System — Case Study | Krish Trivedi</title><meta name="description" content="Enterprise travel request and approval platform engineered for Hiren Patel Architect with Next.js 15, React 19, Supabase RLS, and Render."><meta name="author" content="Krish Trivedi"><meta name="robots" content="index, follow"><meta name="theme-color" content="#071a1e">
+<link rel="canonical" href="https://krishtrivedi.in/projects/hpad-travel.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Krish Trivedi"><meta property="og:url" content="https://krishtrivedi.in/projects/hpad-travel.html"><meta property="og:title" content="HPAD Travel Management System — Case Study | Krish Trivedi"><meta property="og:description" content="Enterprise travel request and approval platform engineered for Hiren Patel Architect with Next.js 15, React 19, Supabase RLS, and Render.">
+<meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png?v=9acf9868"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Krish Trivedi, AI Developer and Systems Architect">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="HPAD Travel Management System — Case Study | Krish Trivedi"><meta name="twitter:description" content="Enterprise travel request and approval platform engineered for Hiren Patel Architect with Next.js 15, React 19, Supabase RLS, and Render."><meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png?v=9acf9868">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>if(location.hostname==='www.krishtrivedi.in')location.replace('https://krishtrivedi.in'+location.pathname+location.search+location.hash);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('anim');try{if(sessionStorage.getItem('kt_nav')){h.classList.add('arriving');sessionStorage.removeItem('kt_nav')}}catch(e){}setTimeout(function(){if(!window.KT_READY)h.classList.remove('anim','arriving')},3500)}</script>
+<link rel="preload" as="font" type="font/woff2" href="../kt/fonts/archivo-latin.woff2" crossorigin><link rel="stylesheet" href="../kt/kt.css?v=9acf9868">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://krishtrivedi.in/#person", "name": "Krish Trivedi", "url": "https://krishtrivedi.in/", "image": "https://krishtrivedi.in/img/og-preview.png", "jobTitle": "AI Developer & Systems Architect", "worksFor": {"@type": "Organization", "name": "Hiren Patel Architect (HPAD)", "url": "https://hpad.co.in/"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "JG University"}, "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "India"}, "sameAs": ["https://github.com/Krishhtrivedi", "https://www.linkedin.com/in/krish-trivedi-149915283"], "knowsAbout": ["Artificial Intelligence", "Generative AI", "Autonomous Agents", "Full-Stack Development", "Machine Learning", "FastAPI", "Next.js", "Python", "TypeScript", "Docker", "Supabase", "Financial Automation"]}</script></head><body><a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap top-in"><a class="logo" href="../index.html" aria-label="Krish Trivedi, home"><svg viewBox="0 0 322 168" aria-hidden="true"><path fill="var(--ink)" d="M 0 0 L 27 0 L 27 101 L 28 102 L 107 19 L 118 11 L 128 6 L 142 2 L 278 2 L 279 3 L 322 3 L 322 29 L 228 29 L 227 28 L 147 28 L 146 29 L 142 29 L 136 31 L 126 37 L 94 69 L 89 75 L 90 77 L 101 80 L 119 90 L 142 112 L 156 129 L 175 149 L 192 162 L 202 167 L 204 167 L 200 167 L 199 168 L 178 168 L 177 167 L 171 167 L 167 165 L 164 165 L 149 157 L 137 146 L 120 126 L 109 115 L 95 105 L 80 100 L 67 100 L 57 103 L 50 107 L 34 122 L 0 160 L 0 1 Z"/><path fill="var(--acc)" d="M218 34h27v133h-27z"/></svg></a><nav aria-label="Main"><a href="../projects.html">Work</a><a href="../about.html">About</a><a href="../experience.html">Experience</a><a href="../skills.html">Skills</a><a href="../ai-lab.html">AI Lab</a><a href="../contact.html">Contact</a></nav><a class="btn" href="../Krish-Trivedi-Resume.pdf" download>Resume</a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
+<div class="menu" id="menu"><div class="wrap menu-in"><nav class="menu-big" aria-label="All pages"><a href="../index.html">Home</a><a href="../projects.html">Work</a><a href="../about.html">About</a><a href="../experience.html">Experience</a><a href="../skills.html">Skills</a><a href="../ai-lab.html">AI Lab</a><a href="../contact.html">Contact</a></nav><div class="menu-side"><a href="../education.html">Education</a><a href="../services.html">Services</a><a href="../resume.html">Resume</a><a href="../recruiter.html">For recruiters</a><a href="../brand-showcase.html">Brand identity</a><a class="txt" href="mailto:krish.trivedi28@gmail.com">krish.trivedi28@gmail.com</a></div></div></div>
+<main id="main" tabindex="-1"><header class="ph"><div class="wrap"><h1 class="d1" data-h>HPAD Travel</h1><p class="lead" data-r>Enterprise travel request and approval platform engineered for Hiren Patel Architect (HPAD).</p><div class="btns" data-r><a class="btn pri" href="https://hpad-travel-jyxx.onrender.com/" target="_blank" rel="noopener">Open sign-in page</a><a class="btn" href="../projects.html">All projects</a></div></div></header><div class="wrap"><div class="media" style="padding-inline:0"><div class="shot"><div class="chrome"><i></i><i></i><i></i><span>hpad-travel-jyxx.onrender.com</span></div><div class="pic"><img src="../kt/img/hpad-travel.webp" srcset="../kt/img/hpad-travel-sm.webp 760w, ../kt/img/hpad-travel.webp 1280w" sizes="(max-width:1080px) 92vw, 58vw" width="1280" height="800" alt="HPAD Travel Management Portal sign-in screen" fetchpriority="high"></div></div><p class="cap">Live app, sign-in screen</p></div>
+<dl class="facts" style="padding-block:34px"><div data-r><dt>Client</dt><dd>Hiren Patel Architect (HPAD)</dd></div><div data-r><dt>Frontend</dt><dd>Next.js 15 & React 19</dd></div><div data-r><dt>Database</dt><dd>Supabase PostgreSQL RLS</dd></div><div data-r><dt>Application</dt><dd><a class="txt" href="https://hpad-travel-jyxx.onrender.com/" target="_blank" rel="noopener">Live on Render</a></dd></div></dl>
+<section class="grid3 glance" aria-label="At a glance"><div class="glass spot" data-r><h2 class="d3">Problem</h2><p class="mute">Travel and site visits needed a shared request and approval workflow.</p></div><div class="glass spot" data-r><h2 class="d3">My role</h2><p class="mute">I built the Next.js interface, Supabase data model, approval workflows and reports.</p></div><div class="glass spot" data-r><h2 class="d3">What I built</h2><p class="mute">Team members submit requests and authorized staff review them with role-based access.</p></div><div class="glass spot" data-r><h2 class="d3">Outcome</h2><p class="mute">The portal brings request status, approval history and reports together.</p></div></section></div><figure class="wrap" style="padding-top:50px;max-width:1100px" data-r><div class="shot"><img src="../kt/img/hpad-workflow.webp" srcset="../kt/img/hpad-workflow-sm.webp 760w, ../kt/img/hpad-workflow.webp 960w" sizes="(max-width:1080px) 92vw, 58vw" width="960" height="600" alt="Illustration of the HPAD Travel requests list with sample data" loading="lazy" decoding="async"></div><figcaption>Illustration of the approval dashboard with sample data. Private dashboards are not shown.</figcaption></figure>
+<div class="wrap" style="padding-top:60px"><section class="split"><h2 class="d3" data-r>Problem statement</h2><div class="prose" data-r><p>Hiren Patel Architect (HPAD) needed a centralized system for flight and external site-visit requests, approval decisions and travel history.</p></div></section><section class="split"><h2 class="d3" data-r>The engineering solution</h2><div class="prose" data-r><p>I designed a travel management portal with three roles: Super Admin, Admin and Employee. Employees submit travel requests, assigned administrators approve or reject them, and super administrators oversee requests and reports.</p></div></section><section class="split"><h2 class="d3" data-r>My technical contributions</h2><div class="prose" data-r><ul class="pts"><li>Architected the frontend using Next.js 15 App Router with React 19 server components and Tailwind CSS.</li><li>Engineered the relational database schema in Supabase PostgreSQL, enforcing strict Row-Level Security (RLS) policies so employees only access their authorized division records.</li><li>Implemented request and approval workflows, notification history, and report generation.</li><li>Configured the application for cloud deployment; the published URL opens the sign-in screen.</li></ul></div></section><section class="split"><h2 class="d3" data-r>Technology stack</h2><div class="prose" data-r><ul class="tags" data-chips><li>Next.js 15</li><li>React 19</li><li>Supabase</li><li>PostgreSQL</li><li>Row-Level Security</li><li>Tailwind CSS</li><li>Render Cloud</li></ul></div></section><section class="split"><h2 class="d3" data-r>Evidence and scope</h2><div class="prose" data-r><p>Repository documents database-level access policies, approval history and reporting. Live employee data and private dashboards are not shared.</p><p><a class="txt" href="https://github.com/Krishhtrivedi/hpad-travel/blob/main/package.json" target="_blank" rel="noopener">Repository dependency manifest</a></p></div></section><nav class="pager" aria-label="Case studies"><a class="btn" href="../projects.html">All projects</a><a class="btn pri" href="../projects/white-swan.html">Next: White Swan Holidays</a></nav></div><section class="contact" id="contact" aria-labelledby="ct"><div class="wrap sec">
+<h2 class="d1" id="ct" data-h>Let’s build something intelligent.</h2>
+<div class="contact-grid"><div>
+<p class="lead" data-r>Whether you are planning an autonomous AI application, looking to automate existing business workflows, or seeking enterprise systems consulting, let’s talk.</p>
+<div class="clist"><p data-r><a class="mail" href="mailto:krish.trivedi28@gmail.com">krish.trivedi28@gmail.com</a></p>
+<div class="btns" data-r><button class="btn" type="button" data-copy="krish.trivedi28@gmail.com">Copy email</button><a class="btn" href="https://wa.me/918849213790" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:+918849213790">Call +91 8849213790</a></div>
+<div class="btns" data-r><a class="btn" href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener">GitHub</a><a class="btn pri" href="../Krish-Trivedi-Resume.pdf" download>Download resume</a></div>
+<p class="mute" data-r>Ahmedabad, Gujarat, India. Indian Standard Time (UTC+5:30).</p></div></div>
+<form id="contactForm" novalidate data-r><p>Write your message here and I’ll prepare an email draft for you. Nothing is sent until you send it from your own email app.</p>
+<label>Your name<input id="contactName" name="name" autocomplete="name" required></label>
+<label>Your email<input id="contactEmail" name="email" type="email" autocomplete="email" required></label>
+<label>Subject<input id="contactSubject" name="subject"></label>
+<label>Message<textarea id="contactMessage" name="message" required></textarea></label>
+<input class="hp" id="contactHoneypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn pri" type="submit">Prepare email draft</button><div id="contactStatusAlert" role="status"></div>
+<noscript>JavaScript is off. Please email krish.trivedi28@gmail.com directly.</noscript></form></div></div></section></main>
+<footer><div class="wrap foot"><div><h2>Krish Trivedi</h2><p style="color:#d9c9b2;max-width:30ch">AI developer and systems architect. Ahmedabad, Gujarat, India.</p></div>
+<div><h2>Pages</h2><a href="../projects.html">Work</a><a href="../about.html">About</a><a href="../experience.html">Experience</a><a href="../skills.html">Skills</a><a href="../ai-lab.html">AI Lab</a><a href="../contact.html">Contact</a></div><div><h2>More</h2><a href="../education.html">Education</a><a href="../services.html">Services</a><a href="../resume.html">Resume</a><a href="../recruiter.html">For recruiters</a><a href="../brand-showcase.html">Brand identity</a></div>
+<div><h2>Connect</h2><a href="mailto:krish.trivedi28@gmail.com">Email</a><a href="https://wa.me/918849213790" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener">GitHub</a></div></div>
+<div class="wrap legal"><p>© 2026 Krish Trivedi</p><button type="button" data-top>Back to top</button></div><p class="giant" aria-hidden="true">KRISH TRIVEDI</p></footer>
+<div class="curtain" aria-hidden="true"><svg viewBox="0 0 322 168" aria-hidden="true"><path fill="var(--ink)" d="M 0 0 L 27 0 L 27 101 L 28 102 L 107 19 L 118 11 L 128 6 L 142 2 L 278 2 L 279 3 L 322 3 L 322 29 L 228 29 L 227 28 L 147 28 L 146 29 L 142 29 L 136 31 L 126 37 L 94 69 L 89 75 L 90 77 L 101 80 L 119 90 L 142 112 L 156 129 L 175 149 L 192 162 L 202 167 L 204 167 L 200 167 L 199 168 L 178 168 L 177 167 L 171 167 L 167 165 L 164 165 L 149 157 L 137 146 L 120 126 L 109 115 L 95 105 L 80 100 L 67 100 L 57 103 L 50 107 L 34 122 L 0 160 L 0 1 Z"/><path fill="var(--acc)" d="M218 34h27v133h-27z"/></svg></div><div class="ring" aria-hidden="true"><span>View</span></div>
+<script defer src="../kt/vendor/gsap.min.js"></script><script defer src="../kt/vendor/ScrollTrigger.min.js"></script><script defer src="../kt/vendor/lenis.min.js"></script><script defer src="../kt/kt.js?v=9acf9868"></script></body></html>

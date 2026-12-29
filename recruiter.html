@@ -1,207 +1,51 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-<head>
-  <script src="js/kt-icons.js" defer></script><meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
-  <!-- Canonical Hostname Enforcer (Redirect www -> apex) -->
-  <script>
-    if (window.location.hostname === 'www.krishtrivedi.in') {
-      window.location.replace('https://krishtrivedi.in' + window.location.pathname + window.location.search + window.location.hash);
-    }
-  </script>
-
-  <title>Recruiter Overview — Krish Trivedi | AI &amp; Software Engineering</title>
-  <meta name="description" content="Recruiter overview of Krish Trivedi, B.Tech IT (2028), with selected AI, full-stack and automation projects, skills evidence, resume and contact links.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://krishtrivedi.in/recruiter.html">
-
-  <!-- Open Graph / Social Cards -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://krishtrivedi.in/recruiter.html">
-  <meta property="og:title" content="Recruiter Overview — Krish Trivedi | AI &amp; Software Engineering">
-  <meta property="og:description" content="Recruiter overview of Krish Trivedi, B.Tech IT (2028), with selected AI, full-stack and automation projects, skills evidence, resume and contact links.">
-  <meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png?v=6.6">
-  <meta property="og:image:alt" content="Krish Trivedi — AI Developer and Systems Architect">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:site_name" content="Krish Trivedi">
-
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://krishtrivedi.in/recruiter.html">
-  <meta name="twitter:title" content="Recruiter Overview — Krish Trivedi | AI &amp; Software Engineering">
-  <meta name="twitter:description" content="Recruiter overview of Krish Trivedi, B.Tech IT (2028), with selected AI, full-stack and automation projects, skills evidence, resume and contact links.">
-  <meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png?v=6.6">
-  <meta name="twitter:image:alt" content="Krish Trivedi — AI Developer and Systems Architect">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
-  <!-- Preconnect to Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-
-  <!-- Immediate Zero-FOUC Theme & Session Preloader Initializer -->
-  <script>
-    (function() {
-      try {
-        let theme = localStorage.getItem('kt_theme');
-        if (!theme) {
-          const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          theme = 'light';
-        }
-        document.documentElement.setAttribute('data-theme', theme);
-        if (theme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-        const ua = navigator.userAgent || '';
-        const isBot = /bot|google|crawl|spider|slurp|bing|duckduck|yandex|baidu|lighthouse|pagespeed|chrome-lighthouse|headless|inspectiontool|ptst|applebot|facebookexternalhit|twitterbot|linkedinbot/i.test(ua) || !!navigator.webdriver;
-        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const visited = sessionStorage.getItem('kt_visited') === 'true';
-        if (isBot || reducedMotion) {
-          document.documentElement.classList.add('seo-instant');
-        } else {
-          document.documentElement.classList.add('kt-animate-pending');
-          if (!visited) {
-            /* Preloader disabled: content is visible immediately. */
-          }
-        }
-        if (isBot || reducedMotion || visited) {
-          const s = document.createElement('style');
-          s.id = 'preloader-skip-style';
-          s.textContent = '#pagePreloader { display: none !important; }';
-          document.head.appendChild(s);
-        }
-      } catch (e) {}
-    })();
-  </script>
-  <noscript><style>#pagePreloader { display: none !important; } .hero-line-reveal, .hero-fade-reveal, .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .stagger-container > * { opacity: 1 !important; transform: none !important; }</style></noscript>
-  <link rel="stylesheet" href="css/tailwind.min.css?v=5.2.0">
-  <!-- Custom Design System & Animation Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=5.4.0">
-  <style>
-    @media print {
-      header, footer, .no-print, #fullscreenMenu, #pagePreloader { display: none !important; }
-      body { background: white !important; color: black !important; padding: 0 !important; }
-      main { padding-top: 0 !important; }
-      .luxury-card { border: none !important; box-shadow: none !important; }
-    }
-  </style>
-<style>
-.v54-workflow{aspect-ratio:16/9;border-bottom:1px solid var(--studio-line);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(20px,4vw,38px);background:var(--glass-surface);color:var(--studio-ink)}
-.v54-workflow-title{font-size:clamp(1.05rem,2.2vw,1.5rem);font-weight:780;letter-spacing:-.035em;line-height:1.2}
-.v54-workflow ul{display:grid;gap:7px;list-style:none;margin:0;padding:0}.v54-workflow li{font-size:clamp(.75rem,1.5vw,.9rem);font-weight:650;border:1px solid var(--studio-line);padding:7px 12px;border-radius:6px;background:var(--studio-panel);line-height:1.3}
-@media(max-width:380px){.v54-workflow{aspect-ratio:auto;min-height:180px}}
-</style><link rel="stylesheet" href="css/kt-elias-pages.css?v=6.6"><script src="js/kt-elias-pages.js?v=6.6" defer></script><link rel="stylesheet" href="css/kt-navigation.css?v=6.6"></head>
-<body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative kt-v58">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <!-- Fullscreen Editorial Menu Overlay -->
-  <div id="fullscreenMenu" class="fullscreen-menu kt-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
-    <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
-      <div class="flex items-center justify-between pb-6 border-b border-white/[0.08]">
-        <div class="flex items-center gap-3">
-          <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-          <span class="font-display font-bold text-white tracking-wider text-sm">Explore portfolio</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
-            <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
-            <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
-          </button>
-          <button id="closeMenuBtn" aria-label="Close Navigation" class="w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#8E95A5] hover:text-white rounded-full bg-white/[0.06] transition-colors">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-
-      <nav class="kt-index-links" aria-label="All pages"><a href="index.html" class="menu-item-editorial"><span class="item-title">Home</span><span class="kt-index-arrow">↗</span></a><a href="projects.html" class="menu-item-editorial"><span class="item-title">Work</span><span class="kt-index-arrow">↗</span></a><a href="about.html" class="menu-item-editorial"><span class="item-title">About</span><span class="kt-index-arrow">↗</span></a><a href="experience.html" class="menu-item-editorial"><span class="item-title">Experience</span><span class="kt-index-arrow">↗</span></a><a href="ai-lab.html" class="menu-item-editorial"><span class="item-title">AI Lab</span><span class="kt-index-arrow">↗</span></a><a href="skills.html" class="menu-item-editorial"><span class="item-title">Skills</span><span class="kt-index-arrow">↗</span></a><a href="education.html" class="menu-item-editorial"><span class="item-title">Education</span><span class="kt-index-arrow">↗</span></a><a href="services.html" class="menu-item-editorial"><span class="item-title">Services</span><span class="kt-index-arrow">↗</span></a><a href="resume.html" class="menu-item-editorial"><span class="item-title">Resume</span><span class="kt-index-arrow">↗</span></a><a href="recruiter.html" class="menu-item-editorial" aria-current="page"><span class="item-title">Recruiter</span><span class="kt-index-arrow">↗</span></a><a href="brand-showcase.html" class="menu-item-editorial"><span class="item-title">Brand identity</span><span class="kt-index-arrow">↗</span></a><a href="contact.html" class="menu-item-editorial"><span class="item-title">Contact</span><span class="kt-index-arrow">↗</span></a></nav><div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
-        <span>AHMEDABAD, GUJARAT, INDIA · +91 8849213790</span>
-        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-          <a href="mailto:krish.trivedi28@gmail.com" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">EMAIL</a>
-          <a href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">GITHUB</a>
-          <!-- TODO: Verify/adjust LinkedIn profile slug if needed -->
-          <a href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">LINKEDIN</a>
-          <a href="https://wa.me/918849213790" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline inline-flex items-center min-h-[44px] px-1">WHATSAPP</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Navigation Bar -->
-  <header class="luxury-navbar no-print kt-nav-shell" id="navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between kt-nav-row">
-      <a href="index.html" class="flex items-center gap-3.5 group kt-nav-brand">
-        <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-        <span class="kt-nav-wordmark">KRISH TRIVEDI</span></a>
-
-      <nav class="kt-desktop-nav kt-nav-links" aria-label="Primary navigation"><a href="index.html" class="nav-link">Home</a><a href="projects.html" class="nav-link">Work</a><a href="about.html" class="nav-link">About</a><a href="experience.html" class="nav-link">Experience</a><a href="ai-lab.html" class="nav-link">AI Lab</a></nav><div class="flex items-center gap-3 kt-nav-actions">
-        <!-- Theme Toggle Switcher -->
-        <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
-          <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
-          <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
-        </button>
-        <button onclick="window.print()" aria-label="Print recruiter overview" class="hidden 2xl:inline-flex btn-luxury btn-outline-editorial text-xs py-2 px-3">
-          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-        </button>
-        <a class="btn-nav-cta kt-contact kt-nav-contact" href="contact.html">Contact ↗</a>
-        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open site index" class="menu-toggle-btn kt-index-button kt-nav-index">Index <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main id="main-content" tabindex="-1" class="v54-main">
-<section class="v54-hero" aria-labelledby="v54-title">
-  <div><p class="v54-caption">Recruiter overview</p><h1 id="v54-title" class="kt-display-name">Krish Trivedi</h1><h2>AI Developer &amp; Systems Architect</h2><p class="v54-intro">B.Tech IT student building practical AI applications, business automation and web platforms. Open to AI/ML and software engineering opportunities.</p>
-  <div class="v54-actions"><a class="v54-primary" href="Krish-Trivedi-Resume.pdf" download>Download resume (PDF)</a><a class="v54-secondary" href="contact.html">Get in touch</a><a class="v54-secondary" href="resume.html">View online resume</a></div>
-  <div class="v54-actions"><a href="https://github.com/Krishhtrivedi" class="v54-text-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/krish-trivedi-149915283" class="v54-text-link" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><button class="v54-text-link" type="button" data-copy-recruiter>Copy recruiter link</button><span id="v54-share-status" class="v54-caption" role="status"></span></div></div>
-  <dl class="v54-facts"><div><dt>Location</dt><dd>Ahmedabad, India</dd></div><div><dt>Education</dt><dd>B.Tech IT · Expected 2028</dd></div><div><dt>Current work</dt><dd><img src="https://hpad.co.in/apple-touch-icon.png" alt="Hiren Patel Architect (HPAD) logo" width="22" height="22" style="display:inline-block;vertical-align:middle;border-radius:6px;margin-right:8px" loading="lazy">Hiren Patel Architect (HPAD)</dd></div><div><dt>Focus</dt><dd>AI · Full-stack · Automation</dd></div></dl>
-</section>
-<nav class="v54-jump" aria-label="Recruiter sections"><a href="#selected-work">Selected projects</a><a href="#skills-evidence">Skills evidence</a><a href="#career">Experience &amp; education</a></nav>
-<section class="v54-section" id="selected-work"><div class="v54-heading"><h2>Selected projects</h2><a href="projects.html" class="v54-text-link">All projects →</a></div><div class="v54-project-grid"><article class="v54-project"><div class="v54-workflow" aria-label="Finance automation workflow"><div class="v54-workflow-title">Finance automation</div><ul><li>GST reconciliation</li><li>Bank reconciliation</li><li>Spreadsheet workflows</li></ul></div><div class="v54-project-body"><p class="v54-caption">Project workflow · Finance automation</p><h3>SmartFin AI</h3><p>Designed finance workflows for GST and bank reconciliation, ledger automation and spreadsheet processing.</p><p class="v54-stack">Python · FastAPI · React · PostgreSQL</p><div class="v54-actions"><a href="projects/smartfin-ai.html" class="v54-text-link">Case study →</a><a href="https://smartfin-ai-kg6b.onrender.com" class="v54-text-link" target="_blank" rel="noopener noreferrer">Open application ↗</a></div></div></article><article class="v54-project"><div class="v54-proj-image"><img src="img/projects/hpad-workflow-demo.webp" width="960" height="600" alt="Illustrative HPAD travel approvals dashboard with fictional sample records" loading="lazy" decoding="async"></div><div class="v54-project-body"><p class="v54-caption">Illustrative approval dashboard (sample data) · Enterprise workflows</p><h3>HPAD Travel Management</h3><p>Built a role-based portal for employee requests, admin decisions, notifications and reports.</p><p class="v54-stack">Next.js · React · TypeScript · Supabase</p><div class="v54-actions"><a href="projects/hpad-travel.html" class="v54-text-link">Case study →</a><a href="https://hpad-travel-jyxx.onrender.com/" class="v54-text-link" target="_blank" rel="noopener noreferrer">Open sign-in page ↗</a></div></div></article><article class="v54-project"><div class="v54-workflow" aria-label="Multilingual AI workflow"><div class="v54-workflow-title">Multilingual AI</div><ul><li>Image-based crop guidance</li><li>Voice interaction</li><li>Regional language support</li></ul></div><div class="v54-project-body"><p class="v54-caption">Project workflow · AI &amp; computer vision</p><h3>KisanMitra AI</h3><p>Developed a multilingual agronomy assistant concept using image-based diagnostics and voice interaction.</p><p class="v54-stack">Python · FastAPI · Gemini Vision · Whisper</p><div class="v54-actions"><a href="projects/kisanmitra.html" class="v54-text-link">Case study →</a></div></div></article><article class="v54-project"><div class="v54-proj-image"><img src="img/projects/whiteswan-preview.webp" width="1280" height="800" alt="White Swan Holidays public homepage" loading="lazy" decoding="async"></div><div class="v54-project-body"><p class="v54-caption">Existing public homepage screenshot · Web &amp; cloud</p><h3>White Swan Holidays</h3><p>Built responsive trip discovery, inquiry and quotation workflows with WhatsApp routing and cloud deployment.</p><p class="v54-stack">HTML · CSS · JavaScript · Node.js · Express · Render</p><div class="v54-actions"><a href="projects/white-swan.html" class="v54-text-link">Case study →</a><a href="https://whiteswanholidays.onrender.com/" class="v54-text-link" target="_blank" rel="noopener noreferrer">Visit website ↗</a></div></div></article></div></section>
-<section class="v54-section" id="skills-evidence"><div class="v54-heading"><h2>Skills backed by work</h2><a href="skills.html" class="v54-text-link">Technical skills →</a></div><div class="v54-skill-list"><div class="v54-skill-row"><div><strong>AI &amp; machine learning</strong><p>Vision models, multilingual assistance, Python</p></div><a href="projects/kisanmitra.html" class="v54-text-link">KisanMitra AI →</a></div><div class="v54-skill-row"><div><strong>Business automation</strong><p>Reconciliation, data processing, FastAPI</p></div><a href="projects/smartfin-ai.html" class="v54-text-link">SmartFin AI →</a></div><div class="v54-skill-row"><div><strong>Full-stack engineering</strong><p>Next.js, React, TypeScript, relational workflows</p></div><a href="projects/hpad-travel.html" class="v54-text-link">HPAD Travel →</a></div><div class="v54-skill-row"><div><strong>Web &amp; cloud deployment</strong><p>JavaScript, Express, Render, customer workflows</p></div><a href="projects/white-swan.html" class="v54-text-link">White Swan Holidays →</a></div><div class="v54-skill-row"><div><strong>IT infrastructure</strong><p>Firewall, Microsoft 365, DNS and endpoint support</p></div><a href="experience.html" class="v54-text-link">Professional experience →</a></div></div></section>
-<section class="v54-section" id="career"><div class="v54-heading"><h2>Experience &amp; education</h2><a href="experience.html" class="v54-text-link">Full experience →</a></div><div class="v54-career-grid"><article class="v54-career"><p class="v54-caption">Dec 2026 – Present</p><h3><img src="https://hpad.co.in/apple-touch-icon.png" alt="Hiren Patel Architect (HPAD) logo" width="22" height="22" style="display:inline-block;vertical-align:middle;border-radius:6px;margin-right:8px" loading="lazy">Hiren Patel Architect (HPAD)</h3><p>AI – Account Executive. AI solutions and account-facing technical work.</p></article><article class="v54-career"><p class="v54-caption">Aug 2025 – Dec 2026</p><h3>White Swan Holidays</h3><p>Technology, business development &amp; operations. Digital platform, deployment and client workflows.</p></article><article class="v54-career"><p class="v54-caption">May – Aug 2025</p><h3>Arterius Solutions</h3><p>Technical Engineer. Firewall, Microsoft 365, DNS/SSL and IT support.</p></article><article class="v54-career"><p class="v54-caption">Expected 2028</p><h3>JG University</h3><p>B.Tech in Information Technology; Diploma in IT, L.J. University.</p><a href="education.html" class="v54-text-link">Education &amp; credentials →</a></article></div><p class="v54-caption">Credential and award details are listed in the resume and education page; issuer verification links are not currently available.</p></section>
-<section class="v54-section v54-final"><h2>Let's discuss the right opportunity.</h2><div class="v54-actions"><a href="contact.html" class="v54-primary">Contact Krish</a><a href="Krish-Trivedi-Resume.pdf" class="v54-secondary" download>Download resume</a></div></section>
-</main>
-
-  
-
-  <!-- Footer -->
-  <footer class="bg-[#10131D] text-[#F5F3EE] py-12 border-t border-white/[0.08] no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-[#8E95A5] gap-4">
-      <div class="flex items-center gap-3">
-        <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-        <span>© 2026 KRISH TRIVEDI · AI DEVELOPER</span>
-      </div>
-      <div class="flex items-center gap-6">
-        <a href="index.html" class="hover:text-white">Home</a>
-        <a href="projects.html" class="hover:text-white">Projects</a>
-        <a href="ai-lab.html" class="hover:text-white">AI Lab</a>
-        <a href="contact.html" class="hover:text-white">Contact</a>
-      </div>
-    </div>
-  </footer>
-
-  <script defer src="js/main.js?v=5.4.0"></script>
-  <script defer src="js/recruiter.js?v=5.4.0"></script>
-  <!-- Premium Branded Page Preloader (HPAD Luxury Cinematic Style) -->
-  <div id="pagePreloader" aria-hidden="true">
-    <div class="preloader-logo-wrap" style="position: relative; width: 84px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">
-      <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="w-20 h-auto" style="width: 76px; height: auto;">
-    </div>
-    <div class="preloader-progress-track" style="width: 140px; height: 2px; background-color: rgba(255, 255, 255, 0.1); position: relative; overflow: hidden; border-radius: 2px;">
-      <div class="preloader-progress-bar" style="position: absolute; top: 0; left: 0; height: 100%; width: 0%; background-color: #8B5CF6;"></div>
-    </div>
-    <div class="preloader-status" style="font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8E95A5; margin-top: 14px;">INITIALIZING SYSTEM</div>
-  </div>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recruiter Overview — Krish Trivedi | AI &amp; Software Engineering</title><meta name="description" content="Recruiter overview of Krish Trivedi, B.Tech IT (2028), with selected AI, full-stack and automation projects, skills evidence, resume and contact links."><meta name="author" content="Krish Trivedi"><meta name="robots" content="index, follow"><meta name="theme-color" content="#071a1e">
+<link rel="canonical" href="https://krishtrivedi.in/recruiter.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Krish Trivedi"><meta property="og:url" content="https://krishtrivedi.in/recruiter.html"><meta property="og:title" content="Recruiter Overview — Krish Trivedi | AI &amp; Software Engineering"><meta property="og:description" content="Recruiter overview of Krish Trivedi, B.Tech IT (2028), with selected AI, full-stack and automation projects, skills evidence, resume and contact links.">
+<meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png?v=9acf9868"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Krish Trivedi, AI Developer and Systems Architect">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Recruiter Overview — Krish Trivedi | AI &amp; Software Engineering"><meta name="twitter:description" content="Recruiter overview of Krish Trivedi, B.Tech IT (2028), with selected AI, full-stack and automation projects, skills evidence, resume and contact links."><meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png?v=9acf9868">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./favicon-96x96.png"><link rel="icon" href="./favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<script>if(location.hostname==='www.krishtrivedi.in')location.replace('https://krishtrivedi.in'+location.pathname+location.search+location.hash);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('anim');try{if(sessionStorage.getItem('kt_nav')){h.classList.add('arriving');sessionStorage.removeItem('kt_nav')}}catch(e){}setTimeout(function(){if(!window.KT_READY)h.classList.remove('anim','arriving')},3500)}</script>
+<link rel="preload" as="font" type="font/woff2" href="./kt/fonts/archivo-latin.woff2" crossorigin><link rel="stylesheet" href="./kt/kt.css?v=9acf9868">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://krishtrivedi.in/#person", "name": "Krish Trivedi", "url": "https://krishtrivedi.in/", "image": "https://krishtrivedi.in/img/og-preview.png", "jobTitle": "AI Developer & Systems Architect", "worksFor": {"@type": "Organization", "name": "Hiren Patel Architect (HPAD)", "url": "https://hpad.co.in/"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "JG University"}, "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "India"}, "sameAs": ["https://github.com/Krishhtrivedi", "https://www.linkedin.com/in/krish-trivedi-149915283"], "knowsAbout": ["Artificial Intelligence", "Generative AI", "Autonomous Agents", "Full-Stack Development", "Machine Learning", "FastAPI", "Next.js", "Python", "TypeScript", "Docker", "Supabase", "Financial Automation"]}</script></head><body><a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap top-in"><a class="logo" href="./index.html" aria-label="Krish Trivedi, home"><svg viewBox="0 0 322 168" aria-hidden="true"><path fill="var(--ink)" d="M 0 0 L 27 0 L 27 101 L 28 102 L 107 19 L 118 11 L 128 6 L 142 2 L 278 2 L 279 3 L 322 3 L 322 29 L 228 29 L 227 28 L 147 28 L 146 29 L 142 29 L 136 31 L 126 37 L 94 69 L 89 75 L 90 77 L 101 80 L 119 90 L 142 112 L 156 129 L 175 149 L 192 162 L 202 167 L 204 167 L 200 167 L 199 168 L 178 168 L 177 167 L 171 167 L 167 165 L 164 165 L 149 157 L 137 146 L 120 126 L 109 115 L 95 105 L 80 100 L 67 100 L 57 103 L 50 107 L 34 122 L 0 160 L 0 1 Z"/><path fill="var(--acc)" d="M218 34h27v133h-27z"/></svg></a><nav aria-label="Main"><a href="./projects.html">Work</a><a href="./about.html">About</a><a href="./experience.html">Experience</a><a href="./skills.html">Skills</a><a href="./ai-lab.html">AI Lab</a><a href="./contact.html">Contact</a></nav><a class="btn" href="./Krish-Trivedi-Resume.pdf" download>Resume</a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
+<div class="menu" id="menu"><div class="wrap menu-in"><nav class="menu-big" aria-label="All pages"><a href="./index.html">Home</a><a href="./projects.html">Work</a><a href="./about.html">About</a><a href="./experience.html">Experience</a><a href="./skills.html">Skills</a><a href="./ai-lab.html">AI Lab</a><a href="./contact.html">Contact</a></nav><div class="menu-side"><a href="./education.html">Education</a><a href="./services.html">Services</a><a href="./resume.html">Resume</a><a href="./recruiter.html" aria-current="page">For recruiters</a><a href="./brand-showcase.html">Brand identity</a><a class="txt" href="mailto:krish.trivedi28@gmail.com">krish.trivedi28@gmail.com</a></div></div></div>
+<main id="main" tabindex="-1"><header class="ph"><div class="wrap"><h1 class="d1" data-h>For recruiters</h1><p class="lead" data-r>B.Tech IT student building practical AI applications, business automation and web platforms. Open to AI/ML and software engineering opportunities.</p><div class="btns" data-r><a class="btn pri" href="./Krish-Trivedi-Resume.pdf" download>Download resume</a><a class="btn" href="#contact">Get in touch</a><a class="btn" href="./resume.html">View online resume</a><button class="btn" type="button" data-copy="https://krishtrivedi.in/recruiter.html">Copy recruiter link</button></div></div></header><div class="wrap" style="padding-bottom:var(--sec)"><dl class="facts"><div><dt>Location</dt><dd>Ahmedabad, India</dd></div><div><dt>Education</dt><dd>B.Tech IT, expected 2028</dd></div><div><dt>Current work</dt><dd>Hiren Patel Architect (HPAD)</dd></div><div><dt>Focus</dt><dd>AI, full-stack, automation</dd></div></dl>
+<h2 class="d2" data-h style="margin:var(--sec) 0 50px">Selected projects</h2><div class="stack"><article class="pcard" style="--c1:#123a5c;--c2:#0a1c30">
+<a class="media" href="./projects/smartfin-ai.html" data-view aria-label="SmartFin AI case study"><div class="shot"><div class="chrome"><i></i><i></i><i></i><span>smartfin-ai-kg6b.onrender.com</span></div><div class="pic"><img src="./kt/img/smartfin.webp" srcset="./kt/img/smartfin-sm.webp 760w, ./kt/img/smartfin.webp 1440w" sizes="(max-width:1080px) 92vw, 58vw" width="1440" height="896" alt="SmartFin AI sign-in screen: Organisational Financial Systems by Design" loading="lazy" decoding="async"></div></div><p class="cap">Live app, sign-in screen</p></a>
+<div class="info"><p class="kind">Finance automation</p><h3 class="d3">SmartFin AI&nbsp;– Finance &amp; Office Automation</h3><p>GST and bank reconciliation, ledger automation and spreadsheet processing for accounting teams.</p><ul class="tags" data-chips><li>FastAPI</li><li>React 18</li><li>TypeScript</li><li>PostgreSQL</li><li>Tailwind CSS</li><li>Docker</li></ul>
+<div class="btns"><a class="btn pri" href="./projects/smartfin-ai.html">Read the case study</a><a class="btn" href="https://smartfin-ai-kg6b.onrender.com" target="_blank" rel="noopener">Open the app</a></div></div></article><article class="pcard" style="--c1:#1f5b35;--c2:#0c2a1e">
+<a class="media" href="./projects/kisanmitra.html" data-view aria-label="KisanMitra case study"><div class="shot"><div class="pic"><img src="./kt/img/kisanmitra.webp" srcset="./kt/img/kisanmitra-sm.webp 760w, ./kt/img/kisanmitra.webp 1440w" sizes="(max-width:1080px) 92vw, 58vw" width="1440" height="900" alt="Mockup of KisanMitra on two phones: photographing a crop leaf, and a sample conversation about leaf blight" loading="lazy" decoding="async"></div></div><p class="cap">Interface mockup with sample content</p></a>
+<div class="info"><p class="kind">Smart India Hackathon 2025 finalist</p><h3 class="d3">KisanMitra&nbsp;– AI Krishi Officer</h3><p>A voice and vision assistant that helps farmers understand crop disease in Hindi, Gujarati or English.</p><ul class="tags" data-chips><li>Python</li><li>FastAPI</li><li>Gemini Vision</li><li>Whisper AI</li><li>LangChain</li></ul>
+<div class="btns"><a class="btn pri" href="./projects/kisanmitra.html">Read the case study</a></div></div></article><article class="pcard" style="--c1:#493d51;--c2:#1f1826">
+<a class="media" href="./projects/hpad-travel.html" data-view aria-label="HPAD Travel case study"><div class="shot"><div class="chrome"><i></i><i></i><i></i><span>hpad-travel-jyxx.onrender.com</span></div><div class="pic"><img src="./kt/img/hpad-travel.webp" srcset="./kt/img/hpad-travel-sm.webp 760w, ./kt/img/hpad-travel.webp 1280w" sizes="(max-width:1080px) 92vw, 58vw" width="1280" height="800" alt="HPAD Travel Management Portal sign-in screen" loading="lazy" decoding="async"></div></div><p class="cap">Live app, sign-in screen</p></a>
+<div class="info"><p class="kind">Corporate travel workflow</p><h3 class="d3">HPAD Travel Management System</h3><p>One portal for flight and site-visit requests, approvals and reports at Hiren Patel Architect.</p><ul class="tags" data-chips><li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>Render</li></ul>
+<div class="btns"><a class="btn pri" href="./projects/hpad-travel.html">Read the case study</a><a class="btn" href="https://hpad-travel-jyxx.onrender.com/" target="_blank" rel="noopener">Open sign-in page</a></div></div></article><article class="pcard" style="--c1:#5a3d1b;--c2:#20180f">
+<a class="media" href="./projects/white-swan.html" data-view aria-label="White Swan Holidays case study"><div class="shot"><div class="chrome"><i></i><i></i><i></i><span>whiteswanholidays.onrender.com</span></div><div class="pic"><img src="./kt/img/whiteswan.webp" srcset="./kt/img/whiteswan-sm.webp 760w, ./kt/img/whiteswan.webp 1440w" sizes="(max-width:1080px) 92vw, 58vw" width="1440" height="740" alt="White Swan Holidays homepage: Craft Your Sunlit Journey, Anywhere in the World" loading="lazy" decoding="async"></div></div><p class="cap">Live website, homepage</p></a>
+<div class="info"><p class="kind">Travel website</p><h3 class="d3">White Swan Holidays Digital Platform</h3><p>Trip discovery, inquiries and quotations for a travel agency, with WhatsApp routing to consultants.</p><ul class="tags" data-chips><li>JavaScript</li><li>Node.js</li><li>Express</li><li>CSS</li><li>Render</li></ul>
+<div class="btns"><a class="btn pri" href="./projects/white-swan.html">Read the case study</a><a class="btn" href="https://whiteswanholidays.onrender.com/" target="_blank" rel="noopener">Visit the website</a></div></div></article></div>
+<h2 class="d2" data-h style="margin:var(--sec) 0 50px">Experience</h2><ul class="rows"><li data-r><a class="row" href="./experience.html"><span class="d3">Hiren Patel Architect (HPAD)</span><span class="mute">AI – Account Executive</span><span>Dec 2026 – Present</span></a></li><li data-r><a class="row" href="./experience.html"><span class="d3">White Swan Holidays</span><span class="mute">Technology, Business Development &amp; Operations</span><span>Aug 2025 – Dec 2026</span></a></li><li data-r><a class="row" href="./experience.html"><span class="d3">Helion Enterprise</span><span class="mute">Founder &amp; Managing Director</span><span>Dec 2024 – Present</span></a></li><li data-r><a class="row" href="./experience.html"><span class="d3">Arterius Solutions</span><span class="mute">Technical Engineer</span><span>May 2025 – Aug 2025</span></a></li></ul>
+<h2 class="d2" data-h style="margin:var(--sec) 0 50px">Education and credentials</h2><ul class="creds"><li data-r><h3 class="d3">B.Tech in Information Technology</h3><p>JG University, Ahmedabad</p><p class="mute">Expected graduation: 2028</p></li><li data-r><h3 class="d3">Diploma in Information Technology</h3><p>L.J University, Ahmedabad</p><p class="mute">6.33 CGPA</p></li><li data-r><h3 class="d3">AWS Certified Cloud Practitioner</h3><p>Amazon Web Services (AWS)</p><p class="mute">Cloud infrastructure, IAM and security fundamentals</p></li><li data-r><h3 class="d3">Smart India Hackathon finalist</h3><p>SIH 2025</p><p class="mute">For KisanMitra AI Krishi Officer</p></li></ul><p class="mute" style="margin-top:24px">Credential and award details are listed in the resume and education page; issuer verification links are not currently available.</p></div><section class="contact" id="contact" aria-labelledby="ct"><div class="wrap sec">
+<h2 class="d1" id="ct" data-h>Let’s build something intelligent.</h2>
+<div class="contact-grid"><div>
+<p class="lead" data-r>Whether you are planning an autonomous AI application, looking to automate existing business workflows, or seeking enterprise systems consulting, let’s talk.</p>
+<div class="clist"><p data-r><a class="mail" href="mailto:krish.trivedi28@gmail.com">krish.trivedi28@gmail.com</a></p>
+<div class="btns" data-r><button class="btn" type="button" data-copy="krish.trivedi28@gmail.com">Copy email</button><a class="btn" href="https://wa.me/918849213790" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:+918849213790">Call +91 8849213790</a></div>
+<div class="btns" data-r><a class="btn" href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener">GitHub</a><a class="btn pri" href="./Krish-Trivedi-Resume.pdf" download>Download resume</a></div>
+<p class="mute" data-r>Ahmedabad, Gujarat, India. Indian Standard Time (UTC+5:30).</p></div></div>
+<form id="contactForm" novalidate data-r><p>Write your message here and I’ll prepare an email draft for you. Nothing is sent until you send it from your own email app.</p>
+<label>Your name<input id="contactName" name="name" autocomplete="name" required></label>
+<label>Your email<input id="contactEmail" name="email" type="email" autocomplete="email" required></label>
+<label>Subject<input id="contactSubject" name="subject"></label>
+<label>Message<textarea id="contactMessage" name="message" required></textarea></label>
+<input class="hp" id="contactHoneypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn pri" type="submit">Prepare email draft</button><div id="contactStatusAlert" role="status"></div>
+<noscript>JavaScript is off. Please email krish.trivedi28@gmail.com directly.</noscript></form></div></div></section></main>
+<footer><div class="wrap foot"><div><h2>Krish Trivedi</h2><p style="color:#d9c9b2;max-width:30ch">AI developer and systems architect. Ahmedabad, Gujarat, India.</p></div>
+<div><h2>Pages</h2><a href="./projects.html">Work</a><a href="./about.html">About</a><a href="./experience.html">Experience</a><a href="./skills.html">Skills</a><a href="./ai-lab.html">AI Lab</a><a href="./contact.html">Contact</a></div><div><h2>More</h2><a href="./education.html">Education</a><a href="./services.html">Services</a><a href="./resume.html">Resume</a><a href="./recruiter.html">For recruiters</a><a href="./brand-showcase.html">Brand identity</a></div>
+<div><h2>Connect</h2><a href="mailto:krish.trivedi28@gmail.com">Email</a><a href="https://wa.me/918849213790" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener">GitHub</a></div></div>
+<div class="wrap legal"><p>© 2026 Krish Trivedi</p><button type="button" data-top>Back to top</button></div><p class="giant" aria-hidden="true">KRISH TRIVEDI</p></footer>
+<div class="curtain" aria-hidden="true"><svg viewBox="0 0 322 168" aria-hidden="true"><path fill="var(--ink)" d="M 0 0 L 27 0 L 27 101 L 28 102 L 107 19 L 118 11 L 128 6 L 142 2 L 278 2 L 279 3 L 322 3 L 322 29 L 228 29 L 227 28 L 147 28 L 146 29 L 142 29 L 136 31 L 126 37 L 94 69 L 89 75 L 90 77 L 101 80 L 119 90 L 142 112 L 156 129 L 175 149 L 192 162 L 202 167 L 204 167 L 200 167 L 199 168 L 178 168 L 177 167 L 171 167 L 167 165 L 164 165 L 149 157 L 137 146 L 120 126 L 109 115 L 95 105 L 80 100 L 67 100 L 57 103 L 50 107 L 34 122 L 0 160 L 0 1 Z"/><path fill="var(--acc)" d="M218 34h27v133h-27z"/></svg></div><div class="ring" aria-hidden="true"><span>View</span></div>
+<script defer src="./kt/vendor/gsap.min.js"></script><script defer src="./kt/vendor/ScrollTrigger.min.js"></script><script defer src="./kt/vendor/lenis.min.js"></script><script defer src="./kt/kt.js?v=9acf9868"></script></body></html>

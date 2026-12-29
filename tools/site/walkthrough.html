@@ -1,0 +1,16 @@
+<section id="smartfin-walkthrough" class="glass walk" data-r aria-labelledby="smartfin-walkthrough-title" data-walkthrough>
+      <h2 class="d3" id="smartfin-walkthrough-title">SmartFin AI workflow</h2>
+      <p>Follow an illustrative reconciliation in about 24 seconds. All records below are fictional.</p>
+      <ol>
+        <li data-step><h3>Import records</h3><p>Start with a purchase register and a GSTR-2B export. The sample register includes invoices DEMO-101 and DEMO-102.</p><dl class="facts"><div><dt>Purchase register</dt><dd>DEMO-101, DEMO-102</dd></div><div><dt>GSTR-2B export</dt><dd>DEMO-101</dd></div></dl></li>
+        <li data-step><h3>Normalize fields</h3><p>Clean invoice numbers and align the vendor ID, invoice date and tax columns so both sources can be compared.</p><dl class="facts"><div><dt>Raw invoice number</dt><dd>demo-101</dd></div><div><dt>Normalized invoice number</dt><dd>DEMO-101</dd></div></dl></li>
+        <li data-step><h3>Match and flag</h3><p>DEMO-101 matches in both sources. DEMO-102 appears in the purchase register and is missing from the matching export.</p><dl class="facts"><div><dt>DEMO-101</dt><dd>Matched</dd></div><div><dt>DEMO-102</dt><dd>Missing from export</dd></div></dl></li>
+        <li data-step><h3>Review the exception</h3><p>Open the exception list and verify DEMO-102 against the vendor’s records before deciding how to resolve it.</p><dl class="facts"><div><dt>Review queue</dt><dd>DEMO-102</dd></div><div><dt>Next action</dt><dd>Verify against vendor records</dd></div></dl></li>
+      </ol>
+      <div class="btns" data-controls hidden>
+        <button class="btn pri" type="button" data-play>Play walkthrough</button>
+        <button class="btn" type="button" data-previous>Previous step</button>
+        <button class="btn" type="button" data-next>Next step</button>
+        <p class="mute" data-count role="status"></p>
+      </div>
+    </section>

@@ -1,328 +1,36 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-<head>
-  <script src="js/kt-icons.js" defer></script><meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- Canonical Hostname Enforcer (Redirect www -> apex) -->
-  <script>
-    if (window.location.hostname === 'www.krishtrivedi.in') {
-      window.location.replace('https://krishtrivedi.in' + window.location.pathname + window.location.search + window.location.hash);
-    }
-  </script>
-
-  <title>Krish Trivedi — Brand Identity &amp; Vector Logo Suite</title>
-  <meta name="description" content="Official brand identity, typography specs, and vector logo suite for Krish Trivedi — AI Developer &amp; Systems Architect based in Ahmedabad, Gujarat, India.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://krishtrivedi.in/brand-showcase.html">
-
-  <!-- Open Graph / Social Cards -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://krishtrivedi.in/brand-showcase.html">
-  <meta property="og:title" content="Krish Trivedi — Brand Identity &amp; Vector Logo Suite">
-  <meta property="og:description" content="Official brand identity, typography specs, and vector logo suite for Krish Trivedi — AI Developer &amp; Systems Architect based in Ahmedabad, Gujarat, India.">
-  <meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png?v=6.6">
-  <meta property="og:image:alt" content="Krish Trivedi — AI Developer and Systems Architect">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:site_name" content="Krish Trivedi">
-
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://krishtrivedi.in/brand-showcase.html">
-  <meta name="twitter:title" content="Krish Trivedi — Brand Identity &amp; Vector Logo Suite">
-  <meta name="twitter:description" content="Official brand identity, typography specs, and vector logo suite for Krish Trivedi — AI Developer &amp; Systems Architect based in Ahmedabad, Gujarat, India.">
-  <meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png?v=6.6">
-  <meta name="twitter:image:alt" content="Krish Trivedi — AI Developer and Systems Architect">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
-  <!-- Preconnect to Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-
-  <!-- Immediate Zero-FOUC Theme & Session Preloader Initializer -->
-  <script>
-    (function() {
-      try {
-        let theme = localStorage.getItem('kt_theme');
-        if (!theme) {
-          const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          theme = 'light';
-        }
-        document.documentElement.setAttribute('data-theme', theme);
-        if (theme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-        const ua = navigator.userAgent || '';
-        const isBot = /bot|google|crawl|spider|slurp|bing|duckduck|yandex|baidu|lighthouse|pagespeed|chrome-lighthouse|headless|inspectiontool|ptst|applebot|facebookexternalhit|twitterbot|linkedinbot/i.test(ua) || !!navigator.webdriver;
-        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const visited = sessionStorage.getItem('kt_visited') === 'true';
-        if (isBot || reducedMotion) {
-          document.documentElement.classList.add('seo-instant');
-        } else {
-          document.documentElement.classList.add('kt-animate-pending');
-          if (!visited) {
-            document.documentElement.classList.add('kt-preloader-active');
-          }
-        }
-        if (isBot || reducedMotion || visited) {
-          const s = document.createElement('style');
-          s.id = 'preloader-skip-style';
-          s.textContent = '#pagePreloader { display: none !important; }';
-          document.head.appendChild(s);
-        }
-      } catch (e) {}
-    })();
-  </script>
-  <noscript><style>#pagePreloader { display: none !important; } .hero-line-reveal, .hero-fade-reveal, .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .stagger-container > * { opacity: 1 !important; transform: none !important; }</style></noscript>
-  <link rel="stylesheet" href="css/tailwind.min.css?v=5.2.0">
-  <link rel="stylesheet" href="css/styles.css?v=5.4.0">
-  <style>
-    body { background-color: var(--bg-primary); color: var(--text-primary); font-family: var(--font-sans); }
-  </style>
-<link rel="stylesheet" href="css/kt-elias-pages.css?v=6.6"><script src="js/kt-elias-pages.js?v=6.6" defer></script><link rel="stylesheet" href="css/kt-navigation.css?v=6.6"></head>
-<body class="p-4 sm:p-10 max-w-6xl mx-auto space-y-10 sm:space-y-12 kt-v58 kt-special">
-  <div id="fullscreenMenu" class="fullscreen-menu kt-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
-    <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
-      <div class="flex items-center justify-between pb-6 border-b border-white/[0.08]">
-        <div class="flex items-center gap-3">
-          <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-          <span class="font-display font-bold text-white tracking-wider text-sm">Menu</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
-            <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
-            <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
-          </button>
-          <button id="closeMenuBtn" aria-label="Close Navigation" class="w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#8E95A5] hover:text-white rounded-full bg-white/[0.06] transition-colors">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-
-      <nav class="kt-index-links" aria-label="All pages"><a href="index.html" class="menu-item-editorial"><span class="item-title">Home</span><span class="kt-index-arrow">↗</span></a><a href="projects.html" class="menu-item-editorial"><span class="item-title">Work</span><span class="kt-index-arrow">↗</span></a><a href="about.html" class="menu-item-editorial"><span class="item-title">About</span><span class="kt-index-arrow">↗</span></a><a href="experience.html" class="menu-item-editorial"><span class="item-title">Experience</span><span class="kt-index-arrow">↗</span></a><a href="ai-lab.html" class="menu-item-editorial"><span class="item-title">AI Lab</span><span class="kt-index-arrow">↗</span></a><a href="resume.html" class="menu-item-editorial"><span class="item-title">Resume</span><span class="kt-index-arrow">↗</span></a><a href="recruiter.html" class="menu-item-editorial"><span class="item-title">Recruiter</span><span class="kt-index-arrow">↗</span></a><a href="contact.html" class="menu-item-editorial"><span class="item-title">Contact</span><span class="kt-index-arrow">↗</span></a><details class="kt-menu-more" open><summary>More pages</summary><div><a href="skills.html" class="menu-item-editorial"><span class="item-title">Skills</span><span class="kt-index-arrow">↗</span></a><a href="education.html" class="menu-item-editorial"><span class="item-title">Education</span><span class="kt-index-arrow">↗</span></a><a href="services.html" class="menu-item-editorial"><span class="item-title">Services</span><span class="kt-index-arrow">↗</span></a><a href="brand-showcase.html" class="menu-item-editorial" aria-current="page"><span class="item-title">Brand identity</span><span class="kt-index-arrow">↗</span></a></div></details></nav><div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
-        <span>AHMEDABAD, GUJARAT, INDIA · +91 8849213790</span>
-        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-          <a href="mailto:krish.trivedi28@gmail.com" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">EMAIL</a>
-          <a href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">GITHUB</a>
-          <!-- TODO: Verify/adjust LinkedIn profile slug if needed -->
-          <a href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">LINKEDIN</a>
-          <a href="https://wa.me/918849213790" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline inline-flex items-center min-h-[44px] px-1">WHATSAPP</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <header class="luxury-navbar kt-nav-shell" id="navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between kt-nav-row">
-      <a href="index.html" class="flex items-center gap-3.5 group kt-nav-brand">
-        <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-        <span class="kt-nav-wordmark">KRISH TRIVEDI</span></a>
-
-      <nav class="kt-desktop-nav kt-nav-links" aria-label="Primary navigation"><a href="index.html" class="nav-link">Home</a><a href="projects.html" class="nav-link">Work</a><a href="about.html" class="nav-link">About</a><a href="experience.html" class="nav-link">Experience</a><a href="ai-lab.html" class="nav-link">AI Lab</a></nav><div class="flex items-center gap-3 kt-nav-actions">
-        <!-- Theme Toggle Switcher -->
-        <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
-          <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
-          <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
-        </button>
-        <a class="btn-nav-cta kt-contact kt-nav-contact" href="contact.html">Contact ↗</a>
-        
-      </div>
-    </div>
-  </header>
-<button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open site menu" class="menu-toggle-btn kt-index-button kt-nav-index kt-side-menu"><i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i><span>Menu</span></button>
-
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <!-- Header -->
-  <header class="border-b border-[#E6E4DE] pb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-    <div>
-      <span class="text-xs font-mono tracking-widest text-[#526BFF] uppercase">Official Brand Identity System</span>
-      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mt-1 text-[#171717] kt-display-name">KRISH TRIVEDI</h1>
-      <p class="text-sm font-mono text-[#777777] mt-1">AI Developer · Intelligent Applications · Automation &amp; Technology</p>
-    </div>
-    <div class="flex items-center gap-3">
-      <a href="index.html" class="btn-luxury btn-primary-dark text-xs min-h-[44px] py-2 px-4">← Back to Portfolio</a>
-    </div>
-  </header>
-  <main id="main-content" tabindex="-1" class="space-y-10 sm:space-y-12">
-
-  <!-- 1. Original vs Vector Comparison -->
-  <section class="space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-      <h2 class="text-xl font-bold tracking-tight">01 — Uploaded Logo vs. Mathematical Vector Reconstruction</h2>
-      <span class="text-xs font-mono text-emerald-600 font-bold bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">100% Sub-Pixel Geometry Match</span>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Original Upload -->
-      <div class="luxury-card p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-mono text-[#777777] uppercase">Original User Upload (Raster JPG)</span>
-            <span class="text-xs font-mono text-[#777777]">1024 × 682 px</span>
-          </div>
-          <div class="bg-[#FAF6F3] p-4 rounded border border-[#E6E4DE] flex items-center justify-center">
-            <img src="img/krish-trivedi-brand-logo.webp" alt="Original Upload" class="w-full max-w-md h-auto shadow-sm" decoding="async">
-          </div>
-        </div>
-        <p class="text-xs text-[#777777] mt-4 font-mono">Reference source provided by Krish Trivedi.</p>
-      </div>
-
-      <!-- Vector SVG Version -->
-      <div class="luxury-card p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-mono text-[#526BFF] uppercase font-bold">Infinite Resolution Vector SVG</span>
-            <span class="text-xs font-mono text-[#526BFF]">Lossless SVG Path</span>
-          </div>
-          <div class="bg-[#FAF6F3] p-4 rounded border border-[#E6E4DE] flex items-center justify-center">
-            <img src="img/krish-trivedi-logo-canvas.svg" alt="Vector Brand Canvas" class="w-full max-w-md h-auto shadow-sm" decoding="async" loading="lazy">
-          </div>
-        </div>
-        <div class="flex items-center justify-between mt-4">
-          <p class="text-xs text-[#777777] font-mono">Clean mathematical SVG path. Razor sharp at any scale.</p>
-          <a href="img/krish-trivedi-logo-canvas.svg" download class="text-xs font-mono text-[#526BFF] hover:underline font-bold">Download SVG ↓</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Brand Identity Assets Grid -->
-  <section class="space-y-6">
-    <h2 class="text-xl font-bold tracking-tight">02 — Official Brand Vector Assets Suite</h2>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      
-      <!-- Dark Monogram -->
-      <div class="luxury-card p-6 flex flex-col items-center justify-between text-center">
-        <span class="text-xs font-mono text-[#777777] uppercase mb-4">Dark Monogram (Light Mode)</span>
-        <div class="w-32 h-24 flex items-center justify-center my-4">
-          <img src="img/logo-kt-dark.svg" alt="KT Dark" class="w-24 h-auto" decoding="async" loading="lazy">
-        </div>
-        <div class="w-full pt-4 border-t border-[#E6E4DE] flex items-center justify-between text-xs font-mono">
-          <span class="text-[#777777]">#171717</span>
-          <a href="img/logo-kt-dark.svg" download class="text-[#526BFF] hover:underline">SVG ↓</a>
-        </div>
-      </div>
-
-      <!-- Light Monogram on Dark -->
-      <div class="luxury-card-dark p-6 flex flex-col items-center justify-between text-center bg-[#10131D]">
-        <span class="text-xs font-mono text-[#8E95A5] uppercase mb-4">Light Monogram (Dark Mode)</span>
-        <div class="w-32 h-24 flex items-center justify-center my-4">
-          <img src="img/logo-kt-light.svg" alt="KT Light" class="w-24 h-auto" decoding="async" loading="lazy">
-        </div>
-        <div class="w-full pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
-          <span class="text-[#8E95A5]">#FFFFFF</span>
-          <a href="img/logo-kt-light.svg" download class="text-[#526BFF] hover:underline">SVG ↓</a>
-        </div>
-      </div>
-
-      <!-- Metallic Silver & Cobalt Edition -->
-      <div class="luxury-card-dark p-6 flex flex-col items-center justify-between text-center bg-[#10131D]">
-        <span class="text-xs font-mono text-[#8E95A5] uppercase mb-4">Metallic Silver &amp; Cobalt</span>
-        <div class="w-32 h-24 flex items-center justify-center my-4">
-          <img src="img/logo-kt-silver.svg" alt="KT Silver" class="w-24 h-auto" decoding="async" loading="lazy">
-        </div>
-        <div class="w-full pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
-          <span class="text-[#8E95A5]">Silver + #526BFF</span>
-          <a href="img/logo-kt-silver.svg" download class="text-[#526BFF] hover:underline">SVG ↓</a>
-        </div>
-      </div>
-
-      <!-- Favicon -->
-      <div class="luxury-card p-6 flex flex-col items-center justify-between text-center">
-        <span class="text-xs font-mono text-[#777777] uppercase mb-4">Official Favicon</span>
-        <div class="w-32 h-24 flex items-center justify-center my-4">
-          <img src="favicon.svg" alt="Krish Trivedi KT Favicon" class="w-16 h-16 shadow-lg rounded-xl" decoding="async" loading="lazy">
-        </div>
-        <div class="w-full pt-4 border-t border-[#E6E4DE] flex items-center justify-between text-xs font-mono">
-          <span class="text-[#777777]">favicon.svg</span>
-          <a href="favicon.svg" download class="text-[#526BFF] hover:underline">SVG ↓</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 3. Full Brand Lockups -->
-  <section class="space-y-6">
-    <h2 class="text-xl font-bold tracking-tight">03 — Full Horizontal &amp; Canvas Brand Lockups</h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Dark Lockup on Light -->
-      <div class="luxury-card p-6 space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-mono text-[#777777] uppercase">Full Brand Lockup — Light Background</span>
-          <a href="img/logo-full-dark.svg" download class="text-xs font-mono text-[#526BFF] hover:underline">Download SVG ↓</a>
-        </div>
-        <div class="bg-white p-6 rounded border border-[#E6E4DE] flex items-center justify-center">
-          <img src="img/logo-full-dark.svg" alt="Full Lockup Dark" class="w-full max-w-sm h-auto" decoding="async" loading="lazy">
-        </div>
-      </div>
-
-      <!-- Light Lockup on Obsidian Dark -->
-      <div class="luxury-card-dark p-6 space-y-4 bg-[#10131D]">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-mono text-[#8E95A5] uppercase">Full Brand Lockup — Dark Obsidian</span>
-          <a href="img/logo-full-light.svg" download class="text-xs font-mono text-[#526BFF] hover:underline">Download SVG ↓</a>
-        </div>
-        <div class="bg-[#0A0C14] p-6 rounded border border-white/[0.08] flex items-center justify-center">
-          <img src="img/logo-full-light.svg" alt="Full Lockup Light" class="w-full max-w-sm h-auto" decoding="async" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Typography & Color Specifications -->
-  <section class="luxury-card p-5 sm:p-8 space-y-6">
-    <h2 class="text-xl font-bold tracking-tight">04 — Brand Identity Specifications</h2>
-
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 font-mono text-xs">
-      <div class="space-y-2 border-l-2 border-[#526BFF] pl-4">
-        <span class="text-[#777777] uppercase block">Color Palette</span>
-        <div class="space-y-1">
-          <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#FAF6F3] border border-[#E6E4DE]"></span><span>#FAF6F3 (Warm Linen Paper)</span></div>
-          <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#171717]"></span><span>#171717 (Graphite Black)</span></div>
-          <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#526BFF]"></span><span>#526BFF (Cobalt Accent)</span></div>
-          <div class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#10131D]"></span><span>#10131D (Obsidian Dark)</span></div>
-        </div>
-      </div>
-
-      <div class="space-y-2 border-l-2 border-[#171717] pl-4">
-        <span class="text-[#777777] uppercase block">Typography Stack</span>
-        <p class="text-sm font-sans font-bold">Space Grotesk &amp; Inter</p>
-        <p class="text-[#777777]">Brand Name: 600 Semi-Bold · 0.38em Tracking</p>
-        <p class="text-[#777777]">Pillars Tagline: 500 Medium · 0.24em Tracking</p>
-      </div>
-
-      <div class="space-y-2 border-l-2 border-emerald-500 pl-4">
-        <span class="text-[#777777] uppercase block">Monogram Architecture</span>
-        <p class="text-[#777777]">Aspect Ratio: 1.92 : 1 (322 × 168 px)</p>
-        <p class="text-[#777777]">Stroke Uniformity: 27 px constant width</p>
-        <p class="text-[#777777]">Architectural Slit: 5 px negative space gap</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Premium Branded Page Preloader (HPAD Luxury Cinematic Style) -->
-  <div id="pagePreloader" aria-hidden="true">
-    <div class="preloader-logo-wrap" style="position: relative; width: 84px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">
-      <img src="img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="w-20 h-auto" style="width: 76px; height: auto;" decoding="async" loading="lazy">
-    </div>
-    <div class="preloader-progress-track" style="width: 140px; height: 2px; background-color: rgba(255, 255, 255, 0.1); position: relative; overflow: hidden; border-radius: 2px;">
-      <div class="preloader-progress-bar" style="position: absolute; top: 0; left: 0; height: 100%; width: 0%; background-color: #8B5CF6;"></div>
-    </div>
-    <div class="preloader-status" style="font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8E95A5; margin-top: 14px;">INITIALIZING SYSTEM</div>
-  </div>
-</main>
-<script src="js/main.js?v=6.0"></script></body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krish Trivedi — Brand Identity &amp; Vector Logo Suite</title><meta name="description" content="Official brand identity, typography specs, and vector logo suite for Krish Trivedi — AI Developer &amp; Systems Architect based in Ahmedabad, Gujarat, India."><meta name="author" content="Krish Trivedi"><meta name="robots" content="index, follow"><meta name="theme-color" content="#071a1e">
+<link rel="canonical" href="https://krishtrivedi.in/brand-showcase.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Krish Trivedi"><meta property="og:url" content="https://krishtrivedi.in/brand-showcase.html"><meta property="og:title" content="Krish Trivedi — Brand Identity &amp; Vector Logo Suite"><meta property="og:description" content="Official brand identity, typography specs, and vector logo suite for Krish Trivedi — AI Developer &amp; Systems Architect based in Ahmedabad, Gujarat, India.">
+<meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png?v=9acf9868"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Krish Trivedi, AI Developer and Systems Architect">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Krish Trivedi — Brand Identity &amp; Vector Logo Suite"><meta name="twitter:description" content="Official brand identity, typography specs, and vector logo suite for Krish Trivedi — AI Developer &amp; Systems Architect based in Ahmedabad, Gujarat, India."><meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png?v=9acf9868">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./favicon-96x96.png"><link rel="icon" href="./favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<script>if(location.hostname==='www.krishtrivedi.in')location.replace('https://krishtrivedi.in'+location.pathname+location.search+location.hash);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('anim');try{if(sessionStorage.getItem('kt_nav')){h.classList.add('arriving');sessionStorage.removeItem('kt_nav')}}catch(e){}setTimeout(function(){if(!window.KT_READY)h.classList.remove('anim','arriving')},3500)}</script>
+<link rel="preload" as="font" type="font/woff2" href="./kt/fonts/archivo-latin.woff2" crossorigin><link rel="stylesheet" href="./kt/kt.css?v=9acf9868">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://krishtrivedi.in/#person", "name": "Krish Trivedi", "url": "https://krishtrivedi.in/", "image": "https://krishtrivedi.in/img/og-preview.png", "jobTitle": "AI Developer & Systems Architect", "worksFor": {"@type": "Organization", "name": "Hiren Patel Architect (HPAD)", "url": "https://hpad.co.in/"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "JG University"}, "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "India"}, "sameAs": ["https://github.com/Krishhtrivedi", "https://www.linkedin.com/in/krish-trivedi-149915283"], "knowsAbout": ["Artificial Intelligence", "Generative AI", "Autonomous Agents", "Full-Stack Development", "Machine Learning", "FastAPI", "Next.js", "Python", "TypeScript", "Docker", "Supabase", "Financial Automation"]}</script></head><body><a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap top-in"><a class="logo" href="./index.html" aria-label="Krish Trivedi, home"><svg viewBox="0 0 322 168" aria-hidden="true"><path fill="var(--ink)" d="M 0 0 L 27 0 L 27 101 L 28 102 L 107 19 L 118 11 L 128 6 L 142 2 L 278 2 L 279 3 L 322 3 L 322 29 L 228 29 L 227 28 L 147 28 L 146 29 L 142 29 L 136 31 L 126 37 L 94 69 L 89 75 L 90 77 L 101 80 L 119 90 L 142 112 L 156 129 L 175 149 L 192 162 L 202 167 L 204 167 L 200 167 L 199 168 L 178 168 L 177 167 L 171 167 L 167 165 L 164 165 L 149 157 L 137 146 L 120 126 L 109 115 L 95 105 L 80 100 L 67 100 L 57 103 L 50 107 L 34 122 L 0 160 L 0 1 Z"/><path fill="var(--acc)" d="M218 34h27v133h-27z"/></svg></a><nav aria-label="Main"><a href="./projects.html">Work</a><a href="./about.html">About</a><a href="./experience.html">Experience</a><a href="./skills.html">Skills</a><a href="./ai-lab.html">AI Lab</a><a href="./contact.html">Contact</a></nav><a class="btn" href="./Krish-Trivedi-Resume.pdf" download>Resume</a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
+<div class="menu" id="menu"><div class="wrap menu-in"><nav class="menu-big" aria-label="All pages"><a href="./index.html">Home</a><a href="./projects.html">Work</a><a href="./about.html">About</a><a href="./experience.html">Experience</a><a href="./skills.html">Skills</a><a href="./ai-lab.html">AI Lab</a><a href="./contact.html">Contact</a></nav><div class="menu-side"><a href="./education.html">Education</a><a href="./services.html">Services</a><a href="./resume.html">Resume</a><a href="./recruiter.html">For recruiters</a><a href="./brand-showcase.html" aria-current="page">Brand identity</a><a class="txt" href="mailto:krish.trivedi28@gmail.com">krish.trivedi28@gmail.com</a></div></div></div>
+<main id="main" tabindex="-1"><header class="ph"><div class="wrap"><h1 class="d1" data-h>Brand identity</h1><p class="lead" data-r>The KT monogram and lockups, as vector files you can download.</p></div></header><div class="wrap grid3" style="padding-bottom:var(--sec)"><article class="glass" data-r><div style="background:#FFFFFF;border-radius:16px;padding:34px;display:grid;place-items:center;height:210px"><img src="./img/logo-kt-dark.svg" alt="Dark monogram" style="max-height:140px;width:auto" width="322" height="168"></div><h2 class="d3">Dark monogram</h2><p><a class="txt" href="./img/logo-kt-dark.svg" download>Download SVG</a></p></article><article class="glass" data-r><div style="background:#171717;border-radius:16px;padding:34px;display:grid;place-items:center;height:210px"><img src="./img/logo-kt-light.svg" alt="Light monogram" style="max-height:140px;width:auto" width="322" height="168"></div><h2 class="d3">Light monogram</h2><p><a class="txt" href="./img/logo-kt-light.svg" download>Download SVG</a></p></article><article class="glass" data-r><div style="background:#10131D;border-radius:16px;padding:34px;display:grid;place-items:center;height:210px"><img src="./img/logo-kt-silver.svg" alt="Metallic silver and cobalt" style="max-height:140px;width:auto" width="322" height="168"></div><h2 class="d3">Metallic silver and cobalt</h2><p><a class="txt" href="./img/logo-kt-silver.svg" download>Download SVG</a></p></article><article class="glass" data-r><div style="background:#10131D;border-radius:16px;padding:34px;display:grid;place-items:center;height:210px"><img src="./img/logo-full-light.svg" alt="Full lockup, light" style="max-height:140px;width:auto" width="322" height="168"></div><h2 class="d3">Full lockup, light</h2><p><a class="txt" href="./img/logo-full-light.svg" download>Download SVG</a></p></article><article class="glass" data-r><div style="background:#FAF6F3;border-radius:16px;padding:34px;display:grid;place-items:center;height:210px"><img src="./img/logo-full-dark.svg" alt="Full lockup, dark" style="max-height:140px;width:auto" width="322" height="168"></div><h2 class="d3">Full lockup, dark</h2><p><a class="txt" href="./img/logo-full-dark.svg" download>Download SVG</a></p></article></div><div class="wrap" style="padding-bottom:var(--sec)"><dl class="facts"><div><dt>Monogram ratio</dt><dd>1.92 : 1 (322 × 168 px)</dd></div><div><dt>Stroke</dt><dd>27 px constant width</dd></div><div><dt>Slit</dt><dd>5 px negative space gap</dd></div><div><dt>Brand name type</dt><dd>Space Grotesk 600, 0.38em tracking</dd></div></dl></div><section class="contact" id="contact" aria-labelledby="ct"><div class="wrap sec">
+<h2 class="d1" id="ct" data-h>Let’s build something intelligent.</h2>
+<div class="contact-grid"><div>
+<p class="lead" data-r>Whether you are planning an autonomous AI application, looking to automate existing business workflows, or seeking enterprise systems consulting, let’s talk.</p>
+<div class="clist"><p data-r><a class="mail" href="mailto:krish.trivedi28@gmail.com">krish.trivedi28@gmail.com</a></p>
+<div class="btns" data-r><button class="btn" type="button" data-copy="krish.trivedi28@gmail.com">Copy email</button><a class="btn" href="https://wa.me/918849213790" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:+918849213790">Call +91 8849213790</a></div>
+<div class="btns" data-r><a class="btn" href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener">GitHub</a><a class="btn pri" href="./Krish-Trivedi-Resume.pdf" download>Download resume</a></div>
+<p class="mute" data-r>Ahmedabad, Gujarat, India. Indian Standard Time (UTC+5:30).</p></div></div>
+<form id="contactForm" novalidate data-r><p>Write your message here and I’ll prepare an email draft for you. Nothing is sent until you send it from your own email app.</p>
+<label>Your name<input id="contactName" name="name" autocomplete="name" required></label>
+<label>Your email<input id="contactEmail" name="email" type="email" autocomplete="email" required></label>
+<label>Subject<input id="contactSubject" name="subject"></label>
+<label>Message<textarea id="contactMessage" name="message" required></textarea></label>
+<input class="hp" id="contactHoneypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn pri" type="submit">Prepare email draft</button><div id="contactStatusAlert" role="status"></div>
+<noscript>JavaScript is off. Please email krish.trivedi28@gmail.com directly.</noscript></form></div></div></section></main>
+<footer><div class="wrap foot"><div><h2>Krish Trivedi</h2><p style="color:#d9c9b2;max-width:30ch">AI developer and systems architect. Ahmedabad, Gujarat, India.</p></div>
+<div><h2>Pages</h2><a href="./projects.html">Work</a><a href="./about.html">About</a><a href="./experience.html">Experience</a><a href="./skills.html">Skills</a><a href="./ai-lab.html">AI Lab</a><a href="./contact.html">Contact</a></div><div><h2>More</h2><a href="./education.html">Education</a><a href="./services.html">Services</a><a href="./resume.html">Resume</a><a href="./recruiter.html">For recruiters</a><a href="./brand-showcase.html">Brand identity</a></div>
+<div><h2>Connect</h2><a href="mailto:krish.trivedi28@gmail.com">Email</a><a href="https://wa.me/918849213790" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener">GitHub</a></div></div>
+<div class="wrap legal"><p>© 2026 Krish Trivedi</p><button type="button" data-top>Back to top</button></div><p class="giant" aria-hidden="true">KRISH TRIVEDI</p></footer>
+<div class="curtain" aria-hidden="true"><svg viewBox="0 0 322 168" aria-hidden="true"><path fill="var(--ink)" d="M 0 0 L 27 0 L 27 101 L 28 102 L 107 19 L 118 11 L 128 6 L 142 2 L 278 2 L 279 3 L 322 3 L 322 29 L 228 29 L 227 28 L 147 28 L 146 29 L 142 29 L 136 31 L 126 37 L 94 69 L 89 75 L 90 77 L 101 80 L 119 90 L 142 112 L 156 129 L 175 149 L 192 162 L 202 167 L 204 167 L 200 167 L 199 168 L 178 168 L 177 167 L 171 167 L 167 165 L 164 165 L 149 157 L 137 146 L 120 126 L 109 115 L 95 105 L 80 100 L 67 100 L 57 103 L 50 107 L 34 122 L 0 160 L 0 1 Z"/><path fill="var(--acc)" d="M218 34h27v133h-27z"/></svg></div><div class="ring" aria-hidden="true"><span>View</span></div>
+<script defer src="./kt/vendor/gsap.min.js"></script><script defer src="./kt/vendor/ScrollTrigger.min.js"></script><script defer src="./kt/vendor/lenis.min.js"></script><script defer src="./kt/kt.js?v=9acf9868"></script></body></html>
