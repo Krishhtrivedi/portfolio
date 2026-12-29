@@ -41,7 +41,7 @@
       if (defaultPercentage < 25) {
         riskMeter.style.backgroundColor = '#6fe0a6';
       } else if (defaultPercentage < 55) {
-        riskMeter.style.backgroundColor = '#ffb224';
+        riskMeter.style.backgroundColor = '#e6b95c';
       } else {
         riskMeter.style.backgroundColor = '#ff7a5c';
       }
