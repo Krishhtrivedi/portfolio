@@ -49,6 +49,51 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); burger.focus(); } });
   const toTop = $('[data-top]'); if (toTop) toTop.addEventListener('click', () => go(0));
 
+  /* light and dark: the choice is kept for the next visit */
+  const tog = $('[data-theme]'), store = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const label = () => tog.setAttribute('aria-label', root.classList.contains('light') ? 'Switch to dark mode' : 'Switch to light mode');
+  label();
+  tog.addEventListener('click', () => {
+    const swap = () => {
+      const on = root.classList.toggle('light');
+      $('meta[name=theme-color]').content = on ? '#f7f0e1' : '#161412'; store('kt_theme', on ? 'light' : 'dark'); label();
+    };
+    document.startViewTransition && !calm ? document.startViewTransition(swap) : swap();
+  });
+
+  /* the WhatsApp button steps aside for the footer and while someone types */
+  const wa = $('.wa'), foot = $('footer');
+  if (wa && window.IntersectionObserver) {
+    let end = false, typing = false; const set = () => wa.classList.toggle('off', end || typing);
+    new IntersectionObserver(x => { end = x[0].isIntersecting; set(); }).observe(foot);
+    document.addEventListener('focusin', e => { typing = e.target.matches('input:not([type=range]),textarea') && innerWidth < 1081; set(); });
+    document.addEventListener('focusout', () => { typing = false; set(); });
+  }
+
+  /* GitHub: draw the saved calendar, then refresh it when the section comes near */
+  const git = $('.git');
+  if (git) {
+    const heat = $('#gitHeat');
+    const draw = (start, l) => {
+      const off = new Date(start + 'T00:00:00Z').getUTCDay(), p = ['', '', '', '', ''];
+      [...l].forEach((v, i) => { const n = i + off; p[v] += `M${(n / 7 | 0) * 14} ${n % 7 * 14}h11v11h-11z`; });
+      heat.setAttribute('viewBox', `0 0 ${Math.ceil((l.length + off) / 7) * 14 - 3} 95`);
+      heat.innerHTML = p.map((d, i) => `<path class="l${i}" d="${d}"/>`).join('');
+    };
+    draw(heat.dataset.start, heat.dataset.l);
+    const put = (id, v) => { const n = $(id); n.dataset.n = v; if (!move || n.dataset.done) n.textContent = v; };
+    const live = async () => {
+      const u = git.dataset.user, get = async a => { const r = await fetch(a); if (!r.ok) throw 0; return r.json(); };
+      try {
+        const [me, c] = await Promise.all([get('https://api.github.com/users/' + u), get(`https://github-contributions-api.jogruber.de/v4/${u}?y=last`)]);
+        put('#gitR', +me.public_repos); put('#gitC', +c.total.lastYear);
+        draw(c.contributions[0].date, c.contributions.map(d => Math.min(4, Math.max(0, d.level | 0))).join(''));
+        $('#gitS').textContent = 'Live from GitHub';
+      } catch {} /* the saved copy and its date stay */
+    };
+    if (window.IntersectionObserver) new IntersectionObserver((x, o) => { if (x[0].isIntersecting) { o.disconnect(); live(); } }, { rootMargin: '500px' }).observe(git);
+  }
+
   /* page transitions */
   const curtain = $('.curtain');
   const uncover = () => {
@@ -73,22 +118,33 @@
   });
   addEventListener('pageshow', e => { if (e.persisted) { curtain.style.clipPath = ''; setMenu(false); } });
 
-  /* contact: copies the address, and prepares a draft the visitor sends */
+  /* contact: copies the address, sends the message, and offers an email draft if sending fails */
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     const was = b.textContent;
     try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = b.dataset.copy; }
     setTimeout(() => { b.textContent = was; }, 2200);
   }));
   const form = $('#contactForm');
-  if (form) form.addEventListener('submit', e => {
+  if (form) form.addEventListener('submit', async e => {
     e.preventDefault();
     const v = id => $('#' + id).value.trim(), box = $('#contactStatusAlert');
     if (v('contactHoneypot')) return;
     const say = (t, d) => { box.replaceChildren(); const b = document.createElement('strong'), p = document.createElement('p'); b.textContent = t; p.textContent = d; box.append(b, p); };
-    const name = v('contactName'), email = v('contactEmail'), subject = v('contactSubject') || 'Project collaboration inquiry', msg = v('contactMessage');
+    const name = v('contactName'), email = v('contactEmail'), subject = `Portfolio message from ${name}`, msg = v('contactMessage');
     if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || msg.length < 10) return say('Check your details', 'Enter your name, a valid email and a message of at least 10 characters.');
+    const key = form.dataset.key, btn = $('[type=submit]', form);
+    if (key) {
+      const was = btn.textContent; btn.disabled = true; btn.textContent = 'Sending';
+      let ok = false;
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: key, subject, from_name: name, name, email, message: msg }), signal: AbortSignal.timeout(15000) });
+        ok = r.ok && (await r.json()).success === true;
+      } catch {}
+      btn.disabled = false; btn.textContent = was;
+      if (ok) { form.reset(); return say('Message sent', 'Thank you. I will reply to the email address you gave.'); }
+    }
     const body = `Hello Krish,\n\nMy name is ${name} (${email}).\n\n${msg}`;
-    say('Your draft is ready, not sent yet', 'Open your email app to review and send it, or copy the text. This site does not send messages by itself.');
+    say(key ? 'The message could not be sent' : 'Your draft is ready, not sent yet', key ? 'Your text is safe. Send it from your own email app instead, or copy it.' : 'Open your email app to review and send it, or copy the text.');
     const act = document.createElement('div'), open = document.createElement('a'), copy = document.createElement('button');
     act.className = 'btns'; open.className = copy.className = 'btn'; copy.type = 'button';
     open.href = `mailto:krish.trivedi28@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -114,7 +170,7 @@
       gsap.to(ring, { width: view ? 84 : hot ? 58 : 36, height: view ? 84 : hot ? 58 : 36, margin: view ? -42 : hot ? -29 : -18, duration: .35, ease: 'power3' });
     });
     root.addEventListener('pointerleave', () => { seen = false; gsap.to(ring, { opacity: 0, duration: .2 }); });
-    $$('.btn,.burger').forEach(b => {
+    $$('.btn,.burger,.tog,.wa').forEach(b => {
       const x = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), y = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' });
       b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .28); y((e.clientY - r.top - r.height / 2) * .38); });
       b.addEventListener('pointerleave', () => { x(0); y(0); });
@@ -150,7 +206,7 @@
       const chars = lines.flatMap(l => { const t = l.textContent; l.textContent = ''; return [...t].map(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; l.append(s); return s; }); });
       gsap.set(['.hero-name>span', '.hero-me', '.hero-copy', '.hero-sun'], { opacity: 1 });
       const me = $('.hero-me img');
-      gsap.timeline({ defaults: { ease: 'power4.out' }, delay: root.classList.contains('arriving') ? .4 : .1 })
+      gsap.timeline({ defaults: { ease: 'power4.out' }, delay: root.classList.contains('intro-on') ? .7 : root.classList.contains('arriving') ? .4 : .1 })
         .from('.hero-sun', { scale: 0, duration: 1.3, ease: 'expo.out' }, 0)
         .from(me, { yPercent: 22, opacity: 0, duration: 1.2 }, .2)
         .from(chars, { yPercent: 70, opacity: 0, duration: 1, stagger: .035 }, .25)
@@ -213,8 +269,8 @@
     $$('.ph h1').forEach(h => gsap.to(h, { y: -50, ease: 'none', scrollTrigger: { trigger: h.closest('.ph'), start: 'top top', end: 'bottom top', scrub: true } }));
     /* counters */
     $$('[data-n]').forEach(n => {
-      const end = +n.dataset.n, suf = n.dataset.s || '', o = { v: 0 }; n.textContent = '0' + suf;
-      gsap.to(o, { v: end, duration: 1.7, ease: 'power3.out', onUpdate: () => { n.textContent = Math.round(o.v) + suf; }, scrollTrigger: { trigger: n, start: 'top 90%', once: true } });
+      const suf = n.dataset.s || '', o = { v: 0 }; n.textContent = '0' + suf;
+      gsap.to(o, { v: 1, duration: 1.7, ease: 'power3.out', onUpdate: () => { n.textContent = Math.round(o.v * n.dataset.n) + suf; }, onComplete: () => { n.dataset.done = 1; }, scrollTrigger: { trigger: n, start: 'top 90%', once: true } });
     });
     /* project cards settle back as the next one covers them */
     gsap.matchMedia().add('(min-width:1081px)', () => {
