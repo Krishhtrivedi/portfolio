@@ -1,413 +1,56 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-<head>
-  <link rel="stylesheet" href="../css/tailwind.min.css?v=5.2.0"><script src="../js/kt-icons.js" defer></script><meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- Canonical Hostname Enforcer (Redirect www -> apex) -->
-  <script>
-    if (window.location.hostname === 'www.krishtrivedi.in') {
-      window.location.replace('https://krishtrivedi.in' + window.location.pathname + window.location.search + window.location.hash);
-    }
-  </script>
-
-  <title>AI Lab — Krish Trivedi | Experimental Technology Studio</title>
-  <meta name="description" content="Interactive AI Laboratory by Krish Trivedi: Live prompt engineering playground, XGBoost credit risk simulator, agent pipeline visualizer, and live CLI.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://krishtrivedi.in/ai-lab.html">
-
-  <!-- Open Graph / Social Cards -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://krishtrivedi.in/ai-lab.html">
-  <meta property="og:title" content="AI Lab — Krish Trivedi | Experimental Technology Studio">
-  <meta property="og:description" content="Interactive AI Laboratory by Krish Trivedi: Live prompt engineering playground, XGBoost credit risk simulator, agent pipeline visualizer, and live CLI.">
-  <meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png?v=6.6">
-  <meta property="og:image:alt" content="Krish Trivedi — AI Developer and Full-Stack Engineer">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:site_name" content="Krish Trivedi">
-
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://krishtrivedi.in/ai-lab.html">
-  <meta name="twitter:title" content="AI Lab — Krish Trivedi | Experimental Technology Studio">
-  <meta name="twitter:description" content="Interactive AI Laboratory by Krish Trivedi: Live prompt engineering playground, XGBoost credit risk simulator, agent pipeline visualizer, and live CLI.">
-  <meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png?v=6.6">
-  <meta name="twitter:image:alt" content="Krish Trivedi — AI Developer and Full-Stack Engineer">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
-  <!-- Preconnect to Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-
-  <!-- Immediate Zero-FOUC Theme & Session Preloader Initializer -->
-  <script>
-    (function() {
-      try {
-        let theme = localStorage.getItem('kt_theme');
-        if (!theme) {
-          const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          theme = 'light';
-        }
-        document.documentElement.setAttribute('data-theme', theme);
-        if (theme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-        const ua = navigator.userAgent || '';
-        const isBot = /bot|google|crawl|spider|slurp|bing|duckduck|yandex|baidu|lighthouse|pagespeed|chrome-lighthouse|headless|inspectiontool|ptst|applebot|facebookexternalhit|twitterbot|linkedinbot/i.test(ua) || !!navigator.webdriver;
-        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const visited = sessionStorage.getItem('kt_visited') === 'true';
-        if (isBot || reducedMotion) {
-          document.documentElement.classList.add('seo-instant');
-        } else {
-          document.documentElement.classList.add('kt-animate-pending');
-          if (!visited) {
-            document.documentElement.classList.add('kt-preloader-active');
-          }
-        }
-        if (isBot || reducedMotion || visited) {
-          const s = document.createElement('style');
-          s.id = 'preloader-skip-style';
-          s.textContent = '#pagePreloader { display: none !important; }';
-          document.head.appendChild(s);
-        }
-      } catch (e) {}
-    })();
-  </script>
-  <noscript><style>#pagePreloader { display: none !important; } .hero-line-reveal, .hero-fade-reveal, .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .stagger-container > * { opacity: 1 !important; transform: none !important; }</style></noscript>
-  <!-- Custom Design System & Animation Stylesheet -->
-  <link rel="stylesheet" href="../css/styles.css?v=3.9.2">
-<link rel="stylesheet" href="../css/kt-elias-pages.css?v=6.6"><script src="../js/kt-elias-pages.js?v=6.6" defer></script><link rel="stylesheet" href="../css/kt-navigation.css?v=6.6"></head>
-<body class="bg-[#10131D] text-[#F5F3EE] font-sans antialiased relative architectural-grid-dark kt-v58">
-
-  <!-- Fullscreen Editorial Menu Overlay -->
-  <div id="fullscreenMenu" class="fullscreen-menu kt-drawer">
-    <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
-      <div class="flex items-center justify-between pb-6 border-b border-white/[0.08]">
-        <div class="flex items-center gap-3">
-          <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-          <span class="font-display font-bold text-white tracking-wider text-sm">Menu</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
-            <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
-            <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
-          </button>
-          <button id="closeMenuBtn" aria-label="Close Navigation" class="w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#8E95A5] hover:text-white rounded-full bg-white/[0.06] transition-colors">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-
-      <nav class="kt-index-links" aria-label="All pages"><a href="../index.html" class="menu-item-editorial"><span class="item-title">Home</span><span class="kt-index-arrow">↗</span></a><a href="../projects.html" class="menu-item-editorial"><span class="item-title">Work</span><span class="kt-index-arrow">↗</span></a><a href="../about.html" class="menu-item-editorial"><span class="item-title">About</span><span class="kt-index-arrow">↗</span></a><a href="../experience.html" class="menu-item-editorial"><span class="item-title">Experience</span><span class="kt-index-arrow">↗</span></a><a href="../ai-lab.html" class="menu-item-editorial" aria-current="page"><span class="item-title">AI Lab</span><span class="kt-index-arrow">↗</span></a><a href="../resume.html" class="menu-item-editorial"><span class="item-title">Resume</span><span class="kt-index-arrow">↗</span></a><a href="../recruiter.html" class="menu-item-editorial"><span class="item-title">Recruiter</span><span class="kt-index-arrow">↗</span></a><a href="../contact.html" class="menu-item-editorial"><span class="item-title">Contact</span><span class="kt-index-arrow">↗</span></a><details class="kt-menu-more"><summary>More pages</summary><div><a href="../skills.html" class="menu-item-editorial"><span class="item-title">Skills</span><span class="kt-index-arrow">↗</span></a><a href="../education.html" class="menu-item-editorial"><span class="item-title">Education</span><span class="kt-index-arrow">↗</span></a><a href="../services.html" class="menu-item-editorial"><span class="item-title">Services</span><span class="kt-index-arrow">↗</span></a><a href="../brand-showcase.html" class="menu-item-editorial"><span class="item-title">Brand identity</span><span class="kt-index-arrow">↗</span></a></div></details></nav><div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
-        <span>AHMEDABAD, GUJARAT, INDIA · +91 8849213790</span>
-        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-          <a href="mailto:krish.trivedi28@gmail.com" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">EMAIL</a>
-          <a href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">GITHUB</a>
-          <!-- TODO: Verify/adjust LinkedIn profile slug if needed -->
-          <a href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">LINKEDIN</a>
-          <a href="https://wa.me/918849213790" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline inline-flex items-center min-h-[44px] px-1">WHATSAPP</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Navigation Bar (Dark Styled for AI Lab) -->
-  <header class="luxury-navbar kt-nav-shell" id="navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between kt-nav-row">
-      <a href="../index.html" class="flex items-center gap-3.5 group kt-nav-brand">
-        <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-        <span class="kt-nav-wordmark">KRISH TRIVEDI</span></a>
-
-      <nav class="kt-desktop-nav kt-nav-links" aria-label="Primary navigation"><a href="../index.html" class="nav-link">Home</a><a href="../projects.html" class="nav-link">Work</a><a href="../about.html" class="nav-link">About</a><a href="../experience.html" class="nav-link">Experience</a><a href="../ai-lab.html" class="nav-link active" aria-current="page">AI Lab</a></nav><div class="flex items-center gap-3 kt-nav-actions">
-        <!-- Theme Toggle Switcher -->
-        <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
-          <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
-          <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
-        </button>
-        <span class="hidden lg:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/[0.1] text-xs font-mono text-emerald-400">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>Inference Online</span>
-        </span>
-        
-      </div>
-    </div>
-  </header>
-<button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open site menu" class="menu-toggle-btn kt-index-button kt-nav-index kt-side-menu"><i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i><span>Menu</span></button>
-
-  <!-- Main Content -->
-  <main class="pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- Lab Header -->
-    <div class="mb-16 kt-page-intro">
-      <div class="section-tag text-[#8E95A5]">
-        <span class="text-white">Experimental Technology Studio</span>
-      </div>
-      <h1 class="kt-page-title" aria-label="Ai Lab"><span class="kt-title-mask"><span>AI</span></span><span class="kt-title-mask"><span>LAB.</span></span></h1><p class="kt-subheadline">The Autonomous AI Lab. Interactive Models &amp; Live Workflows.</p><p class="text-lg text-[#8E95A5] mt-4 max-w-3xl leading-relaxed">
-        Test, inspect, and evaluate real intelligent tools in real time. Every demonstration below is functional and powered by live client-side algorithms.
-      </p>
-    </div>
-
-    <!-- 1. INTERACTIVE PROMPT PLAYGROUND -->
-    <section class="mb-16">
-      <div class="luxury-card-dark p-5 sm:p-8 lg:p-10">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-white/[0.08] mb-6 gap-4">
-          <div>
-            <div class="text-xs font-mono text-[#526BFF] uppercase tracking-wider">LABORATORY EXPERIMENT 01</div>
-            <h2 class="font-display font-bold text-2xl text-white mt-1">Prompt Playground &amp; Architecture Synthesizer</h2>
-          </div>
-          <div class="flex items-center gap-4 text-xs font-mono text-[#8E95A5]">
-            <div>Processed: <span id="aiLabTokenCount" class="text-white font-bold">245 tokens</span></div>
-            <div>Latency: <span id="aiLabLatency" class="text-emerald-400 font-bold">142 ms</span></div>
-          </div>
-        </div>
-
-        <p class="text-xs sm:text-sm text-[#8E95A5] leading-relaxed mb-4">
-          Choose a pre-configured architecture prompt preset below or type your own custom engineering inquiry:
-        </p>
-
-        <!-- Presets -->
-        <div class="flex flex-wrap gap-2 mb-4">
-          <button class="prompt-preset-chip min-h-[44px] flex items-center px-3.5 py-2 rounded-sm bg-white/[0.06] hover:bg-[#526BFF]/20 border border-white/[0.1] text-xs font-mono text-[#F5F3EE] transition-colors" data-preset="agent-architect">
-            🤖 Multi-Agent RAG Topology
-          </button>
-          <button class="prompt-preset-chip min-h-[44px] flex items-center px-3.5 py-2 rounded-sm bg-white/[0.06] hover:bg-[#526BFF]/20 border border-white/[0.1] text-xs font-mono text-[#F5F3EE] transition-colors" data-preset="security-audit">
-            🛡️ LLM Token &amp; Security Audit
-          </button>
-          <button class="prompt-preset-chip min-h-[44px] flex items-center px-3.5 py-2 rounded-sm bg-white/[0.06] hover:bg-[#526BFF]/20 border border-white/[0.1] text-xs font-mono text-[#F5F3EE] transition-colors" data-preset="data-pipeline">
-            ⚡ Playwright Ingestion Cluster
-          </button>
-        </div>
-
-        <!-- Input Box -->
-        <div class="space-y-4">
-          <textarea id="aiLabPromptInput" rows="3" placeholder="Enter an AI systems prompt or click a preset above..." class="w-full px-4 py-3 bg-[#0E121D] border border-white/[0.1] rounded-sm text-sm font-mono text-white placeholder-white/30 outline-none focus:border-[#526BFF] transition-colors resize-none">Design a resilient multi-agent architecture for enterprise customer logistics and invoice reconciliation.</textarea>
-          
-          <div class="flex justify-end">
-            <button id="aiLabRunPromptBtn" class="btn-luxury btn-accent text-xs w-full sm:w-auto min-h-[48px] justify-center py-2.5 px-6">
-              <span>RUN INFERENCE PIPELINE</span>
-              <i data-lucide="play" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Live Output Terminal -->
-        <div class="mt-6">
-          <div class="text-xs font-mono text-[#8E95A5] uppercase tracking-wider mb-2">SYNTHESIZED ARCHITECTURE OUTPUT:</div>
-          <pre id="aiLabPromptOutput" class="p-4 sm:p-6 bg-[#0B0E17] border border-white/[0.08] rounded-sm font-mono text-xs sm:text-sm text-emerald-400 overflow-x-auto leading-relaxed whitespace-pre-wrap break-words">[ARCHITECTURE BLUEPRINT: DUAL-AGENT RAG TOPOLOGY]
-------------------------------------------------------------
-1. INGESTION AGENT:
-   - Polling: AWS S3 bucket / Webhook listener for incoming PDF invoices.
-   - Processing: OCR via PyMuPDF + layout-aware tokenization.
-   - Guardrail: PII and PCI-DSS redaction pipeline prior to vectorization.
-
-2. VECTOR RETRIEVAL (FAISS / PGVECTOR):
-   - Embedding: text-embedding-3-small (1536-dim).
-   - Hybrid Search: Dense cosine similarity + BM25 sparse keyword weighting.
-
-3. REASONING &amp; EXTRACTION AGENT (Gemini 1.5 Pro / GPT-4o):
-   - Structured JSON output schema enforced by Pydantic.
-   - Cross-checks line items against Supabase ERP database records.
-
-4. AUDIT &amp; HUMAN-IN-THE-LOOP AGENT:
-   - Discrepancy threshold &gt; $50 triggers Slack notification to finance lead.
-   - Idempotency key: SHA256(invoice_hash) to prevent duplicate ledger writes.</pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. REAL-TIME ML CREDIT RISK DEMONSTRATION & CLI -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
-      
-      <!-- Left: Real ML Scoring Model (6 cols) -->
-      <div class="lg:col-span-6 luxury-card-dark p-5 sm:p-8">
-        <div class="flex items-center justify-between pb-4 border-b border-white/[0.08] mb-6">
-          <div>
-            <div class="text-xs font-mono text-[#526BFF] uppercase tracking-wider">LABORATORY EXPERIMENT 02</div>
-            <h2 class="font-display font-bold text-xl text-white mt-0.5">Real-Time ML Credit Risk Inference</h2>
-          </div>
-          <span class="font-mono text-xs text-emerald-400">Active</span>
-        </div>
-
-        <p class="text-xs text-[#8E95A5] leading-relaxed mb-6">
-          Interactive production risk scoring. Move the sliders to test the model's multi-factor decision boundary:
-        </p>
-
-        <div class="space-y-5">
-          <div>
-            <div class="flex justify-between text-xs font-mono mb-1.5">
-              <span class="text-[#8E95A5]">Loan Amount:</span>
-              <span id="mlLoanVal" class="text-white font-bold">$25,000</span>
-            </div>
-            <input type="range" id="mlLoanAmount" min="5000" max="100000" step="5000" value="25000" class="w-full accent-[#526BFF] cursor-pointer">
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs font-mono mb-1.5">
-              <span class="text-[#8E95A5]">Annual Income:</span>
-              <span id="mlIncomeVal" class="text-white font-bold">$75,000</span>
-            </div>
-            <input type="range" id="mlAnnualIncome" min="15000" max="250000" step="5000" value="75000" class="w-full accent-[#526BFF] cursor-pointer">
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs font-mono mb-1.5">
-              <span class="text-[#8E95A5]">Credit Score (FICO):</span>
-              <span id="mlCreditVal" class="text-white font-bold">720</span>
-            </div>
-            <input type="range" id="mlCreditScore" min="300" max="850" step="10" value="720" class="w-full accent-[#526BFF] cursor-pointer">
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs font-mono mb-1.5">
-              <span class="text-[#8E95A5]">Debt-to-Income (DTI %):</span>
-              <span id="mlDTIVal" class="text-white font-bold">18%</span>
-            </div>
-            <input type="range" id="mlDTI" min="5" max="60" step="1" value="18" class="w-full accent-[#526BFF] cursor-pointer">
-          </div>
-        </div>
-
-        <div class="mt-8 pt-6 border-t border-white/[0.08]">
-          <div class="flex items-center justify-between text-xs font-mono mb-2">
-            <span class="text-[#8E95A5]">VERDICT:</span>
-            <div id="mlRiskVerdict" class="text-sm">Calculating...</div>
-          </div>
-          <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden p-0.5">
-            <div id="mlRiskMeter" class="h-full rounded-full transition-all duration-300" style="width: 20%; background-color: #10B981;"></div>
-          </div>
-          <div id="mlRiskConfidence" class="text-[11px] font-mono text-[#8E95A5] mt-2.5">
-            Predicted Default Probability: 18% · Model Confidence: 94.6%
-          </div>
-        </div>
-      </div>
-
-      <!-- Right: Interactive CLI Terminal (6 cols) -->
-      <div class="lg:col-span-6 ai-lab-terminal overflow-hidden flex flex-col h-[520px]">
-        <div class="terminal-header">
-          <div class="terminal-dots">
-            <div class="terminal-dot red"></div>
-            <div class="terminal-dot yellow"></div>
-            <div class="terminal-dot green"></div>
-          </div>
-          <span class="text-xs text-[#8E95A5] font-mono">krish@ai-lab:~ (zsh)</span>
-          <span class="text-[10px] text-emerald-400 font-mono">ONLINE</span>
-        </div>
-
-        <div class="p-3 bg-[#0E121D] border-b border-white/[0.06] flex flex-nowrap sm:flex-wrap overflow-x-auto scrollbar-none items-center gap-2 text-xs font-mono">
-          <span class="text-[#8E95A5] self-center flex-shrink-0">Commands:</span>
-          <button class="terminal-quick-chip flex-shrink-0 whitespace-nowrap min-h-[44px] px-3 py-1.5 rounded bg-white/[0.05] hover:bg-[#526BFF]/20 text-[#526BFF] border border-white/[0.08]" data-cmd="skills">skills</button>
-          <button class="terminal-quick-chip flex-shrink-0 whitespace-nowrap min-h-[44px] px-3 py-1.5 rounded bg-white/[0.05] hover:bg-[#526BFF]/20 text-[#526BFF] border border-white/[0.08]" data-cmd="projects">projects</button>
-          <button class="terminal-quick-chip flex-shrink-0 whitespace-nowrap min-h-[44px] px-3 py-1.5 rounded bg-white/[0.05] hover:bg-[#526BFF]/20 text-[#526BFF] border border-white/[0.08]" data-cmd="hpad --status">hpad --status</button>
-          <button class="terminal-quick-chip flex-shrink-0 whitespace-nowrap min-h-[44px] px-3 py-1.5 rounded bg-white/[0.05] hover:bg-[#526BFF]/20 text-[#526BFF] border border-white/[0.08]" data-cmd="kisanmitra --status">kisanmitra</button>
-        </div>
-
-        <div id="terminalBody" class="flex-1 p-4 overflow-y-auto font-mono text-xs sm:text-sm text-[#F5F3EE] space-y-2">
-          <div class="text-[#8E95A5]">Krish Trivedi AI Laboratory Environment initialized.</div>
-          <div class="text-[#8E95A5]">Type <span class="text-[#526BFF] font-bold">'help'</span> to inspect available laboratory tools.</div>
-        </div>
-
-        <div class="p-3 bg-[#121622] border-t border-white/[0.08] flex items-center gap-2">
-          <span class="text-[#526BFF] font-mono text-xs hidden sm:inline">krish@ai-lab:~$</span>
-          <input type="text" id="terminalInput" placeholder="Type command here..." class="flex-1 bg-transparent border-0 outline-none text-base font-mono text-white placeholder-white/30">
-          <button id="terminalRunBtn" class="px-4 min-h-[44px] bg-[#526BFF] text-white text-xs font-mono rounded hover:bg-[#3E54E6]">Run</button>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- 3. NODE-BASED AGENT PIPELINE VISUALIZER -->
-    <section class="luxury-card-dark p-5 sm:p-8 lg:p-10 mb-16">
-      <div class="pb-6 border-b border-white/[0.08] mb-8">
-        <div class="text-xs font-mono text-[#526BFF] uppercase tracking-wider">LABORATORY EXPERIMENT 03</div>
-        <h2 class="font-display font-bold text-2xl text-white mt-1">Intelligent Workflow &amp; Agent Pipeline Architecture</h2>
-        <p class="text-xs sm:text-sm text-[#8E95A5] mt-1">
-          Click any stage of the neural pipeline below to inspect its data contract, transformations, and runtime technologies:
-        </p>
-      </div>
-
-      <!-- 5-Stage Pipeline Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
-        <div class="pipeline-step active" data-step="1">
-          <div class="font-mono text-[10px] text-[#526BFF] uppercase mb-1">STAGE 01</div>
-          <div class="font-display font-bold text-white text-sm">Multimodal Ingestion</div>
-          <div class="text-[11px] font-mono text-[#8E95A5] mt-1">Voice / PDF / Images</div>
-        </div>
-
-        <div class="pipeline-step" data-step="2">
-          <div class="font-mono text-[10px] text-[#526BFF] uppercase mb-1">STAGE 02</div>
-          <div class="font-display font-bold text-white text-sm">Dense Embeddings</div>
-          <div class="text-[11px] font-mono text-[#8E95A5] mt-1">1536-dim Vectors</div>
-        </div>
-
-        <div class="pipeline-step" data-step="3">
-          <div class="font-mono text-[10px] text-[#526BFF] uppercase mb-1">STAGE 03</div>
-          <div class="font-display font-bold text-white text-sm">RAG Retrieval</div>
-          <div class="text-[11px] font-mono text-[#8E95A5] mt-1">FAISS / pgvector</div>
-        </div>
-
-        <div class="pipeline-step" data-step="4">
-          <div class="font-mono text-[10px] text-[#526BFF] uppercase mb-1">STAGE 04</div>
-          <div class="font-display font-bold text-white text-sm">Multi-Agent Reasoner</div>
-          <div class="text-[11px] font-mono text-[#8E95A5] mt-1">Gemini / Claude</div>
-        </div>
-
-        <div class="pipeline-step" data-step="5">
-          <div class="font-mono text-[10px] text-[#526BFF] uppercase mb-1">STAGE 05</div>
-          <div class="font-display font-bold text-white text-sm">Guardrails &amp; Delivery</div>
-          <div class="text-[11px] font-mono text-[#8E95A5] mt-1">Schema Validation</div>
-        </div>
-      </div>
-
-      <!-- Pipeline Inspector Box -->
-      <div id="pipelineInspector" class="p-6 bg-[#0B0E17] border border-white/[0.08] rounded-sm">
-        <div class="text-xs font-mono text-[#526BFF] uppercase tracking-wider mb-1">01 // MULTIMODAL INGESTION &amp; PARSING</div>
-        <p class="text-sm text-[#F5F3EE] leading-relaxed mb-3">
-          Raw user prompts, PDFs, voice audio, or tabular data are received. Text is cleaned, sanitized against prompt injection, and normalized into UTF-8 token sequences.
-        </p>
-        <div class="text-[11px] font-mono text-[#8E95A5] pt-2 border-t border-white/[0.08]">
-          <span class="text-white font-semibold">Underlying Technologies:</span> FastAPI · Whisper AI · PyMuPDF · Pydantic
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  
-
-  <!-- Footer -->
-  <footer class="bg-[#0B0E17] text-[#F5F3EE] py-12 border-t border-white/[0.08]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-[#8E95A5] gap-4">
-      <div class="flex items-center gap-3">
-        <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-        <span>© 2026 KRISH TRIVEDI · AI LABORATORY</span>
-      </div>
-      <div class="flex items-center gap-6">
-        <a href="../index.html" class="hover:text-white">Home</a>
-        <a href="../projects.html" class="hover:text-white">Projects</a>
-        <a href="../about.html" class="hover:text-white">About</a>
-        <a href="../contact.html" class="hover:text-white">Contact</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../js/main.js?v=6.0"></script>
-  <!-- Premium Branded Page Preloader (HPAD Luxury Cinematic Style) -->
-  <div id="pagePreloader" aria-hidden="true">
-    <div class="preloader-logo-wrap" style="position: relative; width: 84px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">
-      <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="w-20 h-auto" style="width: 76px; height: auto;">
-    </div>
-    <div class="preloader-progress-track" style="width: 140px; height: 2px; background-color: rgba(255, 255, 255, 0.1); position: relative; overflow: hidden; border-radius: 2px;">
-      <div class="preloader-progress-bar" style="position: absolute; top: 0; left: 0; height: 100%; width: 0%; background-color: #8B5CF6;"></div>
-    </div>
-    <div class="preloader-status" style="font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8E95A5; margin-top: 14px;">INITIALIZING SYSTEM</div>
-  </div>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Lab — Krish Trivedi | Experimental Technology Studio</title><meta name="description" content="Interactive AI Laboratory by Krish Trivedi: Local prompt templates, illustrative risk calculator, agent pipeline visualizer and interactive CLI."><meta name="author" content="Krish Trivedi"><meta name="robots" content="index, follow"><meta name="theme-color" content="#071a1e">
+<link rel="canonical" href="https://krishtrivedi.in/ai-lab.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Krish Trivedi"><meta property="og:url" content="https://krishtrivedi.in/ai-lab.html"><meta property="og:title" content="AI Lab — Krish Trivedi | Experimental Technology Studio"><meta property="og:description" content="Interactive AI Laboratory by Krish Trivedi: Local prompt templates, illustrative risk calculator, agent pipeline visualizer and interactive CLI.">
+<meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png?v=9acf9868"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Krish Trivedi, AI Developer and Systems Architect">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI Lab — Krish Trivedi | Experimental Technology Studio"><meta name="twitter:description" content="Interactive AI Laboratory by Krish Trivedi: Local prompt templates, illustrative risk calculator, agent pipeline visualizer and interactive CLI."><meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png?v=9acf9868">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>if(location.hostname==='www.krishtrivedi.in')location.replace('https://krishtrivedi.in'+location.pathname+location.search+location.hash);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('anim');try{if(sessionStorage.getItem('kt_nav')){h.classList.add('arriving');sessionStorage.removeItem('kt_nav')}}catch(e){}setTimeout(function(){if(!window.KT_READY)h.classList.remove('anim','arriving')},3500)}</script>
+<link rel="preload" as="font" type="font/woff2" href="../kt/fonts/archivo-latin.woff2" crossorigin><link rel="stylesheet" href="../kt/kt.css?v=9acf9868">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://krishtrivedi.in/#person", "name": "Krish Trivedi", "url": "https://krishtrivedi.in/", "image": "https://krishtrivedi.in/img/og-preview.png", "jobTitle": "AI Developer & Systems Architect", "worksFor": {"@type": "Organization", "name": "Hiren Patel Architect (HPAD)", "url": "https://hpad.co.in/"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "JG University"}, "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "India"}, "sameAs": ["https://github.com/Krishhtrivedi", "https://www.linkedin.com/in/krish-trivedi-149915283"], "knowsAbout": ["Artificial Intelligence", "Generative AI", "Autonomous Agents", "Full-Stack Development", "Machine Learning", "FastAPI", "Next.js", "Python", "TypeScript", "Docker", "Supabase", "Financial Automation"]}</script></head><body><a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap top-in"><a class="logo" href="../index.html" aria-label="Krish Trivedi, home"><svg viewBox="0 0 322 168" aria-hidden="true"><path fill="var(--ink)" d="M 0 0 L 27 0 L 27 101 L 28 102 L 107 19 L 118 11 L 128 6 L 142 2 L 278 2 L 279 3 L 322 3 L 322 29 L 228 29 L 227 28 L 147 28 L 146 29 L 142 29 L 136 31 L 126 37 L 94 69 L 89 75 L 90 77 L 101 80 L 119 90 L 142 112 L 156 129 L 175 149 L 192 162 L 202 167 L 204 167 L 200 167 L 199 168 L 178 168 L 177 167 L 171 167 L 167 165 L 164 165 L 149 157 L 137 146 L 120 126 L 109 115 L 95 105 L 80 100 L 67 100 L 57 103 L 50 107 L 34 122 L 0 160 L 0 1 Z"/><path fill="var(--acc)" d="M218 34h27v133h-27z"/></svg></a><nav aria-label="Main"><a href="../projects.html">Work</a><a href="../about.html">About</a><a href="../experience.html">Experience</a><a href="../skills.html">Skills</a><a href="../ai-lab.html" aria-current="page">AI Lab</a><a href="../contact.html">Contact</a></nav><a class="btn" href="../Krish-Trivedi-Resume.pdf" download>Resume</a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
+<div class="menu" id="menu"><div class="wrap menu-in"><nav class="menu-big" aria-label="All pages"><a href="../index.html">Home</a><a href="../projects.html">Work</a><a href="../about.html">About</a><a href="../experience.html">Experience</a><a href="../skills.html">Skills</a><a href="../ai-lab.html" aria-current="page">AI Lab</a><a href="../contact.html">Contact</a></nav><div class="menu-side"><a href="../education.html">Education</a><a href="../services.html">Services</a><a href="../resume.html">Resume</a><a href="../recruiter.html">For recruiters</a><a href="../brand-showcase.html">Brand identity</a><a class="txt" href="mailto:krish.trivedi28@gmail.com">krish.trivedi28@gmail.com</a></div></div></div>
+<main id="main" tabindex="-1"><header class="ph"><div class="wrap"><h1 class="d1" data-h>AI Lab</h1><p class="lead" data-r>Explore client-side interactive demonstrations of AI architecture. The demos use predefined templates and a heuristic calculator, not a connected LLM or trained credit model.</p></div></header><div class="wrap lab" style="padding-bottom:var(--sec)"><section class="glass" data-r><h2 class="d3">Prompt playground and architecture synthesizer</h2>
+<p class="mute" style="margin-top:10px">Choose a prompt preset below or type your own engineering inquiry.</p>
+<div class="chips"><button type="button" class="prompt-preset-chip" data-preset="agent-architect">Multi-agent RAG topology</button><button type="button" class="prompt-preset-chip" data-preset="security-audit">LLM security review</button><button type="button" class="prompt-preset-chip" data-preset="data-pipeline">Playwright ingestion cluster</button></div>
+<label>Your prompt<textarea id="aiLabPromptInput" rows="3">Design a resilient multi-agent architecture for enterprise customer logistics and invoice reconciliation.</textarea></label>
+<div class="btns" style="margin-top:16px;align-items:center"><button id="aiLabRunPromptBtn" type="button" class="btn pri">Run local demo</button><span class="mute">Input: <span id="aiLabTokenCount">—</span>. Local time: <span id="aiLabLatency">—</span></span></div>
+<pre id="aiLabPromptOutput" class="out" role="status">Run the demo to see an example architecture.</pre></section>
+<div class="lab2"><section class="glass" data-r><h2 class="d3">Illustrative credit risk calculator</h2><p class="mute" style="margin:10px 0 22px">Explore a heuristic risk score using the sliders. Educational demonstration only; not a trained model or lending decision.</p>
+<label><span class="rl">Loan amount <span id="mlLoanVal">$25,000</span></span><input type="range" id="mlLoanAmount" min="5000" max="100000" step="5000" value="25000"></label>
+<label><span class="rl">Annual income <span id="mlIncomeVal">$75,000</span></span><input type="range" id="mlAnnualIncome" min="15000" max="250000" step="5000" value="75000"></label>
+<label><span class="rl">Credit score (FICO) <span id="mlCreditVal">720</span></span><input type="range" id="mlCreditScore" min="300" max="850" step="10" value="720"></label>
+<label><span class="rl">Debt-to-income <span id="mlDTIVal">18%</span></span><input type="range" id="mlDTI" min="5" max="60" step="1" value="18"></label>
+<div style="margin-top:20px" id="mlRiskVerdict"></div><div class="meter"><div id="mlRiskMeter"></div></div><p class="mute" id="mlRiskConfidence"></p></section>
+<section class="glass" data-r><h2 class="d3">Lab terminal</h2><div class="chips"><button type="button" class="terminal-quick-chip" data-cmd="skills">skills</button><button type="button" class="terminal-quick-chip" data-cmd="projects">projects</button><button type="button" class="terminal-quick-chip" data-cmd="hpad --status">hpad --status</button><button type="button" class="terminal-quick-chip" data-cmd="kisanmitra --status">kisanmitra</button></div>
+<div id="terminalBody" tabindex="0" role="log" aria-label="Terminal output" data-lenis-prevent><div class="mute">Type 'help' to see the available commands.</div></div>
+<div class="term"><input type="text" id="terminalInput" aria-label="Terminal command" placeholder="Type a command" autocapitalize="off" autocomplete="off"><button id="terminalRunBtn" type="button" class="btn pri">Run</button></div></section></div>
+<section class="glass" data-r><h2 class="d3">Agent pipeline, stage by stage</h2><p class="mute" style="margin-top:10px">Choose a stage to see what happens to the data and which technologies do it.</p>
+<div class="pipe"><button type="button" class="pipeline-step active" data-step="1"><b>1. Multimodal ingestion</b><small>Voice, PDF, images</small></button><button type="button" class="pipeline-step" data-step="2"><b>2. Dense embeddings</b><small>1536-dim vectors</small></button><button type="button" class="pipeline-step" data-step="3"><b>3. RAG retrieval</b><small>FAISS, pgvector</small></button><button type="button" class="pipeline-step" data-step="4"><b>4. Multi-agent reasoner</b><small>Gemini, Claude</small></button><button type="button" class="pipeline-step" data-step="5"><b>5. Guardrails and delivery</b><small>Schema validation</small></button></div>
+<div id="pipelineInspector" class="out" style="font-family:inherit;white-space:normal" role="status"><p>Raw user prompts, PDFs, voice audio, or tabular data are received. Text is cleaned, sanitized against prompt injection, and normalized into UTF-8 token sequences.</p><p class="mute">FastAPI · Whisper AI · PyMuPDF · Pydantic</p></div></section>
+<section class="glass kt-paper" data-paper-demo data-r><div class="head" style="margin:0"><div><h2 class="d3">Interactive 3D profile</h2><p class="mute" style="margin-top:10px">Explore my digital profile in a translucent, interactive 3D design. Drag to rotate and discover the details.</p></div><button type="button" class="btn" data-paper-toggle aria-expanded="false" aria-controls="kt-paper-stage">Launch 3D profile</button></div>
+<div id="kt-paper-stage" data-paper-stage hidden style="height:clamp(360px,58vw,670px);border-radius:18px;overflow:hidden;margin-top:20px"></div><p class="mute" data-paper-status role="status" style="margin-top:14px">Loads on request to keep the portfolio fast.</p></section>
+</div><section class="contact" id="contact" aria-labelledby="ct"><div class="wrap sec">
+<h2 class="d1" id="ct" data-h>Let’s build something intelligent.</h2>
+<div class="contact-grid"><div>
+<p class="lead" data-r>Whether you are planning an autonomous AI application, looking to automate existing business workflows, or seeking enterprise systems consulting, let’s talk.</p>
+<div class="clist"><p data-r><a class="mail" href="mailto:krish.trivedi28@gmail.com">krish.trivedi28@gmail.com</a></p>
+<div class="btns" data-r><button class="btn" type="button" data-copy="krish.trivedi28@gmail.com">Copy email</button><a class="btn" href="https://wa.me/918849213790" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:+918849213790">Call +91 8849213790</a></div>
+<div class="btns" data-r><a class="btn" href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener">GitHub</a><a class="btn pri" href="../Krish-Trivedi-Resume.pdf" download>Download resume</a></div>
+<p class="mute" data-r>Ahmedabad, Gujarat, India. Indian Standard Time (UTC+5:30).</p></div></div>
+<form id="contactForm" novalidate data-r><p>Write your message here and I’ll prepare an email draft for you. Nothing is sent until you send it from your own email app.</p>
+<label>Your name<input id="contactName" name="name" autocomplete="name" required></label>
+<label>Your email<input id="contactEmail" name="email" type="email" autocomplete="email" required></label>
+<label>Subject<input id="contactSubject" name="subject"></label>
+<label>Message<textarea id="contactMessage" name="message" required></textarea></label>
+<input class="hp" id="contactHoneypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn pri" type="submit">Prepare email draft</button><div id="contactStatusAlert" role="status"></div>
+<noscript>JavaScript is off. Please email krish.trivedi28@gmail.com directly.</noscript></form></div></div></section></main>
+<footer><div class="wrap foot"><div><h2>Krish Trivedi</h2><p style="color:#d9c9b2;max-width:30ch">AI developer and systems architect. Ahmedabad, Gujarat, India.</p></div>
+<div><h2>Pages</h2><a href="../projects.html">Work</a><a href="../about.html">About</a><a href="../experience.html">Experience</a><a href="../skills.html">Skills</a><a href="../ai-lab.html" aria-current="page">AI Lab</a><a href="../contact.html">Contact</a></div><div><h2>More</h2><a href="../education.html">Education</a><a href="../services.html">Services</a><a href="../resume.html">Resume</a><a href="../recruiter.html">For recruiters</a><a href="../brand-showcase.html">Brand identity</a></div>
+<div><h2>Connect</h2><a href="mailto:krish.trivedi28@gmail.com">Email</a><a href="https://wa.me/918849213790" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener">GitHub</a></div></div>
+<div class="wrap legal"><p>© 2026 Krish Trivedi</p><button type="button" data-top>Back to top</button></div><p class="giant" aria-hidden="true">KRISH TRIVEDI</p></footer>
+<div class="curtain" aria-hidden="true"><svg viewBox="0 0 322 168" aria-hidden="true"><path fill="var(--ink)" d="M 0 0 L 27 0 L 27 101 L 28 102 L 107 19 L 118 11 L 128 6 L 142 2 L 278 2 L 279 3 L 322 3 L 322 29 L 228 29 L 227 28 L 147 28 L 146 29 L 142 29 L 136 31 L 126 37 L 94 69 L 89 75 L 90 77 L 101 80 L 119 90 L 142 112 L 156 129 L 175 149 L 192 162 L 202 167 L 204 167 L 200 167 L 199 168 L 178 168 L 177 167 L 171 167 L 167 165 L 164 165 L 149 157 L 137 146 L 120 126 L 109 115 L 95 105 L 80 100 L 67 100 L 57 103 L 50 107 L 34 122 L 0 160 L 0 1 Z"/><path fill="var(--acc)" d="M218 34h27v133h-27z"/></svg></div><div class="ring" aria-hidden="true"><span>View</span></div>
+<script defer src="../kt/vendor/gsap.min.js"></script><script defer src="../kt/vendor/ScrollTrigger.min.js"></script><script defer src="../kt/vendor/lenis.min.js"></script><script defer src="../kt/kt.js?v=9acf9868"></script><link rel="stylesheet" href="../src/shaders/threeui.css"><script defer src="../kt/lab.js"></script><script defer src="../js/threeui-paper/loader.js?v=5.5.1"></script></body></html>

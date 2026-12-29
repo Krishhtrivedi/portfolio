@@ -1,438 +1,54 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-<head>
-  <script src="../js/kt-icons.js" defer></script><meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
-  <!-- Canonical Hostname Enforcer (Redirect www -> apex) -->
-  <script>
-    if (window.location.hostname === 'www.krishtrivedi.in') {
-      window.location.replace('https://krishtrivedi.in' + window.location.pathname + window.location.search + window.location.hash);
-    }
-  </script>
-
-  <title>SmartFin AI — Enterprise Finance &amp; Office Automation System | Krish Trivedi</title>
-  <meta name="description" content="Enterprise finance automation SaaS by Krish Trivedi: 2-way GST reconciliation, statutory TDS/TCS threshold audits, bank statement ETL, and AI copilot.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://krishtrivedi.in/projects/smartfin-ai.html">
-
-  <!-- Open Graph / Social Cards -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://krishtrivedi.in/projects/smartfin-ai.html">
-  <meta property="og:title" content="SmartFin AI — Enterprise Finance &amp; Office Automation System | Krish Trivedi">
-  <meta property="og:description" content="Enterprise finance automation SaaS by Krish Trivedi: 2-way GST reconciliation, statutory TDS/TCS threshold audits, bank statement ETL, and AI copilot.">
-  <meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png?v=6.6">
-  <meta property="og:image:alt" content="Krish Trivedi — AI Developer and Systems Architect">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:site_name" content="Krish Trivedi">
-
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://krishtrivedi.in/projects/smartfin-ai.html">
-  <meta name="twitter:title" content="SmartFin AI — Enterprise Finance &amp; Office Automation System | Krish Trivedi">
-  <meta name="twitter:description" content="Enterprise finance automation SaaS by Krish Trivedi: 2-way GST reconciliation, statutory TDS/TCS threshold audits, bank statement ETL, and AI copilot.">
-  <meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png?v=6.6">
-  <meta name="twitter:image:alt" content="Krish Trivedi — AI Developer and Systems Architect">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-
-  <!-- Preconnect to Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-
-  <!-- Immediate Zero-FOUC Theme & Session Preloader Initializer -->
-  <script>
-    (function() {
-      try {
-        let theme = localStorage.getItem('kt_theme');
-        if (!theme) {
-          const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-          theme = 'light';
-        }
-        document.documentElement.setAttribute('data-theme', theme);
-        if (theme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-        const ua = navigator.userAgent || '';
-        const isBot = /bot|google|crawl|spider|slurp|bing|duckduck|yandex|baidu|lighthouse|pagespeed|chrome-lighthouse|headless|inspectiontool|ptst|applebot|facebookexternalhit|twitterbot|linkedinbot/i.test(ua) || !!navigator.webdriver;
-        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const visited = sessionStorage.getItem('kt_visited') === 'true';
-        if (isBot || reducedMotion) {
-          document.documentElement.classList.add('seo-instant');
-        } else {
-          document.documentElement.classList.add('kt-animate-pending');
-          if (!visited) {
-            /* Preloader disabled: content is visible immediately. */
-          }
-        }
-        if (isBot || reducedMotion || visited) {
-          const s = document.createElement('style');
-          s.id = 'preloader-skip-style';
-          s.textContent = '#pagePreloader { display: none !important; }';
-          document.head.appendChild(s);
-        }
-      } catch (e) {}
-    })();
-  </script>
-  <noscript><style>#pagePreloader { display: none !important; } .hero-line-reveal, .hero-fade-reveal, .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .stagger-container > * { opacity: 1 !important; transform: none !important; }</style></noscript>
-  <link rel="stylesheet" href="../css/tailwind.min.css?v=5.2.0">
-  <link rel="stylesheet" href="../css/styles.css?v=5.4.0">
-<link rel="stylesheet" href="../css/kt-elias-pages.css?v=6.6"><script src="../js/kt-elias-pages.js?v=6.6" defer></script><link rel="stylesheet" href="../css/kt-navigation.css?v=6.6"></head>
-<body class="studio-v5 bg-[#FAF9FE] text-[#141024] font-sans antialiased relative kt-v58">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <!-- Fullscreen Editorial Menu Overlay -->
-  <div id="fullscreenMenu" class="fullscreen-menu kt-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
-    <div class="max-w-5xl mx-auto w-full flex flex-col justify-between h-full py-4">
-      <div class="flex items-center justify-between pb-6 border-b border-white/[0.08]">
-        <div class="flex items-center gap-3">
-          <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-          <span class="font-display font-bold text-white tracking-wider text-sm">Explore portfolio</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
-            <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
-            <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
-          </button>
-          <button id="closeMenuBtn" aria-label="Close Navigation" class="w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#8E95A5] hover:text-white rounded-full bg-white/[0.06] transition-colors">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-
-      <nav class="kt-index-links" aria-label="All pages"><a href="../index.html" class="menu-item-editorial"><span class="item-title">Home</span><span class="kt-index-arrow">↗</span></a><a href="../projects.html" class="menu-item-editorial"><span class="item-title">Work</span><span class="kt-index-arrow">↗</span></a><a href="../about.html" class="menu-item-editorial"><span class="item-title">About</span><span class="kt-index-arrow">↗</span></a><a href="../experience.html" class="menu-item-editorial"><span class="item-title">Experience</span><span class="kt-index-arrow">↗</span></a><a href="../ai-lab.html" class="menu-item-editorial"><span class="item-title">AI Lab</span><span class="kt-index-arrow">↗</span></a><a href="../skills.html" class="menu-item-editorial"><span class="item-title">Skills</span><span class="kt-index-arrow">↗</span></a><a href="../education.html" class="menu-item-editorial"><span class="item-title">Education</span><span class="kt-index-arrow">↗</span></a><a href="../services.html" class="menu-item-editorial"><span class="item-title">Services</span><span class="kt-index-arrow">↗</span></a><a href="../resume.html" class="menu-item-editorial"><span class="item-title">Resume</span><span class="kt-index-arrow">↗</span></a><a href="../recruiter.html" class="menu-item-editorial"><span class="item-title">Recruiter</span><span class="kt-index-arrow">↗</span></a><a href="../brand-showcase.html" class="menu-item-editorial"><span class="item-title">Brand identity</span><span class="kt-index-arrow">↗</span></a><a href="../contact.html" class="menu-item-editorial"><span class="item-title">Contact</span><span class="kt-index-arrow">↗</span></a></nav><div class="pt-4 sm:pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 text-xs font-mono text-[#8E95A5]">
-        <span>AHMEDABAD, GUJARAT, INDIA · +91 8849213790</span>
-        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-          <a href="mailto:krish.trivedi28@gmail.com" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">EMAIL</a>
-          <a href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">GITHUB</a>
-          <!-- TODO: Verify/adjust LinkedIn profile slug if needed -->
-          <a href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1">LINKEDIN</a>
-          <a href="https://wa.me/918849213790" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline inline-flex items-center min-h-[44px] px-1">WHATSAPP</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Navigation Bar -->
-  <header class="luxury-navbar kt-nav-shell" id="navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between kt-nav-row">
-      <a href="../index.html" class="flex items-center gap-3.5 group kt-nav-brand">
-        <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="kt-logo-dynamic w-9 h-auto transition-transform group-hover:scale-105">
-        <span class="kt-nav-wordmark">KRISH TRIVEDI</span></a>
-
-      <nav class="kt-desktop-nav kt-nav-links" aria-label="Primary navigation"><a href="../index.html" class="nav-link">Home</a><a href="../projects.html" class="nav-link active" aria-current="page">Work</a><a href="../about.html" class="nav-link">About</a><a href="../experience.html" class="nav-link">Experience</a><a href="../ai-lab.html" class="nav-link">AI Lab</a></nav><div class="flex items-center gap-3 kt-nav-actions">
-        <!-- Theme Toggle Switcher -->
-        <button class="theme-toggle-btn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
-          <i data-lucide="moon" class="w-4 h-4 icon-moon"></i>
-          <i data-lucide="sun" class="w-4 h-4 icon-sun"></i>
-        </button>
-        <a class="btn-nav-cta kt-contact kt-nav-contact" href="../contact.html">Contact ↗</a>
-        <button id="menuToggleBtn" aria-controls="fullscreenMenu" aria-expanded="false" aria-label="Open site index" class="menu-toggle-btn kt-index-button kt-nav-index">Index <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Case Study Main Container -->
-  <main id="main-content" tabindex="-1" class="pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- Header -->
-    <div class="mb-12 kt-page-intro">
-      <div class="section-tag">
-        <span>Case Study // Enterprise AI &amp; Financial Automation</span>
-      </div>
-      <h1 class="kt-page-title" aria-label="SmartFin AI"><span class="kt-title-mask"><span>SMARTFIN</span></span><span class="kt-title-mask"><span>AI.</span></span></h1><p class="kt-subheadline">SmartFin AI – Finance &amp; Office Automation System</p><p class="text-lg text-[#777777] mt-3 max-w-3xl leading-relaxed">
-        Enterprise-grade finance automation architecture designed for Vichar Vimarsh. Automating 2-way GST reconciliation, TDS/TCS statutory thresholds, Bank BRS statements, Excel ETL pipelines, and ledger-grounded AI copilot.
-      </p>
-    </div>
-
-    <section class="kt-case-summary" aria-label="Case study at a glance">
-      <h2>At a glance</h2>
-      <dl>
-        <div><dt>Problem</dt><dd>Accounting teams need to cross-check GST and bank records across spreadsheets and accounting systems.</dd></div>
-        <div><dt>My role</dt><dd>I built GST and bank reconciliation workflows and the spreadsheet-processing pipeline.</dd></div>
-        <div><dt>What I built</dt><dd>FastAPI and PostgreSQL normalize incoming records and flag mismatches for review.</dd></div>
-        <div><dt>Outcome</dt><dd>The workflow separates matched records from exceptions, giving staff a review queue.</dd></div>
-      </dl>
-      <a class="kt-proof-link" href="#smartfin-walkthrough">Try the SmartFin walkthrough</a>
-    </section>
-
-
-        <!-- Hero Image Banner -->
-    <div class="luxury-card overflow-hidden aspect-[16/9] mb-12 border border-[#E6E4DE]">
-      <img src="../img/projects/smartfin-preview.svg" alt="Illustrative SmartFin AI Finance Automation System dashboard" width="1280" height="800" class="w-full h-full object-cover" decoding="async" loading="lazy">
-    </div>
-
-    <section id="smartfin-walkthrough" class="kt-walkthrough" aria-labelledby="smartfin-walkthrough-title" data-walkthrough>
-      <h2 id="smartfin-walkthrough-title">SmartFin AI workflow</h2>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartFin AI — Enterprise Finance &amp; Office Automation System | Krish Trivedi</title><meta name="description" content="Enterprise finance automation SaaS by Krish Trivedi: 2-way GST reconciliation, statutory TDS/TCS threshold audits, bank statement ETL, and AI copilot."><meta name="author" content="Krish Trivedi"><meta name="robots" content="index, follow"><meta name="theme-color" content="#071a1e">
+<link rel="canonical" href="https://krishtrivedi.in/projects/smartfin-ai.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Krish Trivedi"><meta property="og:url" content="https://krishtrivedi.in/projects/smartfin-ai.html"><meta property="og:title" content="SmartFin AI — Enterprise Finance &amp; Office Automation System | Krish Trivedi"><meta property="og:description" content="Enterprise finance automation SaaS by Krish Trivedi: 2-way GST reconciliation, statutory TDS/TCS threshold audits, bank statement ETL, and AI copilot.">
+<meta property="og:image" content="https://krishtrivedi.in/img/og-preview.png?v=9acf9868"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Krish Trivedi, AI Developer and Systems Architect">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SmartFin AI — Enterprise Finance &amp; Office Automation System | Krish Trivedi"><meta name="twitter:description" content="Enterprise finance automation SaaS by Krish Trivedi: 2-way GST reconciliation, statutory TDS/TCS threshold audits, bank statement ETL, and AI copilot."><meta name="twitter:image" content="https://krishtrivedi.in/img/og-preview.png?v=9acf9868">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>if(location.hostname==='www.krishtrivedi.in')location.replace('https://krishtrivedi.in'+location.pathname+location.search+location.hash);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('anim');try{if(sessionStorage.getItem('kt_nav')){h.classList.add('arriving');sessionStorage.removeItem('kt_nav')}}catch(e){}setTimeout(function(){if(!window.KT_READY)h.classList.remove('anim','arriving')},3500)}</script>
+<link rel="preload" as="font" type="font/woff2" href="../kt/fonts/archivo-latin.woff2" crossorigin><link rel="stylesheet" href="../kt/kt.css?v=9acf9868">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://krishtrivedi.in/#person", "name": "Krish Trivedi", "url": "https://krishtrivedi.in/", "image": "https://krishtrivedi.in/img/og-preview.png", "jobTitle": "AI Developer & Systems Architect", "worksFor": {"@type": "Organization", "name": "Hiren Patel Architect (HPAD)", "url": "https://hpad.co.in/"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "JG University"}, "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "India"}, "sameAs": ["https://github.com/Krishhtrivedi", "https://www.linkedin.com/in/krish-trivedi-149915283"], "knowsAbout": ["Artificial Intelligence", "Generative AI", "Autonomous Agents", "Full-Stack Development", "Machine Learning", "FastAPI", "Next.js", "Python", "TypeScript", "Docker", "Supabase", "Financial Automation"]}</script></head><body><a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap top-in"><a class="logo" href="../index.html" aria-label="Krish Trivedi, home"><svg viewBox="0 0 322 168" aria-hidden="true"><path fill="var(--ink)" d="M 0 0 L 27 0 L 27 101 L 28 102 L 107 19 L 118 11 L 128 6 L 142 2 L 278 2 L 279 3 L 322 3 L 322 29 L 228 29 L 227 28 L 147 28 L 146 29 L 142 29 L 136 31 L 126 37 L 94 69 L 89 75 L 90 77 L 101 80 L 119 90 L 142 112 L 156 129 L 175 149 L 192 162 L 202 167 L 204 167 L 200 167 L 199 168 L 178 168 L 177 167 L 171 167 L 167 165 L 164 165 L 149 157 L 137 146 L 120 126 L 109 115 L 95 105 L 80 100 L 67 100 L 57 103 L 50 107 L 34 122 L 0 160 L 0 1 Z"/><path fill="var(--acc)" d="M218 34h27v133h-27z"/></svg></a><nav aria-label="Main"><a href="../projects.html">Work</a><a href="../about.html">About</a><a href="../experience.html">Experience</a><a href="../skills.html">Skills</a><a href="../ai-lab.html">AI Lab</a><a href="../contact.html">Contact</a></nav><a class="btn" href="../Krish-Trivedi-Resume.pdf" download>Resume</a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
+<div class="menu" id="menu"><div class="wrap menu-in"><nav class="menu-big" aria-label="All pages"><a href="../index.html">Home</a><a href="../projects.html">Work</a><a href="../about.html">About</a><a href="../experience.html">Experience</a><a href="../skills.html">Skills</a><a href="../ai-lab.html">AI Lab</a><a href="../contact.html">Contact</a></nav><div class="menu-side"><a href="../education.html">Education</a><a href="../services.html">Services</a><a href="../resume.html">Resume</a><a href="../recruiter.html">For recruiters</a><a href="../brand-showcase.html">Brand identity</a><a class="txt" href="mailto:krish.trivedi28@gmail.com">krish.trivedi28@gmail.com</a></div></div></div>
+<main id="main" tabindex="-1"><header class="ph"><div class="wrap"><h1 class="d1" data-h>SmartFin AI</h1><p class="lead" data-r>Enterprise-grade finance automation architecture designed for Vichar Vimarsh. Automating 2-way GST reconciliation, TDS/TCS statutory thresholds, Bank BRS statements, Excel ETL pipelines, and ledger-grounded AI copilot.</p><div class="btns" data-r><a class="btn pri" href="https://smartfin-ai-kg6b.onrender.com" target="_blank" rel="noopener">Open the app</a><a class="btn" href="../projects.html">All projects</a></div></div></header><div class="wrap"><div class="media" style="padding-inline:0"><div class="shot"><div class="chrome"><i></i><i></i><i></i><span>smartfin-ai-kg6b.onrender.com</span></div><div class="pic"><img src="../kt/img/smartfin.webp" srcset="../kt/img/smartfin-sm.webp 760w, ../kt/img/smartfin.webp 1440w" sizes="(max-width:1080px) 92vw, 58vw" width="1440" height="896" alt="SmartFin AI sign-in screen: Organisational Financial Systems by Design" fetchpriority="high"></div></div><p class="cap">Live app, sign-in screen</p></div>
+<dl class="facts" style="padding-block:34px"><div data-r><dt>Client / partner</dt><dd>Vichar Vimarsh</dd></div><div data-r><dt>Primary stack</dt><dd>FastAPI, React 18, PostgreSQL</dd></div><div data-r><dt>Deployment</dt><dd>Render, Docker</dd></div><div data-r><dt>Source</dt><dd><a class="txt" href="https://github.com/Krishhtrivedi/smartfin-ai" target="_blank" rel="noopener">GitHub repository</a></dd></div></dl>
+<section class="grid3 glance" aria-label="At a glance"><div class="glass spot" data-r><h2 class="d3">Problem</h2><p class="mute">Accounting teams need to cross-check GST and bank records across spreadsheets and accounting systems.</p></div><div class="glass spot" data-r><h2 class="d3">My role</h2><p class="mute">I built GST and bank reconciliation workflows and the spreadsheet-processing pipeline.</p></div><div class="glass spot" data-r><h2 class="d3">What I built</h2><p class="mute">FastAPI and PostgreSQL normalize incoming records and flag mismatches for review.</p></div><div class="glass spot" data-r><h2 class="d3">Outcome</h2><p class="mute">The workflow separates matched records from exceptions, giving staff a review queue.</p></div></section></div><section class="wrap" style="padding-top:50px"><section id="smartfin-walkthrough" class="glass walk" data-r aria-labelledby="smartfin-walkthrough-title" data-walkthrough>
+      <h2 class="d3" id="smartfin-walkthrough-title">SmartFin AI workflow</h2>
       <p>Follow an illustrative reconciliation in about 24 seconds. All records below are fictional.</p>
       <ol>
-        <li data-step><h3>Import records</h3><p>Start with a purchase register and a GSTR-2B export. The sample register includes invoices DEMO-101 and DEMO-102.</p><dl><div><dt>Purchase register</dt><dd>DEMO-101, DEMO-102</dd></div><div><dt>GSTR-2B export</dt><dd>DEMO-101</dd></div></dl></li>
-        <li data-step><h3>Normalize fields</h3><p>Clean invoice numbers and align the vendor ID, invoice date and tax columns so both sources can be compared.</p><dl><div><dt>Raw invoice number</dt><dd>demo-101</dd></div><div><dt>Normalized invoice number</dt><dd>DEMO-101</dd></div></dl></li>
-        <li data-step><h3>Match and flag</h3><p>DEMO-101 matches in both sources. DEMO-102 appears in the purchase register and is missing from the matching export.</p><dl><div><dt>DEMO-101</dt><dd>Matched</dd></div><div><dt>DEMO-102</dt><dd>Missing from export</dd></div></dl></li>
-        <li data-step><h3>Review the exception</h3><p>Open the exception list and verify DEMO-102 against the vendor’s records before deciding how to resolve it.</p><dl><div><dt>Review queue</dt><dd>DEMO-102</dd></div><div><dt>Next action</dt><dd>Verify against vendor records</dd></div></dl></li>
+        <li data-step><h3>Import records</h3><p>Start with a purchase register and a GSTR-2B export. The sample register includes invoices DEMO-101 and DEMO-102.</p><dl class="facts"><div><dt>Purchase register</dt><dd>DEMO-101, DEMO-102</dd></div><div><dt>GSTR-2B export</dt><dd>DEMO-101</dd></div></dl></li>
+        <li data-step><h3>Normalize fields</h3><p>Clean invoice numbers and align the vendor ID, invoice date and tax columns so both sources can be compared.</p><dl class="facts"><div><dt>Raw invoice number</dt><dd>demo-101</dd></div><div><dt>Normalized invoice number</dt><dd>DEMO-101</dd></div></dl></li>
+        <li data-step><h3>Match and flag</h3><p>DEMO-101 matches in both sources. DEMO-102 appears in the purchase register and is missing from the matching export.</p><dl class="facts"><div><dt>DEMO-101</dt><dd>Matched</dd></div><div><dt>DEMO-102</dt><dd>Missing from export</dd></div></dl></li>
+        <li data-step><h3>Review the exception</h3><p>Open the exception list and verify DEMO-102 against the vendor’s records before deciding how to resolve it.</p><dl class="facts"><div><dt>Review queue</dt><dd>DEMO-102</dd></div><div><dt>Next action</dt><dd>Verify against vendor records</dd></div></dl></li>
       </ol>
-      <div class="kt-walkthrough-controls" data-controls hidden>
-        <button type="button" data-play>Play walkthrough</button>
-        <button type="button" data-previous>Previous step</button>
-        <button type="button" data-next>Next step</button>
-        <p class="kt-walkthrough-count" data-count role="status"></p>
+      <div class="btns" data-controls hidden>
+        <button class="btn pri" type="button" data-play>Play walkthrough</button>
+        <button class="btn" type="button" data-previous>Previous step</button>
+        <button class="btn" type="button" data-next>Next step</button>
+        <p class="mute" data-count role="status"></p>
       </div>
-    </section>
-
-    <!-- Metadata Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 sm:p-5 sm:p-6 bg-white border border-[#E6E4DE] rounded-sm mb-12 font-mono text-xs">
-      <div>
-        <span class="text-[#777777] block text-[10px] uppercase">Client / Partner</span>
-        <span class="font-bold text-[#171717] mt-1 block">Vichar Vimarsh</span>
-      </div>
-      <div>
-        <span class="text-[#777777] block text-[10px] uppercase">Primary Stack</span>
-        <span class="font-bold text-[#171717] mt-1 block">FastAPI, React 18, PostgreSQL</span>
-      </div>
-      <div>
-        <span class="text-[#777777] block text-[10px] uppercase">Deployment</span>
-        <span class="font-bold text-emerald-600 mt-1 block">Render Docker (Live)</span>
-      </div>
-      <div>
-        <span class="text-[#777777] block text-[10px] uppercase">Open Source</span>
-        <a href="https://github.com/Krishhtrivedi/smartfin-ai" target="_blank" rel="noopener noreferrer" class="font-bold text-[#526BFF] hover:underline mt-1 block">GitHub Repository ↗</a>
-      </div>
-    </div>
-
-    <!-- Content Sections -->
-    <div class="space-y-12 text-[#171717] text-base leading-relaxed">
-      
-      <!-- Challenge -->
-      <section class="space-y-4">
-        <h2 class="font-display font-bold text-2xl text-[#171717]">The Operational Challenge</h2>
-        <p class="text-[#777777]">
-          Micro, Small, and Medium Enterprises (MSMEs) consistently face major friction in manual accounting workflows. Chartered Accountants and internal finance teams spend hundreds of hours manually cross-referencing Purchase Registers with GSTR-2B portal data, calculating section-specific TDS liabilities (194C, 194J, 194I, 194Q), matching complex bank statements, and reconciling Excel spreadsheets across multiple departments.
-        </p>
-        <p class="text-[#777777]">
-          Manual errors lead to unclaimed Input Tax Credit (ITC), interest penalties under GST Section 16(2)(aa), late-deposit fines under Income Tax Section 201(1A), and severe owner dependence for routine approvals.
-        </p>
-      </section>
-
-            <!-- Interactive Vector Architecture Flow Diagram (SmartFin AI Blueprint) -->
-      <div class="luxury-card p-5 sm:p-8 lg:p-10 bg-white/70 dark:bg-[#130E24]/75 border border-[#E6E4DE] dark:border-purple-500/20 rounded-xl overflow-hidden scroll-reveal my-10">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E6E4DE] dark:border-white/[0.08] mb-6 gap-2">
-          <div class="flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
-            <h3 class="font-mono text-xs uppercase tracking-wider text-[#141024] dark:text-[#F6F4FF] font-bold">SYSTEM ARCHITECTURE BLUEPRINT // SMARTFIN AI</h3>
-          </div>
-          <div class="text-[11px] font-mono text-[#57506E] dark:text-[#A69EC4]">EVENT-DRIVEN ETL · ASYNC WORKFLOW · ILLUSTRATIVE DATA FLOW</div>
-        </div>
-
-        <!-- Vertical Flow Diagram for Mobile (< 768px, Zero Horizontal Scroll) -->
-        <div class="md:hidden space-y-3 py-2">
-          <!-- Stage 1 -->
-          <div class="p-4 rounded-lg bg-[var(--glass-surface)] border border-[var(--border-glass)] relative">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="font-mono text-[10px] font-semibold text-emerald-500 uppercase tracking-wider">STAGE 01</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            </div>
-            <h4 class="font-display font-bold text-sm text-[var(--text-primary)]">WhatsApp Webhook</h4>
-            <p class="font-mono text-xs text-[var(--text-secondary)] mt-0.5">Async Ingestion · HMAC Signature</p>
-          </div>
-
-          <!-- Connector Down Pulse -->
-          <div class="flex justify-center py-0.5" aria-hidden="true">
-            <div class="w-0.5 h-6 bg-gradient-to-b from-purple-500 to-cyan-400 relative">
-              <div class="w-1.5 h-1.5 rounded-full bg-cyan-400 -left-[2px] relative animate-ping"></div>
-            </div>
-          </div>
-
-          <!-- Stage 2 -->
-          <div class="p-4 rounded-lg bg-[var(--glass-surface)] border border-purple-500/30 relative shadow-sm">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="font-mono text-[10px] font-bold text-purple-400 uppercase tracking-wider">CORE ENGINE 02</span>
-              <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
-            </div>
-            <h4 class="font-display font-bold text-sm text-[var(--text-primary)]">FastAPI · ETL Engine</h4>
-            <p class="font-mono text-xs text-[var(--text-secondary)] mt-0.5">2-Way GSTR Matching · ±₹1 Rounding · TDS 26Q</p>
-          </div>
-
-          <!-- Connector Down Pulse -->
-          <div class="flex justify-center py-0.5" aria-hidden="true">
-            <div class="w-0.5 h-6 bg-gradient-to-b from-purple-500 to-cyan-400 relative">
-              <div class="w-1.5 h-1.5 rounded-full bg-cyan-400 -left-[2px] relative animate-ping"></div>
-            </div>
-          </div>
-
-          <!-- Stage 3 -->
-          <div class="p-4 rounded-lg bg-[var(--glass-surface)] border border-[var(--border-glass)] relative">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="font-mono text-[10px] font-semibold text-cyan-400 uppercase tracking-wider">DEST 03</span>
-              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-            </div>
-            <h4 class="font-display font-bold text-sm text-[var(--text-primary)]">GST Portal &amp; BRS</h4>
-            <p class="font-mono text-xs text-[var(--text-secondary)] mt-0.5">Statutory Audit Logs · Automated Export</p>
-          </div>
-        </div>
-
-        <!-- Desktop Horizontal SVG Vector Blueprint (>= 768px) -->
-        <div class="hidden md:block overflow-x-auto py-2">
-          <svg class="w-full min-w-[620px] h-[160px]" viewbox="0 0 680 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <lineargradient id="flowGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#8B5CF6"></stop>
-                <stop offset="100%" stop-color="#06B6D4"></stop>
-              </lineargradient>
-              <filter id="cyanGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <fegaussianblur stddeviation="3" result="blur"></fegaussianblur>
-                <femerge>
-                  <femergenode in="blur"></femergenode>
-                  <femergenode in="SourceGraphic"></femergenode>
-                </femerge>
-              </filter>
-            </defs>
-
-            <!-- Connecting Flow Lines -->
-            <path d="M 175 80 L 265 80" stroke="rgba(139, 92, 246, 0.3)" stroke-width="2"></path>
-            <path d="M 175 80 L 265 80" stroke="#06B6D4" stroke-width="2.5" class="flow-pulse-line" filter="url(#cyanGlow)"></path>
-
-            <path d="M 445 80 L 535 80" stroke="rgba(139, 92, 246, 0.3)" stroke-width="2"></path>
-            <path d="M 445 80 L 535 80" stroke="#06B6D4" stroke-width="2.5" class="flow-pulse-line" filter="url(#cyanGlow)"></path>
-
-            <!-- Stage 1: WhatsApp Webhook / Ingestion API -->
-            <g transform="translate(15, 30)">
-              <rect width="160" height="100" rx="8" fill="rgba(30, 21, 56, 0.6)" stroke="rgba(167, 139, 250, 0.3)" stroke-width="1.2"></rect>
-              <circle cx="28" cy="30" r="12" fill="rgba(16, 185, 129, 0.15)"></circle>
-              <path d="M 23 30 L 27 34 L 34 26" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-              <text x="48" y="34" fill="#A69EC4" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" letter-spacing="0.08em">STAGE 01</text>
-              <text x="20" y="62" fill="#F6F4FF" font-family="'Manrope', sans-serif" font-size="13" font-weight="700">WhatsApp Webhook</text>
-              <text x="20" y="80" fill="#57506E" font-family="'JetBrains Mono', monospace" font-size="9.5">Async Ingestion · HMAC</text>
-            </g>
-
-            <!-- Stage 2: Automation Engine (FastAPI) -->
-            <g transform="translate(265, 20)">
-              <rect width="180" height="120" rx="8" fill="rgba(30, 21, 56, 0.75)" stroke="url(#flowGrad1)" stroke-width="1.8"></rect>
-              <circle cx="30" cy="32" r="14" fill="rgba(139, 92, 246, 0.25)"></circle>
-              <circle cx="30" cy="32" r="5" fill="#8B5CF6" class="flow-pulse-dot"></circle>
-              <text x="52" y="36" fill="#C084FC" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.08em">CORE ENGINE 02</text>
-              <text x="22" y="66" fill="#F6F4FF" font-family="'Manrope', sans-serif" font-size="14" font-weight="800">FastAPI · ETL Engine</text>
-              <text x="22" y="85" fill="#A69EC4" font-family="'JetBrains Mono', monospace" font-size="10">2-Way GSTR Matching</text>
-              <text x="22" y="102" fill="#06B6D4" font-family="'JetBrains Mono', monospace" font-size="9.5">±₹1 Rounding · TDS 26Q</text>
-            </g>
-
-            <!-- Stage 3: GST / Tax Portal & Accounting Ledgers -->
-            <g transform="translate(535, 30)">
-              <rect width="135" height="100" rx="8" fill="rgba(30, 21, 56, 0.6)" stroke="rgba(6, 182, 212, 0.35)" stroke-width="1.2"></rect>
-              <circle cx="26" cy="30" r="12" fill="rgba(6, 182, 212, 0.15)"></circle>
-              <path d="M 21 34 L 26 25 L 31 34 Z" stroke="#06B6D4" stroke-width="1.5" fill="none"></path>
-              <text x="46" y="34" fill="#A69EC4" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" letter-spacing="0.08em">DEST 03</text>
-              <text x="18" y="62" fill="#F6F4FF" font-family="'Manrope', sans-serif" font-size="13" font-weight="700">GST Portal &amp; BRS</text>
-              <text x="18" y="80" fill="#57506E" font-family="'JetBrains Mono', monospace" font-size="9.5">Statutory Audit Logs</text>
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Architecture & Innovation -->
-      <section class="space-y-4">
-        <h2 class="font-display font-bold text-2xl text-[#171717]">Architecture &amp; Engineering Solutions</h2>
-        <p class="text-[#777777]">
-          To resolve these pain points, SmartFin AI was engineered as an automated, multi-engine SaaS platform operating on structured systems by design:
-        </p>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-          <div class="p-5 sm:p-6 bg-white border border-[#E6E4DE] rounded-sm space-y-2">
-            <div class="font-mono text-xs font-bold text-[#E65909]">01 // GST 2-WAY RECONCILIATION</div>
-            <h3 class="font-display font-bold text-lg text-[#171717]">Automated GSTR-2B Matching</h3>
-            <p class="text-xs text-[#777777] leading-relaxed">
-              Normalizes invoice numbers, matches vendor GSTINs, applies configurable ₹1 tax rounding tolerance, and flags missing ITC, duplicate vouchers, and tax mismatches.
-            </p>
-          </div>
-
-          <div class="p-5 sm:p-6 bg-white border border-[#E6E4DE] rounded-sm space-y-2">
-            <div class="font-mono text-xs font-bold text-[#1A2F46]">02 // BANK RECONCILIATION (BRS)</div>
-            <h3 class="font-display font-bold text-lg text-[#171717]">Algorithmic Statement Audit</h3>
-            <p class="text-xs text-[#777777] leading-relaxed">
-              Parses bank feeds and accounting ledgers with reference ID matching, configurable ±4 day date tolerance, and automated categorization of bank fees and sweep interest.
-            </p>
-          </div>
-
-          <div class="p-5 sm:p-6 bg-white border border-[#E6E4DE] rounded-sm space-y-2">
-            <div class="font-mono text-xs font-bold text-emerald-600">03 // TDS/TCS 26Q COMPLIANCE</div>
-            <h3 class="font-display font-bold text-lg text-[#171717]">Statutory Threshold Verification</h3>
-            <p class="text-xs text-[#777777] leading-relaxed">
-              Maintains verified rates for Sections 194C (contractors), 194J (professional fees), 194I (rent), and 194Q (purchase of goods), automatically flagging shortfalls and late deposits.
-            </p>
-          </div>
-
-          <div class="p-5 sm:p-6 bg-white border border-[#E6E4DE] rounded-sm space-y-2">
-            <div class="font-mono text-xs font-bold text-[#526BFF]">04 // EXCEL ETL &amp; AI COPILOT</div>
-            <h3 class="font-display font-bold text-lg text-[#171717]">Automated Workflows &amp; Assistant</h3>
-            <p class="text-xs text-[#777777] leading-relaxed">
-              Cleans, normalizes, and compares Excel workbooks via Pandas &amp; OpenPyXL. Includes a grounded AI copilot that queries live ledger records with verified source citations.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Tech Stack -->
-      <section class="space-y-4">
-        <h2 class="font-display font-bold text-2xl text-[#171717]">Technical Specifications</h2>
-        <div class="p-6 bg-[#F5F3EE] border border-[#E6E4DE] rounded-sm">
-          <ul class="space-y-3 font-mono text-xs text-[#171717]">
-            <li><strong class="text-[#777777]">Backend API:</strong> Python 3.9, FastAPI REST framework, SQLAlchemy 2.0 ORM, Pydantic V2</li>
-            <li><strong class="text-[#777777]">Frontend UI:</strong> React 18, TypeScript, Tailwind CSS, Recharts, Lucide Icons, Vite</li>
-            <li><strong class="text-[#777777]">Database &amp; Security:</strong> PostgreSQL 18 on Render, SQLite locally, direct bcrypt hashing, JWT authentication, RBAC (4 roles), immutable audit logging</li>
-            <li><strong class="text-[#777777]">Deployment:</strong> Multi-stage Docker container (Node.js 20 build stage + Python 3.9 runtime), single-service static SPA serving, Render Blueprint automation</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- Live CTA -->
-      <div class="pt-8 border-t border-[#E6E4DE] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <a href="https://smartfin-ai-kg6b.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-luxury btn-primary-dark w-full sm:w-auto justify-center min-h-[48px] text-xs">
-          <span>Launch Live SmartFin AI Platform</span>
-          <i data-lucide="external-link" class="w-4 h-4"></i>
-        </a>
-        <p class="text-xs text-[#777777] sm:max-w-[220px]">Note: the live demo may take a minute to wake up on first load.</p>
-        <a href="https://github.com/Krishhtrivedi/smartfin-ai" target="_blank" rel="noopener noreferrer" class="btn-luxury btn-outline-editorial w-full sm:w-auto justify-center min-h-[48px] text-xs">
-          <i data-lucide="github" class="w-4 h-4"></i>
-          <span>Inspect Source Code</span>
-        </a>
-      </div>
-
-    </div>
-
-  <section class="v54-section" aria-labelledby="v54-evidence"><div class="v54-heading"><h2 id="v54-evidence">Project evidence</h2><a class="v54-text-link" href="../recruiter.html">Recruiter overview →</a></div><div class="v54-evidence"><div><h3>Problem</h3><p>Manual accounting reconciliation and repetitive spreadsheet processing.</p></div><div><h3>My contribution</h3><p>Designed finance workflows for GST and bank reconciliation, ledger automation and spreadsheet processing.</p></div><div><h3>Technology</h3><p>Python · FastAPI · React · PostgreSQL</p></div><div><h3>Evidence &amp; scope</h3><p>Repository documentation and frontend dependencies support the architecture. No measured business savings are claimed.</p></div></div><div class="v54-actions"><a class="v54-text-link" href="https://github.com/Krishhtrivedi/smartfin-ai/blob/main/frontend/package.json" target="_blank" rel="noopener noreferrer">Repository dependency manifest ↗</a><a href="../img/projects/smartfin-preview.svg" target="_blank" rel="noopener noreferrer" class="v54-text-link">Illustrative interface ↗</a><a href="https://smartfin-ai-kg6b.onrender.com" class="v54-text-link" target="_blank" rel="noopener noreferrer">Open application ↗</a></div></section></main>
-
-  <!-- Footer -->
-  <footer class="border-t border-[#E6E4DE] py-12 bg-white text-[#777777] text-xs font-mono">
-    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <span>© 2026 Krish Trivedi · AI &amp; Systems Engineer</span>
-      <div class="flex items-center gap-6">
-        <a href="https://github.com/Krishhtrivedi" class="hover:text-[#171717]">GitHub</a>
-        <a href="mailto:krish.trivedi28@gmail.com" class="hover:text-[#171717]">Email</a>
-        <a href="https://krishtrivedi.in" class="hover:text-[#171717]">krishtrivedi.in</a>
-      </div>
-    </div>
-  </footer>
-
-  <script defer src="../js/main.js?v=5.4.0"></script>
-  <script defer src="../js/recruiter.js?v=5.4.0"></script>
-  <!-- Premium Branded Page Preloader (HPAD Luxury Cinematic Style) -->
-  <div id="pagePreloader" aria-hidden="true">
-    <div class="preloader-logo-wrap" style="position: relative; width: 84px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center;">
-      <img src="../img/logo-kt-light.svg" alt="Krish Trivedi — KT Monogram Logo" class="w-20 h-auto" style="width: 76px; height: auto;">
-    </div>
-    <div class="preloader-progress-track" style="width: 140px; height: 2px; background-color: rgba(255, 255, 255, 0.1); position: relative; overflow: hidden; border-radius: 2px;">
-      <div class="preloader-progress-bar" style="position: absolute; top: 0; left: 0; height: 100%; width: 0%; background-color: #8B5CF6;"></div>
-    </div>
-    <div class="preloader-status" style="font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8E95A5; margin-top: 14px;">INITIALIZING SYSTEM</div>
-  </div>
-  <script defer src="../js/project-walkthrough.js"></script>
-</body>
-</html>
+    </section></section>
+<div class="wrap" style="padding-top:60px"><section class="split"><h2 class="d3" data-r>The operational challenge</h2><div class="prose" data-r><p>Micro, Small, and Medium Enterprises (MSMEs) consistently face major friction in manual accounting workflows. Chartered Accountants and internal finance teams spend hundreds of hours manually cross-referencing Purchase Registers with GSTR-2B portal data, calculating section-specific TDS liabilities (194C, 194J, 194I, 194Q), matching complex bank statements, and reconciling Excel spreadsheets across multiple departments.</p><p>Manual errors lead to unclaimed Input Tax Credit (ITC), interest penalties under GST Section 16(2)(aa), late-deposit fines under Income Tax Section 201(1A), and severe owner dependence for routine approvals.</p></div></section><section class="split"><h2 class="d3" data-r>Architecture and engineering</h2><div class="prose" data-r><p>To resolve these pain points, SmartFin AI was engineered as an automated, multi-engine SaaS platform operating on structured systems by design.</p><br><ul class="pts"><li><b>GST 2-way reconciliation:</b> Normalizes invoice numbers, matches vendor GSTINs, applies configurable ₹1 tax rounding tolerance, and flags missing ITC, duplicate vouchers, and tax mismatches.</li><li><b>Bank reconciliation (BRS):</b> Parses bank feeds and accounting ledgers with reference ID matching, configurable ±4 day date tolerance, and automated categorization of bank fees and sweep interest.</li><li><b>TDS/TCS 26Q compliance:</b> Maintains verified rates for Sections 194C (contractors), 194J (professional fees), 194I (rent), and 194Q (purchase of goods), automatically flagging shortfalls and late deposits.</li><li><b>Excel ETL and AI copilot:</b> Cleans, normalizes, and compares Excel workbooks via Pandas &amp; OpenPyXL. Includes a grounded AI copilot that queries live ledger records with verified source citations.</li></ul></div></section><section class="split"><h2 class="d3" data-r>Technical specifications</h2><div class="prose" data-r><ul class="pts"><li><b>Backend API:</b> Python 3.9, FastAPI REST framework, SQLAlchemy 2.0 ORM, Pydantic V2</li><li><b>Frontend UI:</b> React 18, TypeScript, Tailwind CSS, Recharts, Lucide Icons, Vite</li><li><b>Database and security:</b> PostgreSQL 18 on Render, SQLite locally, direct bcrypt hashing, JWT authentication, RBAC (4 roles), immutable audit logging</li><li><b>Deployment:</b> Multi-stage Docker container (Node.js 20 build stage + Python 3.9 runtime), single-service static SPA serving, Render Blueprint automation</li></ul></div></section><section class="split"><h2 class="d3" data-r>Evidence and scope</h2><div class="prose" data-r><p>Repository documentation and frontend dependencies support the architecture. No measured business savings are claimed. The live demo may take a minute to wake up on first load.</p><p><a class="txt" href="https://github.com/Krishhtrivedi/smartfin-ai/blob/main/frontend/package.json" target="_blank" rel="noopener">Repository dependency manifest</a></p></div></section><nav class="pager" aria-label="Case studies"><a class="btn" href="../projects.html">All projects</a><a class="btn pri" href="../projects/kisanmitra.html">Next: KisanMitra</a></nav></div><section class="contact" id="contact" aria-labelledby="ct"><div class="wrap sec">
+<h2 class="d1" id="ct" data-h>Let’s build something intelligent.</h2>
+<div class="contact-grid"><div>
+<p class="lead" data-r>Whether you are planning an autonomous AI application, looking to automate existing business workflows, or seeking enterprise systems consulting, let’s talk.</p>
+<div class="clist"><p data-r><a class="mail" href="mailto:krish.trivedi28@gmail.com">krish.trivedi28@gmail.com</a></p>
+<div class="btns" data-r><button class="btn" type="button" data-copy="krish.trivedi28@gmail.com">Copy email</button><a class="btn" href="https://wa.me/918849213790" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="tel:+918849213790">Call +91 8849213790</a></div>
+<div class="btns" data-r><a class="btn" href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener">GitHub</a><a class="btn pri" href="../Krish-Trivedi-Resume.pdf" download>Download resume</a></div>
+<p class="mute" data-r>Ahmedabad, Gujarat, India. Indian Standard Time (UTC+5:30).</p></div></div>
+<form id="contactForm" novalidate data-r><p>Write your message here and I’ll prepare an email draft for you. Nothing is sent until you send it from your own email app.</p>
+<label>Your name<input id="contactName" name="name" autocomplete="name" required></label>
+<label>Your email<input id="contactEmail" name="email" type="email" autocomplete="email" required></label>
+<label>Subject<input id="contactSubject" name="subject"></label>
+<label>Message<textarea id="contactMessage" name="message" required></textarea></label>
+<input class="hp" id="contactHoneypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn pri" type="submit">Prepare email draft</button><div id="contactStatusAlert" role="status"></div>
+<noscript>JavaScript is off. Please email krish.trivedi28@gmail.com directly.</noscript></form></div></div></section></main>
+<footer><div class="wrap foot"><div><h2>Krish Trivedi</h2><p style="color:#d9c9b2;max-width:30ch">AI developer and systems architect. Ahmedabad, Gujarat, India.</p></div>
+<div><h2>Pages</h2><a href="../projects.html">Work</a><a href="../about.html">About</a><a href="../experience.html">Experience</a><a href="../skills.html">Skills</a><a href="../ai-lab.html">AI Lab</a><a href="../contact.html">Contact</a></div><div><h2>More</h2><a href="../education.html">Education</a><a href="../services.html">Services</a><a href="../resume.html">Resume</a><a href="../recruiter.html">For recruiters</a><a href="../brand-showcase.html">Brand identity</a></div>
+<div><h2>Connect</h2><a href="mailto:krish.trivedi28@gmail.com">Email</a><a href="https://wa.me/918849213790" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/krish-trivedi-149915283" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Krishhtrivedi" target="_blank" rel="noopener">GitHub</a></div></div>
+<div class="wrap legal"><p>© 2026 Krish Trivedi</p><button type="button" data-top>Back to top</button></div><p class="giant" aria-hidden="true">KRISH TRIVEDI</p></footer>
+<div class="curtain" aria-hidden="true"><svg viewBox="0 0 322 168" aria-hidden="true"><path fill="var(--ink)" d="M 0 0 L 27 0 L 27 101 L 28 102 L 107 19 L 118 11 L 128 6 L 142 2 L 278 2 L 279 3 L 322 3 L 322 29 L 228 29 L 227 28 L 147 28 L 146 29 L 142 29 L 136 31 L 126 37 L 94 69 L 89 75 L 90 77 L 101 80 L 119 90 L 142 112 L 156 129 L 175 149 L 192 162 L 202 167 L 204 167 L 200 167 L 199 168 L 178 168 L 177 167 L 171 167 L 167 165 L 164 165 L 149 157 L 137 146 L 120 126 L 109 115 L 95 105 L 80 100 L 67 100 L 57 103 L 50 107 L 34 122 L 0 160 L 0 1 Z"/><path fill="var(--acc)" d="M218 34h27v133h-27z"/></svg></div><div class="ring" aria-hidden="true"><span>View</span></div>
+<script defer src="../kt/vendor/gsap.min.js"></script><script defer src="../kt/vendor/ScrollTrigger.min.js"></script><script defer src="../kt/vendor/lenis.min.js"></script><script defer src="../kt/kt.js?v=9acf9868"></script><script defer src="../js/project-walkthrough.js"></script></body></html>
