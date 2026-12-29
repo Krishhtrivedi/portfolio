@@ -5,7 +5,7 @@
 Each page is written twice, as name.html and name/index.html, so old and new links both work.
 No dependencies beyond Python 3.
 """
-import hashlib, html, json, pathlib, re
+import datetime, hashlib, html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SITE = "https://krishtrivedi.in/"
@@ -18,14 +18,34 @@ VER = hashlib.sha1(b"".join((ROOT / "kt" / f).read_bytes() for f in ("kt.css", "
 LOGO_D = re.search(r'<path[^>]*? d="([^"]+)"', (ROOT / "favicon.svg").read_text(encoding="utf-8")).group(1)
 LOGO = f'<svg viewBox="0 0 322 168" aria-hidden="true"><path fill="var(--ink)" d="{LOGO_D}"/><path fill="var(--acc)" d="M218 34h27v133h-27z"/></svg>'
 
+SUN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="moon" stroke-linejoin="round" d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg>'
+WAICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>'
+
 NAV = [("projects.html", "Work"), ("about.html", "About"), ("experience.html", "Experience"), ("skills.html", "Skills"), ("ai-lab.html", "AI Lab"), ("contact.html", "Contact")]
-MORE = [("education.html", "Education"), ("services.html", "Services"), ("resume.html", "Resume"), ("recruiter.html", "For recruiters"), ("brand-showcase.html", "Brand identity")]
+MORE = [("updates.html", "Updates"), ("education.html", "Education"), ("services.html", "Services"), ("resume.html", "Resume"), ("recruiter.html", "For recruiters"), ("brand-showcase.html", "Brand identity")]
 
 e = lambda s: html.escape(s, quote=True)
 ext = lambda u, t, c="btn": f'<a class="{c}" href="{u}" target="_blank" rel="noopener">{t}</a>'
 tags = lambda xs: '<ul class="tags" data-chips>' + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul>"
 pts = lambda xs: '<ul class="pts">' + "".join(f"<li><b>{e(a)}:</b> {e(b)}</li>" if a else f"<li>{e(b)}</li>" for a, b in xs) + "</ul>"
 facts = lambda xs: '<dl class="facts">' + "".join(f"<div><dt>{e(a)}</dt><dd>{b}</dd></div>" for a, b in xs) + "</dl>"
+
+# Contact form: paste the free access key from web3forms.com into tools/site/form-key.txt.
+# The key is public by design. Without it the form prepares an email draft instead of sending.
+_k = ROOT / "tools/site/form-key.txt"
+FORM_KEY = _k.read_text(encoding="utf-8-sig").strip() if _k.exists() else ""
+
+# Languages: copy lang/strings.json to lang/hi.json or lang/gu.json and fill in the values.
+# Each complete file adds a translated homepage at /hi/ or /gu/ and shows the switcher.
+LANGDIR = ROOT / "tools/site/lang"
+NAMES = {"en": "English", "hi": "\u0939\u093f\u0928\u094d\u0926\u0940", "gu": "\u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0"}
+LANGS = {k: json.loads((LANGDIR / f"{k}.json").read_text(encoding="utf-8-sig")) for k in ("hi", "gu") if (LANGDIR / f"{k}.json").exists()}
+CUR, WORDS, USED = "en", {}, {}
+def tr(s):
+    if CUR == "en": USED[s] = ""
+    return WORDS.get(s) or s
+
+GIT = json.loads((ROOT / "kt/github.json").read_text(encoding="utf-8"))
 
 # ---------------------------------------------------------------- content
 P = {
@@ -71,7 +91,7 @@ P = {
   mine="Directed the full development lifecycle, integrated automated lead ingestion pipelines, optimized SEO meta tags for high-intent travel keywords, and managed cloud deployment and monitoring."),
 }
 OTHER = [
- dict(id="loan-default", name="Loan Default Prediction", kind="Machine learning", tags=["Python", "Scikit-learn", "XGBoost", "Pandas", "Streamlit"], link=(GH, "GitHub code"),
+ dict(id="loan-default", name="Loan Default Prediction", kind="Machine learning", tags=["Python", "Scikit-learn", "XGBoost", "Pandas", "Streamlit"], link=(GH, "GitHub profile"),
   problem="Financial institutions face non-performing asset (NPA) losses due to linear credit risk formulas that fail to capture non-linear interactions across borrower debt ratios and income stability.",
   solution="Developed an end-to-end Python machine learning pipeline implementing automated SMOTE balancing, stratified k-fold cross-validation, and an ensemble of XGBoost and LightGBM models.",
   mine="Cleaned and transformed raw financial covariates, performed SHAP explainability analysis to interpret risk attribution weights, and wrapped the model in a Streamlit prediction dashboard."),
@@ -79,7 +99,7 @@ OTHER = [
   problem="Access to affordable, immediate mental health coping mechanisms is severely limited, while conventional generic LLMs frequently hallucinate or fail crisis sensitivity protocols.",
   solution="Architected a privacy-first conversational companion grounded in Cognitive Behavioral Therapy (CBT) literature indexed via FAISS vector search, paired with strict crisis escalation guardrails.",
   mine="Implemented FastAPI asynchronous endpoints, structured memory buffer management in LangChain, and configured heuristic emergency sentiment triage detection."),
- dict(id="web-scraping", name="Web Scraping and Ingestion Cluster", kind="Data automation", tags=["Python", "Playwright", "Scrapy", "PostgreSQL", "Pandas"], link=(GH, "View on GitHub"),
+ dict(id="web-scraping", name="Web Scraping and Ingestion Cluster", kind="Data automation", tags=["Python", "Playwright", "Scrapy", "PostgreSQL", "Pandas"], link=(GH, "GitHub profile"),
   problem="Aggregating market intelligence across dynamic JavaScript-rendered platforms runs into rate limits and corrupt schema variations.",
   solution="Engineered an autonomous crawler cluster with rate-aware crawling, browser rendering and automatic schema normalization.",
   mine="Built custom Scrapy spider pipelines, integrated Playwright for JavaScript execution, automated exponential backoff retry logic, and built relational SQL export scripts."),
@@ -87,11 +107,11 @@ OTHER = [
 CASE = {
  "smartfin-ai": dict(lead="Enterprise-grade finance automation architecture designed for Vichar Vimarsh. Automating 2-way GST reconciliation, TDS/TCS statutory thresholds, Bank BRS statements, Excel ETL pipelines, and ledger-grounded AI copilot.",
   glance=[("Problem", "Accounting teams need to cross-check GST and bank records across spreadsheets and accounting systems."), ("My role", "I built GST and bank reconciliation workflows and the spreadsheet-processing pipeline."), ("What I built", "FastAPI and PostgreSQL normalize incoming records and flag mismatches for review."), ("Outcome", "The workflow separates matched records from exceptions, giving staff a review queue.")],
-  facts=[("Client / partner", "Vichar Vimarsh"), ("Primary stack", "FastAPI, React 18, PostgreSQL"), ("Deployment", "Render, Docker"), ("Source", ext(GH + "/smartfin-ai", "GitHub repository", "txt"))],
+  facts=[("Client / partner", "Vichar Vimarsh"), ("Primary stack", "FastAPI, React 18, PostgreSQL"), ("Deployment", "Render, Docker"), ("Application", ext(SMARTFIN, "Live on Render", "txt"))],
   secs=[("The operational challenge", "<p>Micro, Small, and Medium Enterprises (MSMEs) consistently face major friction in manual accounting workflows. Chartered Accountants and internal finance teams spend hundreds of hours manually cross-referencing Purchase Registers with GSTR-2B portal data, calculating section-specific TDS liabilities (194C, 194J, 194I, 194Q), matching complex bank statements, and reconciling Excel spreadsheets across multiple departments.</p><p>Manual errors lead to unclaimed Input Tax Credit (ITC), interest penalties under GST Section 16(2)(aa), late-deposit fines under Income Tax Section 201(1A), and severe owner dependence for routine approvals.</p>"),
    ("Architecture and engineering", "<p>To resolve these pain points, SmartFin AI was engineered as an automated, multi-engine SaaS platform operating on structured systems by design.</p><br>" + pts([("GST 2-way reconciliation", "Normalizes invoice numbers, matches vendor GSTINs, applies configurable ₹1 tax rounding tolerance, and flags missing ITC, duplicate vouchers, and tax mismatches."), ("Bank reconciliation (BRS)", "Parses bank feeds and accounting ledgers with reference ID matching, configurable ±4 day date tolerance, and automated categorization of bank fees and sweep interest."), ("TDS/TCS 26Q compliance", "Maintains verified rates for Sections 194C (contractors), 194J (professional fees), 194I (rent), and 194Q (purchase of goods), automatically flagging shortfalls and late deposits."), ("Excel ETL and AI copilot", "Cleans, normalizes, and compares Excel workbooks via Pandas & OpenPyXL. Includes a grounded AI copilot that queries live ledger records with verified source citations.")])),
    ("Technical specifications", pts([("Backend API", "Python 3.9, FastAPI REST framework, SQLAlchemy 2.0 ORM, Pydantic V2"), ("Frontend UI", "React 18, TypeScript, Tailwind CSS, Recharts, Lucide Icons, Vite"), ("Database and security", "PostgreSQL 18 on Render, SQLite locally, direct bcrypt hashing, JWT authentication, RBAC (4 roles), immutable audit logging"), ("Deployment", "Multi-stage Docker container (Node.js 20 build stage + Python 3.9 runtime), single-service static SPA serving, Render Blueprint automation")])),
-   ("Evidence and scope", '<p>Repository documentation and frontend dependencies support the architecture. No measured business savings are claimed. The live demo may take a minute to wake up on first load.</p><p>' + ext(GH + "/smartfin-ai/blob/main/frontend/package.json", "Repository dependency manifest", "txt") + "</p>")]),
+   ("Evidence and scope", "<p>The source repository is not public. No measured business savings are claimed. The live demo may take a minute to wake up on first load.</p>")]),
  "kisanmitra": dict(lead="Autonomous multilingual voice assistant and computer vision plant leaf pathology diagnostic platform engineered for Indian farmers.",
   glance=[("Problem", "Farmers need crop guidance through accessible local-language text, voice and images."), ("My role", "I built the FastAPI request pipeline and integrated vision, speech transcription and retrieval."), ("What I built", "The assistant handles crop images and voice queries alongside localized agronomy material."), ("Outcome", "The project reached the Smart India Hackathon 2025 finals.")],
   facts=[("Role", "Lead AI & Backend Architect"), ("Recognition", "SIH 2025 finalist"), ("Primary stack", "FastAPI, Gemini Vision, Whisper"), ("Languages", "Hindi, Gujarati, English")],
@@ -153,19 +173,19 @@ def shot(p, eager=False):
     return f'<div class="shot">{bar}<div class="pic">{pic(p["img"], p["alt"], p["w"], p["h"], eager=eager)}</div></div>'
 
 def pcard(k):
-    p = P[k]; live = ext(p["live"], p["livet"]) if p["live"] else ""
+    p = P[k]; live = ext(p["live"], tr(p["livet"])) if p["live"] else ""
     return f'''<article class="pcard" style="--c1:{p["c"][0]};--c2:{p["c"][1]}">
-<a class="media" href="{{r}}projects/{k}.html" data-view aria-label="{e(p["name"])} case study">{shot(p)}<p class="cap">{p["cap"]}</p></a>
-<div class="info"><p class="kind">{p["kind"]}</p><h3 class="d3">{e(p["full"]).replace(" – ", "&nbsp;– ")}</h3><p>{e(p["short"])}</p>{tags(p["tags"])}<p class="role"><b>My role</b>{e(CASE[k]["glance"][1][1])}</p>
-<div class="btns"><a class="btn pri" href="{{r}}projects/{k}.html">Read the case study</a>{live}</div></div></article>'''
+<a class="media" href="{{r}}projects/{k}.html" data-view aria-label="{e(p["name"])} case study">{shot(p)}<p class="cap">{tr(p["cap"])}</p></a>
+<div class="info"><p class="kind">{tr(p["kind"])}</p><h3 class="d3">{e(p["full"]).replace(" – ", "&nbsp;– ")}</h3><p>{e(tr(p["short"]))}</p>{tags(p["tags"])}<p class="role"><b>{tr("My role")}</b>{e(tr(CASE[k]["glance"][1][1]))}</p>
+<div class="btns"><a class="btn pri" href="{{r}}projects/{k}.html">{tr("Read the case study")}</a>{live}</div></div></article>'''
 
 def job(j, full=True, h="h3"):
     logo = ""
     if j["logo"]:
         s, w, hh, a, c = j["logo"]; logo = f'<img class="{c}" src="{{r}}{s}" width="{w}" height="{hh}" alt="{a}" loading="lazy">'
-    intro = f'<p class="lead" style="margin-top:14px">{e(j["intro"])}</p>' if j["intro"] else ""
-    return f'''<article class="glass spot job" data-r><div class="job-side">{logo}<p class="when">{j["when"]}</p><p class="mute">{j["place"]}</p><ul class="tags"><li>{j["tag"]}</li></ul></div>
-<div><{h} class="d3">{e(j["role"])}</{h}><p style="margin-top:8px;font-weight:600">{e(j["org"])}</p>{intro}{pts(j["pts"])}{facts(j["facts"])}</div></article>'''
+    intro = f'<p class="lead" style="margin-top:14px">{e(tr(j["intro"]))}</p>' if j["intro"] else ""
+    return f'''<article class="glass spot job" data-r><div class="job-side">{logo}<p class="when">{j["when"]}</p><p class="mute">{tr(j["place"])}</p><ul class="tags"><li>{tr(j["tag"])}</li></ul></div>
+<div><{h} class="d3">{e(j["role"])}</{h}><p style="margin-top:8px;font-weight:600">{e(j["org"])}</p>{intro}{pts([(tr(a), tr(x)) for a, x in j["pts"]])}{facts([(tr(a), x) for a, x in j["facts"]])}</div></article>'''
 
 def skills(h="h3"):
     return '<div class="skills">' + "".join(f'<div class="glass spot" data-r><{h} class="d3">{t}</{h}>{tags(x)}</div>' for t, x in SKILLS) + "</div>"
@@ -174,21 +194,21 @@ marquee = '<div class="marq">' + "".join("<div>" + "".join(f"<span>{x}</span>" f
 creds = '<ul class="creds">' + "".join(f'<li data-r><h3 class="d3">{a}</h3><p>{b}</p><p class="mute">{c}</p></li>' for a, b, c in EDU) + "</ul>"
 
 def contact(h="h2"):
+    note = "Your message goes straight to my inbox. It is delivered by Web3Forms." if FORM_KEY else "Write your message here and I\u2019ll prepare an email draft for you. Nothing is sent until you send it from your own email app."
     return f'''<section class="contact" id="contact" aria-labelledby="ct"><div class="wrap sec">
-<{h} class="d1" id="ct" data-h>Let’s build something intelligent.</{h}>
+<{h} class="d1" id="ct" data-h>{tr("Let\u2019s build something intelligent.")}</{h}>
 <div class="contact-grid"><div>
-<p class="lead" data-r>Whether you are planning an autonomous AI application, looking to automate existing business workflows, or seeking enterprise systems consulting, let’s talk.</p>
+<p class="lead" data-r>{tr("Whether you are planning an autonomous AI application, looking to automate existing business workflows, or seeking enterprise systems consulting, let\u2019s talk.")}</p>
 <div class="clist"><p data-r><a class="mail" href="mailto:{MAIL}">{MAIL}</a></p>
-<div class="btns" data-r><button class="btn" type="button" data-copy="{MAIL}">Copy email</button>{ext(WA, "WhatsApp")}<a class="btn" href="tel:+918849213790">Call {TEL}</a></div>
-<div class="btns" data-r>{ext(LI, "LinkedIn")}{ext(GH, "GitHub")}<a class="btn pri" href="{{r}}{PDF}" download>Download resume</a></div>
-<p class="mute" data-r>Ahmedabad, Gujarat, India. Indian Standard Time (UTC+5:30).</p></div></div>
-<form id="contactForm" novalidate data-r><p>Write your message here and I’ll prepare an email draft for you. Nothing is sent until you send it from your own email app.</p>
-<label>Your name<input id="contactName" name="name" autocomplete="name" required></label>
-<label>Your email<input id="contactEmail" name="email" type="email" autocomplete="email" required></label>
-<label>Subject<input id="contactSubject" name="subject"></label>
-<label>Message<textarea id="contactMessage" name="message" required></textarea></label>
-<input class="hp" id="contactHoneypot" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="btn pri" type="submit">Prepare email draft</button><div id="contactStatusAlert" role="status"></div>
+<div class="btns" data-r><button class="btn" type="button" data-copy="{MAIL}">{tr("Copy email")}</button>{ext(WA, "WhatsApp")}<a class="btn" href="tel:+918849213790">{tr("Call")} {TEL}</a></div>
+<div class="btns" data-r>{ext(LI, "LinkedIn")}{ext(GH, "GitHub")}<a class="btn pri" href="{{r}}{PDF}" download>{tr("Download resume")}</a></div>
+<p class="mute" data-r>{tr("Ahmedabad, Gujarat, India. Indian Standard Time (UTC+5:30).")}</p></div></div>
+<form id="contactForm" novalidate data-r data-key="{e(FORM_KEY)}"><p>{tr(note)}</p>
+<label>{tr("Your name")}<input id="contactName" name="name" autocomplete="name" required></label>
+<label>{tr("Your email")}<input id="contactEmail" name="email" type="email" autocomplete="email" required></label>
+<label>{tr("Message")}<textarea id="contactMessage" name="message" required></textarea></label>
+<input class="hp" id="contactHoneypot" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn pri" type="submit">{tr("Send message" if FORM_KEY else "Prepare email draft")}</button><div id="contactStatusAlert" role="status"></div>
 <noscript>JavaScript is off. Please email {MAIL} directly.</noscript></form></div></div></section>'''
 
 def ph(title, lead, extra=""):
@@ -197,30 +217,76 @@ def ph(title, lead, extra=""):
 split = lambda t, b: f'<section class="split"><h2 class="d3" data-r>{t}</h2><div class="prose" data-r>{b}</div></section>'
 
 # ---------------------------------------------------------------- pages
+OFFER = [
+ ("AI automation", "Assistants that read a photo, listen to a voice note or search documents, then pass a clear answer to the next step.", "kisanmitra"),
+ ("Accounts and finance automation", "GST and bank reconciliation, spreadsheet clean-up and ledger checks, with the exceptions listed for a person to review.", "smartfin-ai"),
+ ("Web applications", "Portals and websites with logins, roles, approvals and reports, from the database to the screen.", "hpad-travel"),
+ ("AI tools for business", "Tools that fit the way a team already works, such as a copilot that answers from live ledger records and shows its source.", "smartfin-ai"),
+]
+def offer():
+    return '<ol class="glass spot offer">' + "".join(f'<li data-r><h3 class="d3">{e(tr(a))}</h3><p class="mute">{e(tr(b))}</p><a class="txt" href="{{r}}projects/{k}.html">{tr("See it in")} {P[k]["name"]}</a></li>' for a, b, k in OFFER) + "</ol>"
+
+def github():
+    d = datetime.date.fromisoformat(GIT["date"]); when = f"{d.day} {d:%b %Y}"
+    repos = "".join(f'<li><a class="row" href="{GH}/{e(x["name"])}" target="_blank" rel="noopener"><span class="d3">{e(x["name"])}</span><span class="mute">{e(x["language"] or "")}</span></a></li>' for x in GIT["repos"])
+    return f'''<section class="wrap git" id="github" style="padding-bottom:var(--sec)" data-user="Krishhtrivedi"><div class="head"><h2 class="d2" data-h>{tr("On GitHub")}</h2>{ext(GH, tr("Open my profile"))}</div>
+<div class="git-in"><div class="glass spot" data-r><div class="git-n"><p><b data-n="{GIT["contributions"]}" id="gitC">{GIT["contributions"]}</b>{tr("contributions in the last year")}</p><p><b data-n="{GIT["public_repos"]}" id="gitR">{GIT["public_repos"]}</b>{tr("public repositories")}</p></div>
+<svg class="heat" id="gitHeat" viewBox="0 0 742 98" role="img" aria-label="Contribution calendar for the last year" data-start="{GIT["start"]}" data-l="{GIT["levels"]}"></svg>
+<p class="mute git-s" id="gitS" aria-live="polite">Saved on {when}</p></div><ul class="rows" data-r id="gitL">{repos}</ul></div></section>'''
+
 def home():
-    rows = "".join(f'<li data-r><a class="row" href="{{r}}projects.html#{o["id"]}"><span class="d3">{o["name"]}</span><span class="mute">{", ".join(o["tags"])}</span><span>{o["kind"]}</span></a></li>' for o in OTHER)
-    past = "".join(f'<li data-r><a class="row" href="{{r}}experience.html"><span class="d3">{e(j["org"])}</span><span class="mute">{e(j["role"])}</span><span>{j["when"]}</span></a></li>' for j in JOBS[1:])
+    rows = "".join(f'<li data-r><a class="row" href="{{r}}projects.html#{o["id"]}"><span class="d3">{o["name"]}</span><span class="mute">{", ".join(o["tags"])}</span><span>{tr(o["kind"])}</span></a></li>' for o in OTHER)
+    past = "".join(f'<li data-r><a class="row" href="{{r}}experience.html"><span class="d3">{e(j["org"])}</span><span class="mute">{e(tr(j["role"]))}</span><span>{j["when"]}</span></a></li>' for j in JOBS[1:])
+    nums = [(7, "", "projects and case studies on this site"), (12, "", "REST API modules behind SmartFin AI"), (17, "+", "database models in SmartFin AI"), (3, "", "languages spoken by KisanMitra")]
     return f'''<section class="hero" aria-label="Introduction">
 <h1 class="hero-name" aria-label="Krish Trivedi"><span class="hn-1" aria-hidden="true">KRISH</span><span class="hn-2" aria-hidden="true">TRIVEDI</span></h1>
 <div class="hero-stage"><div class="hero-sun"></div><div class="hero-me"><img src="{{r}}kt/img/krish.webp" srcset="{{r}}kt/img/krish-sm.webp 450w, {{r}}kt/img/krish.webp 675w" sizes="(max-width:760px) 80vw, 45vw" width="675" height="900" alt="Portrait of Krish Trivedi" fetchpriority="high"></div></div>
-<div class="hero-copy"><p>AI developer and systems architect in Ahmedabad, building AI and automation for the work people do every day.</p><div class="btns"><a class="btn pri" href="#work">See my work</a><a class="btn" href="{{r}}{PDF}" download>Download resume</a></div></div></section>
-<section class="sec wrap about-grid" id="about"><p class="state" data-read>My background in IT operations shaped how I build software. I focus on tools that fit into real workflows, from accounting reconciliation to travel approvals and local-language crop assistance.</p>
-<div class="glass spot about-card" data-r><p>I am an AI developer and systems engineer based in Ahmedabad, India. I have worked from training predictive machine learning models and orchestrating multi-agent LLM systems to configuring enterprise firewalls and managing cloud servers.</p>
-{facts([("Now", "AI – Account Executive, HPAD"), ("Also running", "Helion Enterprise"), ("Studying", "B.Tech IT, JG University"), ("Certified", "AWS Cloud Practitioner")])}<div class="btns"><a class="btn" href="{{r}}about.html">More about me</a></div></div></section>
+<div class="hero-copy"><a class="avail" href="#contact">{tr("Available for work")}</a><p>{tr("AI developer and systems architect in Ahmedabad, building AI and automation for the work people do every day.")}</p><div class="btns"><a class="btn pri" href="#work">{tr("See my work")}</a><a class="btn" href="{{r}}{PDF}" download>{tr("Download resume")}</a></div></div></section>
+<section class="sec wrap about-grid" id="about"><p class="state" data-read>{tr("My background in IT operations shaped how I build software. I focus on tools that fit into real workflows, from accounting reconciliation to travel approvals and local-language crop assistance.")}</p>
+<div class="glass spot about-card" data-r><p>{tr("I am an AI developer and systems engineer based in Ahmedabad, India. I have worked from training predictive machine learning models and orchestrating multi-agent LLM systems to configuring enterprise firewalls and managing cloud servers.")}</p>
+{facts([(tr("Now"), "AI – Account Executive, HPAD"), (tr("Also running"), "Helion Enterprise"), (tr("Studying"), "B.Tech IT, JG University"), (tr("Certified"), "AWS Cloud Practitioner")])}<div class="btns"><a class="btn" href="{{r}}about.html">{tr("More about me")}</a></div></div></section>
 {film()}
-<section class="wrap sec" aria-label="In numbers" style="padding-bottom:0"><div class="nums">
-<div class="num" data-r><b data-n="7">7</b><p>projects and case studies on this site</p></div><div class="num" data-r><b data-n="12">12</b><p>REST API modules behind SmartFin AI</p></div>
-<div class="num" data-r><b data-n="17" data-s="+">17+</b><p>database models in SmartFin AI</p></div><div class="num" data-r><b data-n="3">3</b><p>languages spoken by KisanMitra</p></div></div></section>
-<section class="sec wrap" id="work"><div class="head"><h2 class="d2" data-h>Selected work</h2><a class="btn" href="{{r}}projects.html">All seven projects</a></div>
+<section class="wrap sec" aria-label="In numbers" style="padding-bottom:0"><div class="nums">{"".join(f'<div class="num" data-r><b data-n="{n}"{" data-s=" + chr(34) + s + chr(34) if s else ""}>{n}{s}</b><p>{tr(t)}</p></div>' for n, s, t in nums)}</div></section>
+<section class="sec wrap" id="work"><div class="head"><h2 class="d2" data-h>{tr("Selected work")}</h2><a class="btn" href="{{r}}projects.html">{tr("All seven projects")}</a></div>
 <div class="stack">{"".join(pcard(k) for k in P)}</div><ul class="rows" style="margin-top:clamp(50px,7vw,110px)">{rows}</ul></section>
-<section class="sec wrap glow" id="experience" style="padding-top:0"><div class="head"><h2 class="d2" data-h>Where I work now</h2><a class="btn" href="{{r}}experience.html">Full experience</a></div>
+<section class="wrap" id="services" style="padding-bottom:var(--sec)"><div class="head"><h2 class="d2" data-h>{tr("What I can do for you")}</h2><a class="btn" href="{{r}}services.html">{tr("All services")}</a></div>{offer()}</section>
+<section class="sec wrap glow" id="experience" style="padding-top:0"><div class="head"><h2 class="d2" data-h>{tr("Where I work now")}</h2><a class="btn" href="{{r}}experience.html">{tr("Full experience")}</a></div>
 {job(JOBS[0])}<ul class="rows" style="margin-top:44px">{past}</ul></section>
-<section id="skills" aria-labelledby="sk">{marquee}<div class="wrap sec"><div class="head"><h2 class="d2" id="sk" data-h>What I build with</h2><a class="btn" href="{{r}}skills.html">All skills</a></div>{skills()}</div></section>
-<section class="wrap" style="padding-bottom:var(--sec)"><div class="head"><h2 class="d2" data-h>Education and credentials</h2></div>{creds}</section>
+<section id="skills" aria-labelledby="sk">{marquee}<div class="wrap sec"><div class="head"><h2 class="d2" id="sk" data-h>{tr("What I build with")}</h2><a class="btn" href="{{r}}skills.html">{tr("All skills")}</a></div>{skills()}</div></section>
+{github()}
+<section class="wrap" id="updates" style="padding-bottom:var(--sec)"><div class="head"><h2 class="d2" data-h>{tr("Latest updates")}</h2><a class="btn" href="{{r}}updates.html">{tr("All updates")}</a></div>{post_cards(POSTS[:2])}</section>
+<section class="wrap" style="padding-bottom:var(--sec)"><div class="head"><h2 class="d2" data-h>{tr("Education and credentials")}</h2></div>{creds}</section>
 {contact()}'''
 
+# ---------------------------------------------------------------- updates: one .md file per post in tools/site/posts
+def load_post(f):
+    head, body = f.read_text(encoding="utf-8-sig").split("\n\n", 1)
+    m = dict(x.split(": ", 1) for x in head.splitlines()); out = ""
+    for block in body.strip().split("\n\n"):
+        if block.startswith("## "): out += f"<h2 class=\"d3\">{e(block[3:])}</h2>"
+        elif block.startswith("- "): out += pts([("", x[2:]) for x in block.splitlines()])
+        else: out += f"<p>{e(block)}</p>"
+    d = datetime.date.fromisoformat(m["date"])
+    return {**m, "slug": f.stem, "html": out, "day": f"{d.day} {d:%B %Y}"}
+POSTS = sorted((load_post(f) for f in (ROOT / "tools/site/posts").glob("*.md")), key=lambda p: (p["date"], p["slug"]), reverse=True)
+
+def post_cards(ps, h="h3"):
+    def one(o):
+        p = P[o["project"]]
+        return f'''<article class="glass spot post" data-r><a class="media" href="{{r}}updates/{o["slug"]}.html" tabindex="-1" aria-hidden="true"><div class="shot"><div class="pic">{pic(p["img"], "", p["w"], p["h"], "(max-width:1080px) 90vw, 44vw")}</div></div></a>
+<p class="when"><time datetime="{o["date"]}">{o["day"]}</time></p><{h} class="d3"><a href="{{r}}updates/{o["slug"]}.html">{e(tr(o["title"]))}</a></{h}><p class="mute">{e(tr(o["summary"]))}</p></article>'''
+    return '<div class="posts">' + "".join(map(one, ps)) + "</div>"
+
+def updates():
+    return ph("Updates", "Short notes on what I am building and what I learn from it.") + f'<div class="wrap" style="padding-bottom:var(--sec)">{post_cards(POSTS, "h2")}</div>' + contact()
+
+def post(o):
+    p = P[o["project"]]
+    return ph(e(o["title"]), e(o["summary"]), f'<p class="when" data-r style="margin-top:26px"><time datetime="{o["date"]}">{o["day"]}</time></p>') + f'''<article class="wrap post-body"><div class="media" style="padding-inline:0">{shot(p, True)}<p class="cap">{p["cap"]}</p></div>
+<div class="prose">{o["html"]}</div><nav class="pager" aria-label="Updates"><a class="btn" href="{{r}}updates.html">All updates</a><a class="btn pri" href="{{r}}projects/{o["project"]}.html">{e(p["name"])} case study</a></nav></article>''' + contact()
+
 def film():
-    figs = "".join(f'<figure>{pic(P[k]["img"], "", P[k]["w"], P[k]["h"], sizes="100vw")}<figcaption><b>{e(P[k]["name"])}</b><span>{P[k]["cap"]}</span></figcaption></figure>' for k in ("kisanmitra", "white-swan", "hpad-travel", "smartfin-ai"))
+    figs = "".join(f'<figure>{pic(P[k]["img"], "", P[k]["w"], P[k]["h"], sizes="100vw")}<figcaption><b>{e(P[k]["name"])}</b><span>{tr(P[k]["cap"])}</span></figcaption></figure>' for k in ("kisanmitra", "white-swan", "hpad-travel", "smartfin-ai"))
     lid = f'<svg class="film-lid" preserveAspectRatio="none"><path fill="var(--bg)" fill-rule="evenodd" d="M-6000 -6000H6600V6600H-6000ZM218 34h27v133h-27z{LOGO_D}"/></svg>'
     return f'<section class="film" aria-hidden="true"><div class="film-in">{figs}{lid}</div></section>'
 
@@ -323,34 +389,46 @@ lab = lambda: ph("AI Lab", "Explore client-side interactive demonstrations of AI
 missing = lambda: ph("Page not found", "There is no page at this address. It may have moved.", '<div class="btns"><a class="btn pri" href="{r}index.html">Go to the homepage</a><a class="btn" href="{r}projects.html">See my work</a></div>')
 
 # ---------------------------------------------------------------- shell
-def shell(path, title, desc, body, depth, canon, scripts="", absolute=False):
+def shell(path, title, desc, body, depth, canon, scripts="", absolute=False, article=None):
     r = "/" if absolute else ("../" * depth or "./")
     cur = lambda u: ' aria-current="page"' if u == path else ""
-    links = "".join(f'<a href="{{r}}{u}"{cur(u)}>{t}</a>' for u, t in NAV)
-    person = {"@context": "https://schema.org", "@type": "Person", "@id": SITE + "#person", "name": "Krish Trivedi", "url": SITE, "image": SITE + "img/og-share.jpg", "jobTitle": "AI Developer & Systems Architect", "worksFor": {"@type": "Organization", "name": "Hiren Patel Architect (HPAD)", "url": "https://hpad.co.in/"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "JG University"}, "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "India"}, "sameAs": [GH, LI], "knowsAbout": ["Artificial Intelligence", "Generative AI", "Autonomous Agents", "Full-Stack Development", "Machine Learning", "FastAPI", "Next.js", "Python", "TypeScript", "Docker", "Supabase", "Financial Automation"]}
+    links = "".join(f'<a href="{{r}}{u}"{cur(u)}>{tr(t)}</a>' for u, t in NAV)
+    home_url = {"en": "{r}index.html", **{k: "{r}" + k + "/index.html" for k in LANGS}}
+    lang = '<div class="langs" role="group" aria-label="Language">' + "".join(f'<a href="{u}" lang="{k}" hreflang="{k}"{" aria-current=true" if k == CUR and path == "index.html" else ""}>{NAMES[k]}</a>' for k, u in home_url.items()) + "</div>" if LANGS else ""
+    alt = "".join(f'<link rel="alternate" hreflang="{k}" href="{SITE}{"" if k == "en" else k + "/"}">' for k in home_url) + f'<link rel="alternate" hreflang="x-default" href="{SITE}">' if LANGS and path == "index.html" else ""
+    person = {"@context": "https://schema.org", "@type": "Person", "@id": SITE + "#person", "name": "Krish Trivedi", "url": SITE, "image": SITE + "img/og-share.jpg", "description": "AI developer and systems architect in Ahmedabad, currently AI \u2013 Account Executive at Hiren Patel Architect (HPAD).", "mainEntityOfPage": SITE, "jobTitle": ["AI Developer & Systems Architect", "AI \u2013 Account Executive"], "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "AWS Certified Cloud Practitioner"}, "worksFor": {"@type": "Organization", "name": "Hiren Patel Architect (HPAD)", "url": "https://hpad.co.in/"}, "affiliation": {"@type": "CollegeOrUniversity", "name": "JG University"}, "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "India"}, "sameAs": [GH, LI], "knowsAbout": ["Artificial Intelligence", "Generative AI", "Autonomous Agents", "Full-Stack Development", "Machine Learning", "FastAPI", "Next.js", "Python", "TypeScript", "Docker", "Supabase", "Financial Automation"]}
     site = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "#website", "name": "Krish Trivedi", "url": SITE, "publisher": {"@id": SITE + "#person"}}
-    ld = f'<script type="application/ld+json">{json.dumps([person, site] if path == "index.html" else person, ensure_ascii=False)}</script>'
+    me = {"@id": SITE + "#person"}
+    graph = [person]
+    if path == "index.html": graph += [site, {"@context": "https://schema.org", "@type": "ProfilePage", "url": canon, "name": title, "mainEntity": me, "isPartOf": {"@id": SITE + "#website"}}]
+    elif path != "404.html":
+        trail = [("Home", SITE)] + ([("Projects", SITE + "projects.html")] if path.startswith("projects/") else [("Updates", SITE + "updates.html")] if article else []) + [(title.split(" \u2014 ")[0].split(" | ")[0], canon)]
+        graph.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(trail)]})
+    if article: graph.append({"@context": "https://schema.org", "@type": "BlogPosting", "headline": article["title"], "description": article["summary"], "datePublished": article["date"], "author": me, "publisher": me, "mainEntityOfPage": canon, "image": f"{SITE}kt/img/{P[article['project']]['img']}.webp"})
+    ld = f'<script type="application/ld+json">{json.dumps(graph, ensure_ascii=False)}</script>'
     pre = '<link rel="preload" as="image" type="image/webp" href="{r}kt/img/krish.webp" imagesrcset="{r}kt/img/krish-sm.webp 450w, {r}kt/img/krish.webp 675w" imagesizes="(max-width:760px) 80vw, 45vw" fetchpriority="high">' if path == "index.html" else ""
     robots = "noindex" if path == "404.html" else "index, follow"
     doc = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="{CUR}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="author" content="Krish Trivedi"><meta name="robots" content="{robots}"><meta name="theme-color" content="#161412">
-<link rel="canonical" href="{canon}">
-<meta property="og:type" content="website"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="Krish Trivedi"><meta property="og:url" content="{canon}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">{alt}
+<meta property="og:type" content="{"article" if article else "website"}"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="Krish Trivedi"><meta property="og:url" content="{canon}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{SITE}img/og-share.jpg?v={VER}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Krish Trivedi, AI Developer and Systems Architect">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITE}img/og-share.jpg?v={VER}">
 <link rel="icon" type="image/svg+xml" href="{{r}}favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="{{r}}favicon-96x96.png"><link rel="icon" href="{{r}}favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="{{r}}apple-touch-icon.png">
-<script>if(location.hostname==='www.krishtrivedi.in')location.replace('https://krishtrivedi.in'+location.pathname+location.search+location.hash);
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{var h=document.documentElement;h.classList.add('anim');try{{if(sessionStorage.getItem('kt_nav')){{h.classList.add('arriving');sessionStorage.removeItem('kt_nav')}}}}catch(e){{}}setTimeout(function(){{if(!window.KT_READY)h.classList.remove('anim','arriving')}},3500)}}</script>
+<script>try{{if(localStorage.getItem('kt_theme')==='light'){{document.documentElement.classList.add('light');document.querySelector('meta[name=theme-color]').content='#f7f0e1'}}}}catch(e){{}}
+if(location.hostname==='www.krishtrivedi.in')location.replace('https://krishtrivedi.in'+location.pathname+location.search+location.hash);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{var h=document.documentElement;h.classList.add('anim');try{{if(sessionStorage.getItem('kt_nav')){{h.classList.add('arriving');sessionStorage.removeItem('kt_nav')}}else if(!sessionStorage.getItem('kt_seen'))h.classList.add('intro-on');sessionStorage.setItem('kt_seen','1')}}catch(e){{}}setTimeout(function(){{if(!window.KT_READY)h.classList.remove('anim','arriving')}},3500)}}</script>
 <link rel="preload" as="font" type="font/woff2" href="{{r}}kt/fonts/archivo-latin.woff2" crossorigin>{pre}<link rel="stylesheet" href="{{r}}kt/kt.css?v={VER}">
 {ld}</head><body><a class="skip" href="#main">Skip to main content</a>
-<header class="top"><div class="wrap top-in"><a class="logo" href="{{r}}index.html" aria-label="Krish Trivedi, home">{LOGO}</a><nav aria-label="Main">{links}</nav><a class="btn" href="{{r}}{PDF}" download>Resume</a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
-<div class="menu" id="menu"><div class="wrap menu-in"><nav class="menu-big" aria-label="All pages"><a href="{{r}}index.html"{cur("index.html")}>Home</a>{links}</nav><div class="menu-side">{"".join(f'<a href="{{r}}{u}"{cur(u)}>{t}</a>' for u, t in MORE)}<a class="txt" href="mailto:{MAIL}">{MAIL}</a></div></div></div>
+<header class="top"><div class="wrap top-in"><a class="logo" href="{{r}}index.html" aria-label="Krish Trivedi, home">{LOGO}</a><nav aria-label="Main">{links}</nav><a class="btn" href="{{r}}{PDF}" download>{tr("Resume")}</a>{lang}<button class="tog" type="button" data-theme aria-label="Switch to light mode">{SUN}</button><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
+<div class="menu" id="menu"><div class="wrap menu-in"><nav class="menu-big" aria-label="All pages"><a href="{{r}}index.html"{cur("index.html")}>Home</a>{links}</nav><div class="menu-side">{"".join(f'<a href="{{r}}{u}"{cur(u)}>{t}</a>' for u, t in MORE)}<a class="txt" href="mailto:{MAIL}">{MAIL}</a>{lang}</div></div></div>
 <main id="main" tabindex="-1">{body}</main>
 <footer><div class="wrap foot"><div><h2>Krish Trivedi</h2><p style="color:#d6cab4;max-width:30ch">AI developer and systems architect. Ahmedabad, Gujarat, India.</p></div>
 <div><h2>Pages</h2>{links}</div><div><h2>More</h2>{"".join(f'<a href="{{r}}{u}">{t}</a>' for u, t in MORE)}</div>
 <div><h2>Connect</h2><a href="mailto:{MAIL}">Email</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{LI}" target="_blank" rel="noopener">LinkedIn</a><a href="{GH}" target="_blank" rel="noopener">GitHub</a></div></div>
 <div class="wrap legal"><p>© 2026 Krish Trivedi</p><button type="button" data-top>Back to top</button></div><p class="giant" aria-hidden="true">KRISH TRIVEDI</p></footer>
+<a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with me on WhatsApp">{WAICON}</a><div class="intro" aria-hidden="true"><p>{"".join(f"<i style=--i:{i}>{c}</i>" if c != " " else " " for i, c in enumerate("KRISH TRIVEDI"))}</p></div>
 <div class="curtain" aria-hidden="true">{LOGO}</div><div class="ring" aria-hidden="true"><span>View</span></div>
 <script defer src="{{r}}kt/vendor/gsap.min.js"></script><script defer src="{{r}}kt/vendor/ScrollTrigger.min.js"></script><script defer src="{{r}}kt/vendor/lenis.min.js"></script><script defer src="{{r}}kt/kt.js?v={VER}"></script>{scripts}</body></html>
 '''
@@ -359,7 +437,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{var h=document.docu
 T = " — Krish Trivedi | AI Developer & Systems Architect"
 LABJS = '<link rel="stylesheet" href="{r}src/shaders/threeui.css" media="print" onload="this.media=\'all\'"><script defer src="{r}kt/lab.js"></script><script defer src="{r}js/threeui-paper/loader.js?v=5.5.1"></script>'
 PAGES = [
- ("index.html", "Krish Trivedi — AI Developer & Systems Architect", "Krish Trivedi — AI Developer & Full-Stack Systems Architect in Ahmedabad. Building autonomous agent systems, Next.js portals, and enterprise automation.", home, ""),
+ ("index.html", "Krish Trivedi — AI Developer & Systems Architect", "Krish Trivedi is an AI developer in Ahmedabad and AI – Account Executive at Hiren Patel Architect (HPAD). See his projects, services, updates and resume.", home, ""),
  ("projects.html", "Projects" + T, "Explore production case studies by Krish Trivedi: KisanMitra AI (SIH Finalist), HPAD Travel Approvals, White Swan Holidays, and SmartFin AI automation.", projects, ""),
  ("about.html", "About" + T, "Biography and engineering philosophy of Krish Trivedi — architecting resilient AI pipelines, autonomous agents, and production enterprise software.", about, ""),
  ("experience.html", "Experience" + T, "Career of Krish Trivedi: AI – Account Executive at Hiren Patel Architect (HPAD), White Swan Holidays, Founder at Helion Enterprise, and Technical Engineer at Arterius Solutions.", experience, ""),
@@ -371,18 +449,32 @@ PAGES = [
  ("contact.html", "Contact — Krish Trivedi | Let's Build Something Intelligent", "Get in touch with Krish Trivedi for AI systems consulting, autonomous business automation, and full-stack software architecture. Available worldwide.", lambda: contact("h1").replace('class="wrap sec"', 'class="wrap sec" style="padding-top:170px"', 1), ""),
  ("ai-lab.html", "AI Lab — Krish Trivedi | Experimental Technology Studio", "Interactive AI Laboratory by Krish Trivedi: Local prompt templates, illustrative risk calculator, agent pipeline visualizer and interactive CLI.", lab, LABJS),
  ("brand-showcase.html", "Krish Trivedi — Brand Identity & Vector Logo Suite", "Official brand identity, typography specs, and vector logo suite for Krish Trivedi — AI Developer & Systems Architect based in Ahmedabad, Gujarat, India.", brand, ""),
+ ("updates.html", "Updates" + T, "Short updates by Krish Trivedi on real projects, including SmartFin AI and KisanMitra.", updates, ""),
  ("404.html", "404 — Page Not Found | Krish Trivedi", "The requested page was not found on krishtrivedi.in.", missing, ""),
-] + [(f"projects/{k}.html", P[k]["title"], P[k]["desc"], (lambda k=k: case(k)), '<script defer src="{r}js/project-walkthrough.js"></script>' if k == "smartfin-ai" else "") for k in P]
-FOLDERS = {"projects", "about", "experience", "skills", "education", "services", "resume", "contact", "ai-lab", *(f"projects/{k}" for k in P)}
+] + [(f"projects/{k}.html", P[k]["title"], P[k]["desc"], (lambda k=k: case(k)), '<script defer src="{r}js/project-walkthrough.js"></script>' if k == "smartfin-ai" else "") for k in P] + [(f"updates/{o['slug']}.html", o["title"] + " | Krish Trivedi", o["summary"], (lambda o=o: post(o)), "") for o in POSTS]
+ARTICLE = {f"updates/{o['slug']}.html": o for o in POSTS}
+FOLDERS = {"updates", "projects", "about", "experience", "skills", "education", "services", "resume", "contact", "ai-lab", *(f"projects/{k}" for k in P)}
 
 if __name__ == "__main__":
     for path, title, desc, fn, scripts in PAGES:
         body, canon = fn(), SITE + ("" if path == "index.html" else path)
-        (ROOT / path).write_text(shell(path, title, desc, body, path.count("/"), canon, scripts, path == "404.html"), encoding="utf-8", newline="\n")
+        (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT / path).write_text(shell(path, title, desc, body, path.count("/"), canon, scripts, path == "404.html", ARTICLE.get(path)), encoding="utf-8", newline="\n")
         base = path[:-5]
         if base in FOLDERS:
             (ROOT / base).mkdir(parents=True, exist_ok=True)
             (ROOT / base / "index.html").write_text(shell(path, title, desc, body, path.count("/") + 1, canon, scripts), encoding="utf-8", newline="\n")
-    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    (ROOT / "sitemap.xml").write_text(re.sub(r"<lastmod>[^<]+", "<lastmod>2026-12-29", sm), encoding="utf-8", newline="\n")
+    LANGDIR.mkdir(exist_ok=True)
+    for path, title, desc, fn, scripts in PAGES[:1]:
+        USED.clear(); shell(path, title, desc, fn(), 0, SITE); keys = dict(USED)
+        (LANGDIR / "strings.json").write_text(json.dumps(keys, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+        for CUR, WORDS in LANGS.items():
+            left = [k for k in keys if not WORDS.get(k)]
+            if left: print(CUR, "is missing", len(left), "strings; they stay in English")
+            (ROOT / CUR).mkdir(exist_ok=True)
+            (ROOT / CUR / "index.html").write_text(shell(path, title, desc, fn(), 1, f"{SITE}{CUR}/", scripts), encoding="utf-8", newline="\n")
+        CUR, WORDS = "en", {}
+    today = datetime.date.today().isoformat()
+    urls = [SITE + ("" if p[0] == "index.html" else p[0]) for p in PAGES if p[0] != "404.html"] + [f"{SITE}{k}/" for k in LANGS]
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8", newline="\n")
     print("built", len(PAGES), "pages and", len(FOLDERS), "folder copies")
