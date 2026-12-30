@@ -56,7 +56,7 @@
   tog.addEventListener('click', () => {
     const swap = () => {
       const on = root.classList.toggle('light');
-      $('meta[name=theme-color]').content = on ? '#f7f0e1' : '#161412'; store('kt_theme', on ? 'light' : 'dark'); label();
+      $('meta[name=theme-color]').content = on ? '#f4f9fd' : '#18141c'; store('kt_theme', on ? 'light' : 'dark'); label();
     };
     document.startViewTransition && !calm ? document.startViewTransition(swap) : swap();
   });

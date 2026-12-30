@@ -50,8 +50,8 @@ GIT = json.loads((ROOT / "kt/github.json").read_text(encoding="utf-8"))
 # ---------------------------------------------------------------- content
 P = {
  "smartfin-ai": dict(
-  name="SmartFin AI", full="SmartFin AI – Finance & Office Automation", kind="Finance automation", img="smartfin", w=1440, h=896, url="smartfin-ai-kg6b.onrender.com", live=SMARTFIN, livet="Open the app", cap="Live app, sign-in screen", c=("#2b3239", "#191a1c"),
-  alt="SmartFin AI sign-in screen: Organisational Financial Systems by Design",
+  name="SmartFin AI", full="SmartFin AI – Finance & Office Automation", kind="Finance automation", img="smartfin-match", w=1440, h=900, url=None, live=SMARTFIN, livet="Open the app", cap="Illustration with sample data", c=("#332b3a", "#1e1922"),
+  alt="Illustration of GST matching in SmartFin AI with sample data: three entries matched, three for a person to review",
   short="GST and bank reconciliation, ledger automation and spreadsheet processing for accounting teams.",
   tags=["FastAPI", "React 18", "TypeScript", "PostgreSQL", "Tailwind CSS", "Docker"],
   title="SmartFin AI — Enterprise Finance & Office Automation System | Krish Trivedi",
@@ -60,7 +60,7 @@ P = {
   solution="Designed and deployed an enterprise automation SaaS built to Vichar Vimarsh's architectural systems design. Automates GST invoice matching (with ₹1 tolerance), automated bank BRS tolerance checks, vendor/customer aging ledgers, Excel cleaning pipelines, and a grounded AI copilot.",
   mine="Architected the entire full-stack system: FastAPI backend with 12 REST API modules, 17+ SQLAlchemy models, 5 algorithmic reconciliation engines, single-service multi-stage Docker deployment on Render, and React 18 dashboard."),
  "kisanmitra": dict(
-  name="KisanMitra", full="KisanMitra – AI Krishi Officer", kind="Smart India Hackathon 2025 finalist", img="kisanmitra", w=1440, h=900, url=None, live=None, livet=None, cap="Interface mockup with sample content", c=("#2e3527", "#191b16"),
+  name="KisanMitra", full="KisanMitra – AI Krishi Officer", kind="Smart India Hackathon 2025 finalist", img="kisanmitra", w=1440, h=900, url=None, live=None, livet=None, cap="Interface mockup with sample content", c=("#3b2d31", "#211a1d"),
   alt="Mockup of KisanMitra on two phones: photographing a crop leaf, and a sample conversation about leaf blight",
   short="A voice and vision assistant that helps farmers understand crop disease in Hindi, Gujarati or English.",
   tags=["Python", "FastAPI", "Gemini Vision", "Whisper AI", "LangChain"],
@@ -70,8 +70,8 @@ P = {
   solution="Engineered an end-to-end voice and vision platform where farmers photograph infected leaves and receive automated, multimodal pathology diagnostics in Hindi, Gujarati, or English.",
   mine="Designed the FastAPI inference microservice, orchestrated Gemini 1.5 Flash Vision for leaf pathology segmentation, and integrated Whisper AI audio pipelines with Twilio Voice for phone accessibility."),
  "hpad-travel": dict(
-  name="HPAD Travel", full="HPAD Travel Management System", kind="Corporate travel workflow", img="hpad-travel", w=1280, h=800, url="hpad-travel-jyxx.onrender.com", live=HPADT, livet="Open sign-in page", cap="Live app, sign-in screen", c=("#373039", "#1c191d"),
-  alt="HPAD Travel Management Portal sign-in screen",
+  name="HPAD Travel", full="HPAD Travel Management System", kind="Corporate travel workflow", img="hpad-approvals", w=1440, h=900, url=None, live=HPADT, livet="Open sign-in page", cap="Illustration with sample data", c=("#3a3140", "#211b26"),
+  alt="Illustration of travel requests in HPAD Travel with sample data: a flight request open, with Reject and Approve buttons",
   short="One portal for flight and site-visit requests, approvals and reports at Hiren Patel Architect.",
   tags=["Next.js 15", "React 19", "TypeScript", "Supabase", "PostgreSQL", "Render"],
   title="HPAD Travel Management System — Case Study | Krish Trivedi",
@@ -80,7 +80,7 @@ P = {
   solution="Built a role-based portal for Employees, Admins and Super Admins, with approvals, notifications, travel history and reports.",
   mine="Architected Next.js 15 App Router frontend with React 19 server components, configured Supabase PostgreSQL with strict Row-Level Security policies, and deployed the continuous production pipeline on Render."),
  "white-swan": dict(
-  name="White Swan Holidays", full="White Swan Holidays Digital Platform", kind="Travel website", img="whiteswan", w=1440, h=740, url="whiteswanholidays.onrender.com", live=SWAN, livet="Visit the website", cap="Live website, homepage", c=("#41331f", "#1d1914"),
+  name="White Swan Holidays", full="White Swan Holidays Digital Platform", kind="Travel website", img="whiteswan", w=1440, h=740, url="whiteswanholidays.onrender.com", live=SWAN, livet="Visit the website", cap="Live website, homepage", c=("#352b38", "#1f1923"),
   alt="White Swan Holidays homepage: Craft Your Sunlit Journey, Anywhere in the World",
   short="Trip discovery, inquiries and quotations for a travel agency, with WhatsApp routing to consultants.",
   tags=["JavaScript", "Node.js", "Express", "CSS", "Render"],
@@ -259,8 +259,8 @@ def home():
 <section class="sec wrap glow" id="experience"><div class="head"><h2 class="d2" data-h>{tr("Where I work now")}</h2><a class="btn" href="{{r}}experience.html">{tr("Full experience")}</a></div>
 {job(JOBS[0], False)}<ul class="rows" style="margin-top:44px">{past}</ul></section>
 <section id="skills" aria-labelledby="sk">{marquee}<div class="wrap sec"><div class="head"><h2 class="d2" id="sk" data-h>{tr("What I build with")}</h2><a class="btn" href="{{r}}skills.html">{tr("All skills")}</a></div>{kit()}{github()}</div></section>
-<section class="wrap" id="updates" style="padding-bottom:var(--sec)"><div class="head"><h2 class="d2" data-h>{tr("Latest updates")}</h2><a class="btn" href="{{r}}updates.html">{tr("All updates")}</a></div>{post_rows(POSTS[:2])}</section>
-<section class="wrap" style="padding-bottom:var(--sec)"><div class="head"><h2 class="d2" data-h>{tr("Education and credentials")}</h2></div><div class="creds4">{creds}</div></section>
+<section class="wrap side" id="updates" style="padding-bottom:var(--sec)"><div class="head"><h2 class="d2" data-h>{tr("Latest updates")}</h2><a class="btn" href="{{r}}updates.html">{tr("All updates")}</a></div>{post_rows(POSTS[:2])}</section>
+<section class="wrap side" style="padding-bottom:var(--sec)"><div class="head"><h2 class="d2" data-h>{tr("Education and credentials")}</h2></div>{creds}</section>
 {contact()}'''
 
 # ---------------------------------------------------------------- updates: one .md file per post in tools/site/posts
@@ -330,9 +330,10 @@ def case(k):
             v = LONG[k][i]; i += 1; b = f"<p>{e(v)}</p>" if isinstance(v, str) else pts([("", x) for x in v])
         body += split(t, b)
     extra = ""
-    if k == "hpad-travel":
-        extra = f'<figure class="wrap" style="padding-top:50px;max-width:1100px" data-r><div class="shot">{pic("hpad-workflow", "Illustration of the HPAD Travel requests list with sample data", 960, 600)}</div><figcaption>Illustration of the approval dashboard with sample data. Private dashboards are not shown.</figcaption></figure>'
-    if k == "smartfin-ai": extra = walkthrough()
+    real = {"hpad-travel": ("hpad-travel", 1280, 800, "HPAD Travel Management Portal sign-in screen", "Private dashboards are not shown."), "smartfin-ai": ("smartfin", 1440, 896, "SmartFin AI sign-in screen: Organisational Financial Systems by Design", "The picture above is an illustration of what happens after sign-in.")}.get(k)
+    if real:
+        extra = f'<figure class="wrap" style="padding-top:60px;max-width:1100px" data-r><div class="shot">{pic(real[0], real[3], real[1], real[2])}</div><figcaption>The live app, sign-in screen. {real[4]}</figcaption></figure>'
+    if k == "smartfin-ai": extra = walkthrough() + extra
     return ph(e(p["name"]), e(c["lead"]), btn) + f'''<div class="wrap"><div class="media" style="padding-inline:0">{shot(p, True)}<p class="cap">{p["cap"]}</p></div>
 <dl class="facts" style="padding-block:34px">{"".join(f'<div data-r><dt>{a}</dt><dd>{b}</dd></div>' for a, b in c["facts"])}</dl>
 <section class="grid3 glance" aria-label="At a glance">{"".join(f'<div class="glass spot" data-r><h2 class="d3">{a}</h2><p class="mute">{e(b)}</p></div>' for a, b in c["glance"])}</section></div>{extra}
@@ -346,7 +347,7 @@ def about():
 <p>I learned a lot from hands-on IT work. As a Technical Engineer at Arterius Solutions, I saw what businesses deal with every day: slow networks, security gaps, email problems and recovering lost data. So I build AI tools to fit the way a team already works, and to hold up in daily use.</p></div></div></section>
 {split("How I think about work", '<blockquote class="quote" style="margin:0">“Good software is more than code. It should be reliable, save people effort and solve a real problem.”</blockquote>')}
 {split("Key milestones", pts([("Smart India Hackathon (SIH 2025) finalist", "Shortlisted for KisanMitra AI Krishi Officer."), ("HPAD Travel Management System", "Built the travel request and approval platform for Hiren Patel Architect."), ("AWS Certified Cloud Practitioner", "Certified in the basics of AWS cloud services, access control and security.")]))}
-<section style="padding-block:60px"><h2 class="d2" data-h style="margin-bottom:44px">What I work on</h2><div class="grid3">{"".join(f'<div class="glass spot" data-r><h3 class="d3">{e(a)}</h3><p class="mute">{e(b)}</p></div>' for a, b in comp)}</div></section>
+<section style="padding-block:60px"><h2 class="d2" data-h style="margin-bottom:44px">What I work on</h2><div class="ruled">{"".join(f'<div data-r><h3 class="d3">{e(a)}</h3><p class="mute">{e(b)}</p></div>' for a, b in comp)}</div></section>
 <section><h2 class="d2" data-h style="margin-bottom:44px">Education and credentials</h2>{creds}</section></div>''' + contact()
 
 def experience():
@@ -363,14 +364,19 @@ def education():
      ("Smart India Hackathon finalist", "SIH 2025", "KisanMitra AI Krishi Officer", 'Finalist for KisanMitra AI Krishi Officer, as listed in my resume. Public event verification is not linked.', [])]
     return ph("Always learning", "Degrees, foundational computer science training, and cloud engineering credentials.") + '<div class="wrap tl" style="padding-bottom:var(--sec)">' + "".join(f'<article class="glass spot job" data-r><div class="job-side"><p class="when">{c}</p><p class="mute">{b}</p></div><div style="display:grid;gap:20px"><h2 class="d3">{a}</h2><p class="mute">{e(d)}</p>{tags(t) if t else ""}</div></article>' for a, b, c, d, t in items) + "</div>" + contact()
 
+FEATURED = {"AI applications": "kisanmitra", "Business automation": "smartfin-ai", "Web applications": "hpad-travel"}
 def services():
-    return ph("Services", "Nine things I can help with, from AI tools and web apps to office IT.") + '<div class="wrap grid3" style="padding-bottom:var(--sec)">' + "".join(f'<article class="glass spot" data-r><h2 class="d3">{e(a)}</h2><p class="mute">{e(b)}</p>{tags(t)}</article>' for a, b, t in SERVICES) + "</div>" + contact()
+    s = {a: (t, g) for a, t, g in SERVICES}
+    big = "".join(f'''<article class="ps"><a class="media" data-view href="{{r}}projects/{k}.html" aria-label="{e(P[k]["name"])} case study">{shot(P[k], i == 0)}<p class="cap">{e(P[k]["name"])}. {P[k]["cap"]}</p></a>
+<div data-r><h2 class="d2" style="font-size:clamp(2rem,1.1rem + 2.7vw,3.9rem)">{e(a)}</h2><p class="lead" style="margin:22px 0">{e(s[a][0])}</p>{tags(s[a][1])}<div class="btns" style="margin-top:28px"><a class="btn" href="{{r}}projects/{k}.html">See it in {P[k]["name"]}</a></div></div></article>''' for i, (a, k) in enumerate(FEATURED.items()))
+    rest = "".join(f'<article data-r><h3 class="d3">{e(a)}</h3><p class="mute">{e(t)}</p>{tags(g)}</article>' for a, (t, g) in s.items() if a not in FEATURED)
+    return ph("Services", "Nine things I can help with, from AI tools and web apps to office IT.") + f'<div class="wrap" style="padding-bottom:var(--sec)"><div class="pslide">{big}</div><h2 class="d2 also" data-h>I also help with</h2><div class="ruled">{rest}</div></div>' + contact()
 
 def resume():
     r = lambda a, b, c, xs, logo="": f'<div class="r"><h3>{logo}{e(a)}</h3><span>{b}</span></div><p>{e(c)}</p>' + (("<ul>" + "".join(f"<li>{e(x)}</li>" for x in xs) + "</ul>") if xs else "")
     hl = '<img class="hp-logo" src="{r}img/projects/hpad-logo-white.png" width="565" height="263" alt="HPAD logo" style="margin-bottom:8px">'
     return ph("Resume", "AI Developer · Intelligent Applications · Systems Engineer", f'<div class="btns" data-r><a class="btn pri" href="{{r}}{PDF}" download>Download PDF</a><button class="btn" type="button" onclick="print()">Print</button><button class="btn" type="button" data-copy="{SITE}resume.html">Copy resume link</button></div>') + f'''<div class="wrap sec" style="padding-top:0"><article class="cv">
-<p style="font-size:2.2rem;font-weight:820;color:#221d17;line-height:1.1">Krish Trivedi</p><p>Ahmedabad, Gujarat, India<br>{MAIL}<br>{TEL}<br>github.com/Krishhtrivedi<br>krishtrivedi.in</p>
+<p style="font-size:2.2rem;font-weight:820;color:#241d29;line-height:1.1">Krish Trivedi</p><p>Ahmedabad, Gujarat, India<br>{MAIL}<br>{TEL}<br>github.com/Krishhtrivedi<br>krishtrivedi.in</p>
 <h2>Professional summary</h2><p>Ambitious AI Developer and Information Technology engineer with cross-functional expertise across modern Artificial Intelligence, Machine Learning pipelines, full-stack cloud applications (Next.js, FastAPI, Supabase), and hardened IT infrastructure (firewalls, Microsoft 365, network governance). Finalist at Smart India Hackathon (SIH 2025) for KisanMitra AI Krishi Officer. Proven record designing and maintaining commercial platforms on Render.</p>
 <h2>Work experience</h2>{r("AI – Account Executive", "Dec 2026 – Present", "Hiren Patel Architect (HPAD)", ["AI solutions and account-facing technical work."], hl)}
 {r("Technology, Business Development & Operations", "Aug 2025 – Dec 2026", "White Swan Holidays, Ahmedabad", ["Architected and managed multi-page client booking engine deployed on Render Cloud web services.", "Engineered automated WhatsApp lead routing workflows, to streamline lead response.", "Directed digital operations, tour package databases, SEO keyword optimization, and client conversions."])}
@@ -418,13 +424,13 @@ def shell(path, title, desc, body, depth, canon, scripts="", absolute=False, art
     robots = "noindex" if path == "404.html" else "index, follow"
     doc = f'''<!doctype html>
 <html lang="{CUR}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="author" content="Krish Trivedi"><meta name="robots" content="{robots}"><meta name="theme-color" content="#161412">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="author" content="Krish Trivedi"><meta name="robots" content="{robots}"><meta name="theme-color" content="#18141c">
 <link rel="canonical" href="{canon}">{alt}
 <meta property="og:type" content="{"article" if article else "website"}"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="Krish Trivedi"><meta property="og:url" content="{canon}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{SITE}img/og-share.jpg?v={VER}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Krish Trivedi, AI Developer and Systems Architect">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITE}img/og-share.jpg?v={VER}">
 <link rel="icon" type="image/svg+xml" href="{{r}}favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="{{r}}favicon-96x96.png"><link rel="icon" href="{{r}}favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="{{r}}apple-touch-icon.png">
-<script>try{{if(localStorage.getItem('kt_theme')==='light'){{document.documentElement.classList.add('light');document.querySelector('meta[name=theme-color]').content='#f7f0e1'}}}}catch(e){{}}
+<script>try{{if(localStorage.getItem('kt_theme')==='light'){{document.documentElement.classList.add('light');document.querySelector('meta[name=theme-color]').content='#f4f9fd'}}}}catch(e){{}}
 if(location.hostname==='www.krishtrivedi.in')location.replace('https://krishtrivedi.in'+location.pathname+location.search+location.hash);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{var h=document.documentElement;h.classList.add('anim');try{{if(sessionStorage.getItem('kt_nav')){{h.classList.add('arriving');sessionStorage.removeItem('kt_nav')}}else if(!sessionStorage.getItem('kt_seen'))h.classList.add('intro-on');sessionStorage.setItem('kt_seen','1')}}catch(e){{}}setTimeout(function(){{if(!window.KT_READY)h.classList.remove('anim','arriving')}},3500)}}</script>
 <link rel="preload" as="font" type="font/woff2" href="{{r}}kt/fonts/archivo-latin.woff2" crossorigin>{pre}<link rel="stylesheet" href="{{r}}kt/kt.css?v={VER}">
@@ -432,7 +438,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{var h=document.docu
 <header class="top"><div class="wrap top-in"><a class="logo" href="{{r}}index.html" aria-label="Krish Trivedi, home">{LOGO}</a><nav aria-label="Main">{links}</nav><a class="btn" href="{{r}}{PDF}" download>{tr("Resume")}</a>{lang}<button class="tog" type="button" data-theme aria-label="Switch to light mode">{SUN}</button><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
 <div class="menu" id="menu"><div class="wrap menu-in"><nav class="menu-big" aria-label="All pages"><a href="{{r}}index.html"{cur("index.html")}>Home</a>{links}</nav><div class="menu-side">{"".join(f'<a href="{{r}}{u}"{cur(u)}>{t}</a>' for u, t in MORE)}<a class="txt" href="mailto:{MAIL}">{MAIL}</a>{lang}</div></div></div>
 <main id="main" tabindex="-1"{" class=home" if path == "index.html" else ""}>{body}</main>
-<footer><div class="wrap foot"><div><h2>Krish Trivedi</h2><p style="color:#d6cab4;max-width:30ch">AI developer and systems architect. Ahmedabad, Gujarat, India.</p></div>
+<footer><div class="wrap foot"><div><h2>Krish Trivedi</h2><p style="color:#c6bfcb;max-width:30ch">AI developer and systems architect. Ahmedabad, Gujarat, India.</p></div>
 <div><h2>Pages</h2>{links}</div><div><h2>More</h2>{"".join(f'<a href="{{r}}{u}">{t}</a>' for u, t in MORE)}</div>
 <div><h2>Connect</h2><a href="mailto:{MAIL}">Email</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{LI}" target="_blank" rel="noopener">LinkedIn</a><a href="{GH}" target="_blank" rel="noopener">GitHub</a></div></div>
 <div class="wrap legal"><p>© 2026 Krish Trivedi</p><button type="button" data-top>Back to top</button></div><p class="giant" aria-hidden="true">KRISH TRIVEDI</p></footer>
