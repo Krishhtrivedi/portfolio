@@ -172,12 +172,17 @@ def shot(p, eager=False):
     bar = f'<div class="chrome"><i></i><i></i><i></i><span>{p["url"]}</span></div>' if p["url"] else ""
     return f'<div class="shot">{bar}<div class="pic">{pic(p["img"], p["alt"], p["w"], p["h"], eager=eager)}</div></div>'
 
-def pcard(k):
+def pcard(k, n=9):
     p = P[k]; live = ext(p["live"], tr(p["livet"])) if p["live"] else ""
     return f'''<article class="pcard" style="--c1:{p["c"][0]};--c2:{p["c"][1]}">
 <a class="media" href="{{r}}projects/{k}.html" data-view aria-label="{e(p["name"])} case study">{shot(p)}<p class="cap">{tr(p["cap"])}</p></a>
-<div class="info"><p class="kind">{tr(p["kind"])}</p><h3 class="d3">{e(p["full"]).replace(" – ", "&nbsp;– ")}</h3><p>{e(tr(p["short"]))}</p>{tags(p["tags"])}<p class="role"><b>{tr("My role")}</b>{e(tr(CASE[k]["glance"][1][1]))}</p>
+<div class="info"><p class="kind">{tr(p["kind"])}</p><h3 class="d3">{e(p["full"]).replace(" – ", "&nbsp;– ")}</h3><p>{e(tr(p["short"]))}</p>{tags(p["tags"][:n])}<p class="role"><b>{tr("My role")}</b>{e(tr(CASE[k]["glance"][1][1]))}</p>
 <div class="btns"><a class="btn pri" href="{{r}}projects/{k}.html">{tr("Read the case study")}</a>{live}</div></div></article>'''
+
+def mini(k):
+    p = P[k]; live = ext(p["live"], tr(p["livet"])) if p["live"] else ""
+    return f'''<article class="mini" style="--c1:{p["c"][0]};--c2:{p["c"][1]}"><a class="media" href="{{r}}projects/{k}.html" data-view aria-label="{e(p["name"])} case study">{shot(p)}</a>
+<p class="kind">{tr(p["kind"])}</p><h3 class="d3">{e(p["full"])}</h3><p>{e(tr(p["short"]))}</p><div class="btns"><a class="btn pri" href="{{r}}projects/{k}.html">{tr("Read the case study")}</a>{live}</div></article>'''
 
 def job(j, full=True, h="h3"):
     logo = ""
@@ -185,7 +190,7 @@ def job(j, full=True, h="h3"):
         s, w, hh, a, c = j["logo"]; logo = f'<img class="{c}" src="{{r}}{s}" width="{w}" height="{hh}" alt="{a}" loading="lazy">'
     intro = f'<p class="lead" style="margin-top:14px">{e(tr(j["intro"]))}</p>' if j["intro"] else ""
     return f'''<article class="glass spot job" data-r><div class="job-side">{logo}<p class="when">{j["when"]}</p><p class="mute">{tr(j["place"])}</p><ul class="tags"><li>{tr(j["tag"])}</li></ul></div>
-<div><{h} class="d3">{e(j["role"])}</{h}><p style="margin-top:8px;font-weight:600">{e(j["org"])}</p>{intro}{pts([(tr(a), tr(x)) for a, x in j["pts"]])}{facts([(tr(a), x) for a, x in j["facts"]])}</div></article>'''
+<div><{h} class="d3">{e(j["role"])}</{h}><p style="margin-top:8px;font-weight:600">{e(j["org"])}</p>{intro}{pts([(tr(a), tr(x)) for a, x in j["pts"]])}{facts([(tr(a), x) for a, x in j["facts"]]) if full else ""}</div></article>'''
 
 def skills(h="h3"):
     return '<div class="skills">' + "".join(f'<div class="glass spot" data-r><{h} class="d3">{t}</{h}>{tags(x)}</div>' for t, x in SKILLS) + "</div>"
@@ -224,18 +229,19 @@ OFFER = [
  ("AI tools for business", "Tools that fit the way a team already works, such as a copilot that answers from live ledger records and shows its source.", "smartfin-ai"),
 ]
 def offer():
-    return '<ol class="glass spot offer">' + "".join(f'<li data-r><h3 class="d3">{e(tr(a))}</h3><p class="mute">{e(tr(b))}</p><a class="txt" href="{{r}}projects/{k}.html">{tr("See it in")} {P[k]["name"]}</a></li>' for a, b, k in OFFER) + "</ol>"
+    return '<ol class="offer">' + "".join(f'<li data-r><h3 class="d3">{e(tr(a))}</h3><p class="mute">{e(tr(b))}</p><a class="txt" href="{{r}}projects/{k}.html">{tr("See it in")} {P[k]["name"]}</a></li>' for a, b, k in OFFER) + "</ol>"
+
+KIT = [("AI and data", ["Gemini Vision", "LangChain", "XGBoost"]), ("Web and backend", ["Next.js", "FastAPI", "Supabase"]), ("Automation", ["Playwright", "WhatsApp API"]), ("Cloud and security", ["Sophos", "Microsoft 365"])]
+def kit():
+    return '<div class="kit">' + "".join(f'<div data-r><h3>{tr(t)}</h3>{tags(x)}</div>' for t, x in KIT) + "</div>"
 
 def github():
     d = datetime.date.fromisoformat(GIT["date"]); when = f"{d.day} {d:%b %Y}"
-    repos = "".join(f'<li><a class="row" href="{GH}/{e(x["name"])}" target="_blank" rel="noopener"><span class="d3">{e(x["name"])}</span><span class="mute">{e(x["language"] or "")}</span></a></li>' for x in GIT["repos"])
-    return f'''<section class="wrap git" id="github" style="padding-bottom:var(--sec)" data-user="Krishhtrivedi"><div class="head"><h2 class="d2" data-h>{tr("On GitHub")}</h2>{ext(GH, tr("Open my profile"))}</div>
-<div class="git-in"><div class="glass spot" data-r><div class="git-n"><p><b data-n="{GIT["contributions"]}" id="gitC">{GIT["contributions"]}</b>{tr("contributions in the last year")}</p><p><b data-n="{GIT["public_repos"]}" id="gitR">{GIT["public_repos"]}</b>{tr("public repositories")}</p></div>
-<svg class="heat" id="gitHeat" viewBox="0 0 742 98" role="img" aria-label="Contribution calendar for the last year" data-start="{GIT["start"]}" data-l="{GIT["levels"]}"></svg>
-<p class="mute git-s" id="gitS" aria-live="polite">Saved on {when}</p></div><ul class="rows" data-r id="gitL">{repos}</ul></div></section>'''
+    repos = "".join(f'<li><a href="{GH}/{e(x["name"])}" target="_blank" rel="noopener"><span class="d3">{e(x["name"])}</span><span class="mute">{e(x["language"] or "")}</span></a></li>' for x in GIT["repos"][:3])
+    return f'''<div class="git" id="github" data-user="Krishhtrivedi"><h3 class="d3" data-r>{tr("Code on GitHub")}</h3>
+<ul class="repos" data-r>{repos}</ul><p class="mute git-s" data-r><b id="gitC">{GIT["contributions"]}</b> {tr("contributions in the last year")}, <b id="gitR">{GIT["public_repos"]}</b> {tr("public repositories")}. <span id="gitS" aria-live="polite">Saved on {when}</span>. {ext(GH, tr("Open my profile"), "txt")}</p></div>'''
 
 def home():
-    rows = "".join(f'<li data-r><a class="row" href="{{r}}projects.html#{o["id"]}"><span class="d3">{o["name"]}</span><span class="mute">{", ".join(o["tags"])}</span><span>{tr(o["kind"])}</span></a></li>' for o in OTHER)
     past = "".join(f'<li data-r><a class="row" href="{{r}}experience.html"><span class="d3">{e(j["org"])}</span><span class="mute">{e(tr(j["role"]))}</span><span>{j["when"]}</span></a></li>' for j in JOBS[1:])
     nums = [(7, "", "projects and case studies on this site"), (12, "", "REST API modules behind SmartFin AI"), (17, "+", "database models in SmartFin AI"), (3, "", "languages spoken by KisanMitra")]
     return f'''<section class="hero" aria-label="Introduction">
@@ -248,14 +254,13 @@ def home():
 {film()}
 <section class="wrap sec" aria-label="In numbers" style="padding-bottom:0"><div class="nums">{"".join(f'<div class="num" data-r><b data-n="{n}"{" data-s=" + chr(34) + s + chr(34) if s else ""}>{n}{s}</b><p>{tr(t)}</p></div>' for n, s, t in nums)}</div></section>
 <section class="sec wrap" id="work"><div class="head"><h2 class="d2" data-h>{tr("Selected work")}</h2><a class="btn" href="{{r}}projects.html">{tr("All seven projects")}</a></div>
-<div class="stack">{"".join(pcard(k) for k in P)}</div><ul class="rows" style="margin-top:clamp(50px,7vw,110px)">{rows}</ul></section>
-<section class="wrap" id="services" style="padding-bottom:var(--sec)"><div class="head"><h2 class="d2" data-h>{tr("What I can do for you")}</h2><a class="btn" href="{{r}}services.html">{tr("All services")}</a></div>{offer()}</section>
-<section class="sec wrap glow" id="experience" style="padding-top:0"><div class="head"><h2 class="d2" data-h>{tr("Where I work now")}</h2><a class="btn" href="{{r}}experience.html">{tr("Full experience")}</a></div>
-{job(JOBS[0])}<ul class="rows" style="margin-top:44px">{past}</ul></section>
-<section id="skills" aria-labelledby="sk">{marquee}<div class="wrap sec"><div class="head"><h2 class="d2" id="sk" data-h>{tr("What I build with")}</h2><a class="btn" href="{{r}}skills.html">{tr("All skills")}</a></div>{skills()}</div></section>
-{github()}
-<section class="wrap" id="updates" style="padding-bottom:var(--sec)"><div class="head"><h2 class="d2" data-h>{tr("Latest updates")}</h2><a class="btn" href="{{r}}updates.html">{tr("All updates")}</a></div>{post_cards(POSTS[:2])}</section>
-<section class="wrap" style="padding-bottom:var(--sec)"><div class="head"><h2 class="d2" data-h>{tr("Education and credentials")}</h2></div>{creds}</section>
+<div class="stack">{pcard("smartfin-ai", 4)}{pcard("kisanmitra", 4)}</div><div class="duo">{mini("hpad-travel")}{mini("white-swan")}</div></section>
+<section class="band" id="services"><div class="wrap sec"><div class="head"><h2 class="d2" data-h>{tr("What I can do for you")}</h2><a class="btn" href="{{r}}services.html">{tr("All services")}</a></div>{offer()}</div></section>
+<section class="sec wrap glow" id="experience"><div class="head"><h2 class="d2" data-h>{tr("Where I work now")}</h2><a class="btn" href="{{r}}experience.html">{tr("Full experience")}</a></div>
+{job(JOBS[0], False)}<ul class="rows" style="margin-top:44px">{past}</ul></section>
+<section id="skills" aria-labelledby="sk">{marquee}<div class="wrap sec"><div class="head"><h2 class="d2" id="sk" data-h>{tr("What I build with")}</h2><a class="btn" href="{{r}}skills.html">{tr("All skills")}</a></div>{kit()}{github()}</div></section>
+<section class="wrap" id="updates" style="padding-bottom:var(--sec)"><div class="head"><h2 class="d2" data-h>{tr("Latest updates")}</h2><a class="btn" href="{{r}}updates.html">{tr("All updates")}</a></div>{post_rows(POSTS[:2])}</section>
+<section class="wrap" style="padding-bottom:var(--sec)"><div class="head"><h2 class="d2" data-h>{tr("Education and credentials")}</h2></div><div class="creds4">{creds}</div></section>
 {contact()}'''
 
 # ---------------------------------------------------------------- updates: one .md file per post in tools/site/posts
@@ -277,6 +282,9 @@ def post_cards(ps, h="h3"):
 <p class="when"><time datetime="{o["date"]}">{o["day"]}</time></p><{h} class="d3"><a href="{{r}}updates/{o["slug"]}.html">{e(tr(o["title"]))}</a></{h}><p class="mute">{e(tr(o["summary"]))}</p></article>'''
     return '<div class="posts">' + "".join(map(one, ps)) + "</div>"
 
+def post_rows(ps):
+    return '<ul class="rows">' + "".join(f'<li data-r><a class="row post-row" href="{{r}}updates/{o["slug"]}.html"><span class="d3">{e(tr(o["title"]))}</span><span class="mute">{e(tr(o["summary"]))}</span><time datetime="{o["date"]}">{o["day"]}</time></a></li>' for o in ps) + "</ul>"
+
 def updates():
     return ph("Updates", "Short notes on what I am building and what I learn from it.") + f'<div class="wrap" style="padding-bottom:var(--sec)">{post_cards(POSTS, "h2")}</div>' + contact()
 
@@ -286,7 +294,7 @@ def post(o):
 <div class="prose">{o["html"]}</div><nav class="pager" aria-label="Updates"><a class="btn" href="{{r}}updates.html">All updates</a><a class="btn pri" href="{{r}}projects/{o["project"]}.html">{e(p["name"])} case study</a></nav></article>''' + contact()
 
 def film():
-    figs = "".join(f'<figure>{pic(P[k]["img"], "", P[k]["w"], P[k]["h"], sizes="100vw")}<figcaption><b>{e(P[k]["name"])}</b><span>{tr(P[k]["cap"])}</span></figcaption></figure>' for k in ("kisanmitra", "white-swan", "hpad-travel", "smartfin-ai"))
+    figs = "".join(f'<figure>{pic(P[k]["img"], "", P[k]["w"], P[k]["h"], sizes="100vw")}<figcaption><b>{e(P[k]["name"])}</b><span>{tr(P[k]["cap"])}</span></figcaption></figure>' for k in ("kisanmitra", "white-swan"))
     lid = f'<svg class="film-lid" preserveAspectRatio="none"><path fill="var(--bg)" fill-rule="evenodd" d="M-6000 -6000H6600V6600H-6000ZM218 34h27v133h-27z{LOGO_D}"/></svg>'
     return f'<section class="film" aria-hidden="true"><div class="film-in">{figs}{lid}</div></section>'
 
@@ -423,7 +431,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{var h=document.docu
 {ld}</head><body><a class="skip" href="#main">Skip to main content</a>
 <header class="top"><div class="wrap top-in"><a class="logo" href="{{r}}index.html" aria-label="Krish Trivedi, home">{LOGO}</a><nav aria-label="Main">{links}</nav><a class="btn" href="{{r}}{PDF}" download>{tr("Resume")}</a>{lang}<button class="tog" type="button" data-theme aria-label="Switch to light mode">{SUN}</button><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
 <div class="menu" id="menu"><div class="wrap menu-in"><nav class="menu-big" aria-label="All pages"><a href="{{r}}index.html"{cur("index.html")}>Home</a>{links}</nav><div class="menu-side">{"".join(f'<a href="{{r}}{u}"{cur(u)}>{t}</a>' for u, t in MORE)}<a class="txt" href="mailto:{MAIL}">{MAIL}</a>{lang}</div></div></div>
-<main id="main" tabindex="-1">{body}</main>
+<main id="main" tabindex="-1"{" class=home" if path == "index.html" else ""}>{body}</main>
 <footer><div class="wrap foot"><div><h2>Krish Trivedi</h2><p style="color:#d6cab4;max-width:30ch">AI developer and systems architect. Ahmedabad, Gujarat, India.</p></div>
 <div><h2>Pages</h2>{links}</div><div><h2>More</h2>{"".join(f'<a href="{{r}}{u}">{t}</a>' for u, t in MORE)}</div>
 <div><h2>Connect</h2><a href="mailto:{MAIL}">Email</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{LI}" target="_blank" rel="noopener">LinkedIn</a><a href="{GH}" target="_blank" rel="noopener">GitHub</a></div></div>
