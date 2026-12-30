@@ -70,24 +70,15 @@
     document.addEventListener('focusout', () => { typing = false; set(); });
   }
 
-  /* GitHub: draw the saved calendar, then refresh it when the section comes near */
+  /* GitHub: the saved numbers refresh when the section comes near */
   const git = $('.git');
   if (git) {
-    const heat = $('#gitHeat');
-    const draw = (start, l) => {
-      const off = new Date(start + 'T00:00:00Z').getUTCDay(), p = ['', '', '', '', ''];
-      [...l].forEach((v, i) => { const n = i + off; p[v] += `M${(n / 7 | 0) * 14} ${n % 7 * 14}h11v11h-11z`; });
-      heat.setAttribute('viewBox', `0 0 ${Math.ceil((l.length + off) / 7) * 14 - 3} 95`);
-      heat.innerHTML = p.map((d, i) => `<path class="l${i}" d="${d}"/>`).join('');
-    };
-    draw(heat.dataset.start, heat.dataset.l);
-    const put = (id, v) => { const n = $(id); n.dataset.n = v; if (!move || n.dataset.done) n.textContent = v; };
+    const put = (id, v) => { const n = $(id); if (v >= 0) n.textContent = v; };
     const live = async () => {
       const u = git.dataset.user, get = async a => { const r = await fetch(a); if (!r.ok) throw 0; return r.json(); };
       try {
         const [me, c] = await Promise.all([get('https://api.github.com/users/' + u), get(`https://github-contributions-api.jogruber.de/v4/${u}?y=last`)]);
         put('#gitR', +me.public_repos); put('#gitC', +c.total.lastYear);
-        draw(c.contributions[0].date, c.contributions.map(d => Math.min(4, Math.max(0, d.level | 0))).join(''));
         $('#gitS').textContent = 'Live from GitHub';
       } catch {} /* the saved copy and its date stay */
     };
@@ -264,7 +255,7 @@
     /* reading progress, and screens that open up as they arrive */
     const prog = document.createElement('div'); prog.className = 'prog'; document.body.append(prog);
     gsap.to(prog, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
-    $$('.pcard .media, .ps .media').forEach(m => gsap.fromTo(m, { y: 60, scale: .92, rotationX: 9, transformPerspective: 1400, transformOrigin: '50% 100%' }, { y: 0, scale: 1, rotationX: 0, ease: 'none', scrollTrigger: { trigger: m.parentNode, start: 'top bottom', end: 'top 40%', scrub: true } }));
+    $$('.pcard .media, .mini .media, .ps .media').forEach(m => gsap.fromTo(m, { y: 60, scale: .92, rotationX: 9, transformPerspective: 1400, transformOrigin: '50% 100%' }, { y: 0, scale: 1, rotationX: 0, ease: 'none', scrollTrigger: { trigger: m.parentNode, start: 'top bottom', end: 'top 40%', scrub: true } }));
     $$('.portrait img').forEach(i => gsap.fromTo(i, { scale: 1.14, transformOrigin: '50% 100%' }, { scale: 1, ease: 'none', scrollTrigger: { trigger: i.parentNode, start: 'top bottom', end: 'top 25%', scrub: true } }));
     $$('.ph h1').forEach(h => gsap.to(h, { y: -50, ease: 'none', scrollTrigger: { trigger: h.closest('.ph'), start: 'top top', end: 'bottom top', scrub: true } }));
     /* counters */
